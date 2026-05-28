@@ -285,6 +285,8 @@ Given 100 pax target + community-channel distribution (kampus internal + Build C
 | **TOTAL**                   | **137.6M**       | **202.65M**        | **274.5M**         |
 
 
+<!-- bridge:chart type=bar unit="M" title="Mid-planning budget by bucket (IDR M)" data="Hotel + Travel:54, Production:36, Venue:30, Operational:30, Contingency:19, Catering:18, Paid ads:12, Branding:3.5" -->
+
 **Recommended Pak Damon ask: IDR 160-210M** (revised v3.1 dari v3 150-200M karena 2-rooms default; still compressed dari v2 200-350M)
 
 ---
@@ -297,6 +299,8 @@ Given 100 pax target + community-channel distribution (kampus internal + Build C
 | **Path A — Conservative compression** | Travel: kampus guesthouse + Airbnb 2-BR + early flight | **160-175M** |
 | **Path B — Pragmatic** (recommended) | Path A + combine visits 3→1.5 + student production + ops lean | **115-130M** |
 | **Path C — Ultra-lean** | Path B + half-day format (snack only) + zero paid ads | **90-105M** |
+
+<!-- bridge:chart type=bar unit="M" title="Total budget by compression path (IDR M, midpoint)" data="Baseline:206, Path A:167, Path B:122, Path C:97" -->
 
 ### Sample Path B v3.1 — IDR ~120M (recommended compressed target)
 
@@ -355,6 +359,10 @@ Setiap 10% cost compression naikkan execution risk ~15-20%:
 | Base (Cursor + Anthropic + 1 GH + 2 local) | 230M          | 150M            | **380M** |
 | Bull (5+ international + 3+ local)         | 350M          | 250M            | **600M** |
 
+
+<!-- bridge:chart type=bar unit="M" title="Sponsor revenue by scenario (IDR M)" data="Bear:130, Base:380, Bull:600" -->
+
+<!-- bridge:chart type=donut title="Base case revenue mix (IDR M)" unit="M" data="International:230, Local · Redcomm:150" -->
 
 ### Net Economics (vs IDR 193M mid-cost)
 

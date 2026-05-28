@@ -89,6 +89,8 @@ No direct competitor doing exactly Bridge's model YET, tapi adjacency fierce + c
 
 ## INDUSTRY ATTRACTIVENESS: **6.5/10**
 
+<!-- bridge:chart type=bar unit="/10" title="Five Forces intensity (0-10, higher = stronger pressure against Bridge)" data="Supplier power:8, Substitutes:8, New entrants:6.5, Rivalry:6.5, Buyer power:5" -->
+
 **Positive:** High growth market, clear pain point, first-mover model design, network effects possible.
 **Negative:** HIGH substitutes threat, HIGH supplier power, MEDIUM-HIGH entrant threat, small initial market (~50K active devs Indonesia vs 500K US), execution risk, margin compression likely.
 

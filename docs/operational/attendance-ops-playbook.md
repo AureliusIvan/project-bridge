@@ -23,7 +23,7 @@ This document bridges analytical findings (05-attendance-cost-dynamics.md) into 
 
 **Requirement:** Handle 1,000 registrations across 3 cities; support two-tier RSVP; integrate screening workflow
 
-| Platform | Tier model | Form customization | Approval workflow | Cost | Recommendation |
+| Platform[^1] | Tier model | Form customization | Approval workflow | Cost | Recommendation |
 |---|---|---|---|---|---|
 | Luma (free) | Limited | Basic | No | Free | ✗ Cannot scale 1,000+ |
 | Luma (paid) | Yes | Good | Basic | IDR 400K/mo | ✓ Acceptable if webhook-enabled |
@@ -32,6 +32,10 @@ This document bridges analytical findings (05-attendance-cost-dynamics.md) into 
 | Tix.id (local) | Yes | Basic | Manual | IDR 500K-1M | ✓ Acceptable (local payment integration) |
 
 **Bridge recommendation:** **Splash** for all 3 cities (cost: ~IDR 3-4.5M for 3-4 months contract)
+
+<!-- bridge:sources -->
+- Registration-platform pricing & feature tiers: Luma (lu.ma), Splash (splashthat.com), Eventbrite, Tix.id published pricing, 2026.
+<!-- /bridge:sources -->
 
 **Why Splash:**
 1. Custom form fields = ask experience level, role, GitHub/LinkedIn (for Pro tier screening)

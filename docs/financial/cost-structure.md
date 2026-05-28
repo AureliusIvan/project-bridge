@@ -43,7 +43,7 @@
 
 ---
 
-## 1. CATERING — Validated 75K/pax Format
+## 1. CATERING — Validated 75K/pax Format[^1]
 
 **Format recommended:** Nasi kotak premium + light snack box + kopi/teh self-service.
 
@@ -96,11 +96,15 @@
 - 65 box × 75K × 3 kota = **IDR 14.625M** (lean mode)
 - 100 box × 75K × 3 kota = **IDR 22.5M** (worst case, no anti-waste)
 
+<!-- bridge:sources -->
+- Vendor quotes (May 2026): D'Pawon Catering (dpawoncatering.com), Alarasa, Mustafa, Dapur Catering — Jakarta; Kencana, Khalila, Pawon Bodjo, Catering Arrafi — Yogyakarta; Damar Bali Catering (damarbalicatering.com, MUI-certified), CateringMurahBali, Ibu Misna — Bali.
+<!-- /bridge:sources -->
+
 ---
 
 ## 2. HOTEL + TRAVEL — 2 Founders, 3 Kota
 
-### Hotel 3-Star Per Kota (validated 2026 rates)
+### Hotel 3-Star Per Kota (validated 2026 rates)[^1]
 
 **Jakarta (dekat BINUS Anggrek Slipi/Kemanggisan):**
 
@@ -160,6 +164,12 @@
 **TOTAL TRAVEL + ACCOM (baseline, 2 rooms): IDR 54.15M**
 **With all compression levers applied: IDR 30-35M (save 19-24M)**
 
+<!-- bridge:sources -->
+- Hotel rates (3-star, 2026): Traveloka, Tiket.com, Agoda, Trip.com, KAYAK.
+- Flights (advance-purchase CGK↔JOG / DPS): TransNusa, AirAsia, Citilink published fares, 2026.
+- Ground transport: Grab Indonesia published fares, 2026.
+<!-- /bridge:sources -->
+
 ---
 
 ## 3. PRODUCTION — 2 Options Per Kota
@@ -173,7 +183,7 @@
 - Documentation: 1 fotografer full-day + 1 videografer + editing highlight reel
 - Computing: laptop presentasi + clicker + MiFi backup
 
-### OPTION A — Full Pro Vendor
+### OPTION A — Full Pro Vendor[^1]
 
 
 | Kota           | Vendor candidates                                                            | Total       |
@@ -216,6 +226,11 @@ Per kota, partner dengan kampus multimedia + bayar fee:
 - Jakarta: IDR 12M, Yogya: IDR 9.5M, Bali: IDR 14.5M
 - **TOTAL HYBRID: IDR 36M** (-25% vs pro, +22% vs full student)
 
+<!-- bridge:sources -->
+- Pro vendor quotes: Sound Jakarta (soundjakarta.com), BAB Production (bab.co.id), Over Organizer; SoundJogja, AGI Event, Ars Management; Bali Sound & Lighting, AGS Pro Bali, DS Bali — May 2026.
+- Student-collab rates: UMN, IKJ, BINUS DKV, AMIKOM, ISI Yogyakarta, STIKOM Bali, Primakara.
+<!-- /bridge:sources -->
+
 ---
 
 ## 4. PAID ADS (handled directly — minimal)
@@ -235,7 +250,7 @@ Given 100 pax target + community-channel distribution (kampus internal + Build C
 
 ---
 
-## 5. OPERATIONAL HIDDEN COSTS
+## 5. OPERATIONAL HIDDEN COSTS[^1]
 
 
 | Category                                                                       | Mandatory (3 kota) | Optional add-on                           |
@@ -266,6 +281,10 @@ Given 100 pax target + community-channel distribution (kampus internal + Build C
 1. **In-kind tech tools dari sponsor** sebagai speaker gift (Cursor Pro trial, Anthropic credits) → save 5-15M
 2. **Free tool trifecta:** Luma + Brevo + Google Form → save 5-8M
 3. **Centralized printing Jakarta + ship to Yogya/Bali** → save 2-4M
+
+<!-- bridge:sources -->
+- Tooling & pricing: Luma (lu.ma), Brevo, WhatsApp Business API (Indonesia 2026 rates); badge & printing — kartuidcard.com, Primagraphia; design — Sribu, Fastwork.
+<!-- /bridge:sources -->
 
 ---
 
@@ -392,12 +411,10 @@ Setiap 10% cost compression naikkan execution risk ~15-20%:
 
 **No equity. No founder salary. Cost-recovery + Round 2 first refusal.**
 
----
-
-## SOURCES
-
-**Catering:** D'Pawon Catering, Alarasa, Mustafa, Damar Bali (MUI cert), Kencana, Pawon Bodjo, Arrafi
-**Hotel/Travel:** Traveloka, Tiket.com, Agoda, Trip.com, KAYAK; Grab Indonesia tarif 2026
-**Production:** Sound Jakarta, BAB Production, Over Organizer, SoundJogja, AGI Event, Bali Sound & Lighting, AGS Pro Bali
-**Student Partners:** UMN, IKJ, BINUS DKV, AMIKOM (KOMA), ISI Yogya, STIKOM Bali, Primakara
-**Operational:** Luma, Brevo, WA Business API rates 2026 Indonesia, kartuidcard.com, Primagraphia, Sribu, Fastwork
+<!-- bridge:sources -->
+- **Catering:** D'Pawon Catering, Alarasa, Mustafa, Damar Bali (MUI cert), Kencana, Pawon Bodjo, Arrafi.
+- **Hotel / travel:** Traveloka, Tiket.com, Agoda, Trip.com, KAYAK; Grab Indonesia fares, 2026.
+- **Production:** Sound Jakarta, BAB Production, Over Organizer, SoundJogja, AGI Event, Bali Sound & Lighting, AGS Pro Bali.
+- **Student partners:** UMN, IKJ, BINUS DKV, AMIKOM (KOMA), ISI Yogyakarta, STIKOM Bali, Primakara.
+- **Operational tooling:** Luma, Brevo, WhatsApp Business API (Indonesia 2026 rates), kartuidcard.com, Primagraphia, Sribu, Fastwork.
+<!-- /bridge:sources -->

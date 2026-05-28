@@ -24,7 +24,7 @@ Barrier-to-entry sedang, tapi kompetitor potensial visible & well-resourced.
 ## 2. BARGAINING POWER OF SUPPLIERS — **HIGH** (multi-directional)
 
 ### Global AI Companies (Cursor, Anthropic, OpenAI) — HIGH
-- Bisa hire BD lokal sendiri (cost-effective). Cursor $29B valuation, Anthropic expanding international team → bisa bypass dalam 12-18 bulan.
+- Bisa hire BD lokal sendiri (cost-effective). Cursor $29B valuation[^1], Anthropic expanding international team → bisa bypass dalam 12-18 bulan.
 - Switching cost LOW: jika Bridge tidak deliver pipeline metrics dalam Q4 2026, hire local.
 - Alternative channels: direct partnership dengan VC (East Ventures, AC Ventures), Google for Startups, direct sponsorship universities (UGM, ITB, UI).
 
@@ -36,6 +36,11 @@ Barrier-to-entry sedang, tapi kompetitor potensial visible & well-resourced.
 ### Talent/Execution (Founder + 1 partner) — **CRITICAL VULNERABILITY**
 2-person team untuk 3-city roadshow + 20+ community relationships extremely thin. One key person departure = platform collapse.
 *Solution:* Rapid hire Community Manager (per region) + BD by Q2 2026.
+
+<!-- bridge:sources -->
+- Cursor (Anysphere) ~$29B valuation and Anthropic international-team expansion: technology press reporting, 2025.
+- Alternative supplier channels (East Ventures, AC Ventures, Google for Startups Indonesia): public programme listings.
+<!-- /bridge:sources -->
 
 ---
 
@@ -92,9 +97,14 @@ No direct competitor doing exactly Bridge's model YET, tapi adjacency fierce + c
 <!-- bridge:chart type=bar unit="/10" title="Five Forces intensity (0-10, higher = stronger pressure against Bridge)" data="Supplier power:8, Substitutes:8, New entrants:6.5, Rivalry:6.5, Buyer power:5" -->
 
 **Positive:** High growth market, clear pain point, first-mover model design, network effects possible.
-**Negative:** HIGH substitutes threat, HIGH supplier power, MEDIUM-HIGH entrant threat, small initial market (~50K active devs Indonesia vs 500K US), execution risk, margin compression likely.
+**Negative:** HIGH substitutes threat, HIGH supplier power, MEDIUM-HIGH entrant threat, small initial market (~50K active devs Indonesia vs 500K US)[^1], execution risk, margin compression likely.
 
 **Attractiveness depends entirely** pada Bridge ability build defensible moat dalam first 180 days.
+
+<!-- bridge:sources -->
+- Force intensity ratings: Bridge competitive analysis (qualitative HIGH/MEDIUM ratings mapped to a 0–10 scale for illustration).
+- Developer-population estimate (~50K active AI/ML devs Indonesia vs ~500K US): Bridge estimate from GitHub Octoverse and developer-population data, 2024–2025.
+<!-- /bridge:sources -->
 
 ---
 

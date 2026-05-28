@@ -153,7 +153,7 @@ Tone: Tajam, confident, transparan. Pak Damon adalah seasoned operator — tidak
     and 500K+ developers across Indonesia"
 ```
 
-**Top 5 priority media partners (FREE in-kind target — 70-80% probability close):**
+**Top 5 priority media partners (FREE in-kind target — 70-80% probability close):**[^1]
 
 | Partner | Reach | Realistic ask | Contact |
 |---|---:|---|---|
@@ -175,7 +175,10 @@ Tone: Tajam, confident, transparan. Pak Damon adalah seasoned operator — tidak
 
 **Exclusivity strategy:** Segmented (Katadata = business/founder angle, DailySocial = startup ecosystem, Codepolitan = developer tools) — avoid single-partner monopoly that kills others.
 
-> Source: media partner deep research, 2026-05-29. Detail: `docs/partnerships/media-partners.md` (TBC)
+<!-- bridge:sources -->
+- Reach figures (GDG ~37K Discord, Katadata 22.26M monthly, DailySocial 2.8M, Codepolitan 219K, AICO 288K IG, Tekno Kompas 15.26M): partner-published audience metrics, 2025–2026.
+- Compiled via Bridge media-partner research, 2026-05-29 (detail: `docs/partnerships/media-partners.md`, TBC).
+<!-- /bridge:sources -->
 
 ---
 

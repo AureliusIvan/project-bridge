@@ -19,7 +19,7 @@ This analysis benchmarks free-entry tech event dynamics in Indonesia/SEA 2026 ag
 
 ## 1. NO-SHOW RATE VERDICT: 60-65% CONVERSION (35-40% NO-SHOW)
 
-### Indonesia/SEA Benchmark Data (2024-2026)
+### Indonesia/SEA Benchmark Data (2024-2026)[^1]
 
 | Event Type | No-Show Rate | Conversion | Source/Notes |
 |---|---|---|---|
@@ -32,7 +32,7 @@ This analysis benchmarks free-entry tech event dynamics in Indonesia/SEA 2026 ag
 
 <!-- bridge:chart type=bar unit="%" title="Registration-to-attendance conversion by event" data="Google DevFest:65, GDG chapters:68, AWS Community Day:62, FAIS AI Summit:58, Tech in Asia:52, Startup Summit:45" -->
 
-**Indonesian-specific factors influencing higher no-show:**
+**Indonesian-specific factors influencing higher no-show:**[^2]
 - Monsoon seasonality (Jul-Sep risk: flooding, transport disruption)
 - Dual registration behavior (students register multiple events, attend 1-2)
 - Limited geo-mobility (Yogyakarta/Bali attendees may decide day-before based on transport cost)
@@ -42,6 +42,11 @@ This analysis benchmarks free-entry tech event dynamics in Indonesia/SEA 2026 ag
 - University partnership (institutional buy-in)
 - Curated Pro tier (self-selection)
 - Community pre-marketing (Build Club, GDG verified channels)
+
+<!-- bridge:sources -->
+- Conversion benchmarks: Bridge competitive analysis aggregating public event attendance reporting and community-organizer estimates — Google DevFest Indonesia, AWS Community Day SEA, FAIS / Indonesia AI Summit, GDG Indonesia chapters, Tech in Asia Jakarta, Indonesia Startup Summit (2024–2025).
+- No-show driver factors: Indonesian community-organizer interviews; BMKG monsoon-season (Jul–Sep) transport-disruption advisories, 2024–2025.
+<!-- /bridge:sources -->
 
 ---
 
@@ -107,10 +112,15 @@ This analysis benchmarks free-entry tech event dynamics in Indonesia/SEA 2026 ag
 
 ### New Platform Cost (Luma upgrade)
 - Luma free tier: 500 attendee cap
-- Luma paid tier (business): ~USD 25/mo (~IDR 400K/mo)
+- Luma paid tier (business): ~USD 25/mo (~IDR 400K/mo)[^1]
 - Bridge need: 6-month duration (Mar-Aug 2026 for Q3 planning) = IDR 2.4M one-time
 
 **Registration platform adjustment:** +IDR 2.4M (negligible vs catering delta)
+
+<!-- bridge:sources -->
+- Registration platform pricing: Luma (lu.ma/pricing), Splash, and Eventbrite published tiers, 2026.
+- Per-category cost deltas (catering, AV, security): Bridge vendor RFQ estimates across Jakarta / Yogyakarta / Bali, May 2026.
+<!-- /bridge:sources -->
 
 ---
 
@@ -351,6 +361,11 @@ This **transparency** (post-event ROI measurement) = differentiator vs other eve
 - University partnership (legitimacy + student pipeline)
 - Build Club + GDG integration (community credibility)
 - Post-event PQS dashboard (metrics transparency)
+
+<!-- bridge:sources -->
+- Event landscape & reach figures: Google DevFest Indonesia public reporting; FAIS / Indonesia AI Summit programmes (2024–2025).
+- Sponsor priorities & hiring-ROI benchmarks: Bridge synthesis of Indonesia tech-recruitment market reports (Glints, LinkedIn Talent Solutions, 2025) and sponsor interviews.
+<!-- /bridge:sources -->
 
 ---
 

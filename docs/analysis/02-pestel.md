@@ -12,19 +12,23 @@ Presidential Regulation on AI Ethics & Safety finalized early 2026, enforcement 
 *Action:* Embed government liaison (Komdigi contact) in pilot advisory board by June 2026. Frame Bridge as "AI governance enabler" to BKPM.
 
 **P2. US-Indonesia Tech Relations Stable, Not Warm**
-US tech companies (Anthropic, OpenAI) no overt barriers, no preferential treatment. BKPM FDI minimum capital turun (IDR 10B → IDR 2.5B, 2025).
+US tech companies (Anthropic, OpenAI) no overt barriers, no preferential treatment. BKPM FDI minimum capital turun (IDR 10B → IDR 2.5B, 2025)[^1].
 *Action:* Position pilot as independent mediator, not US proxy. Emphasize 20% community share untuk distance dari "neocolonial AI extraction" narrative.
 
 **P3. Regional Decentralization Policy Expanding**
 Government backing regional innovation hubs (Yogya, Bali funding pilots). 3-city roadshow align dengan national development narrative.
 *Action:* Secure letter of support dari local BKPM offices sebelum Q2 2026 untuk expedite venue/permit.
 
+<!-- bridge:sources -->
+- AI Ethics Presidential Regulation and BKPM FDI minimum-capital change (IDR 10B → 2.5B, 2025): Komdigi & BKPM regulations and Indonesian press reporting.
+<!-- /bridge:sources -->
+
 ---
 
 ## ECONOMIC
 
 **E1. Startup Funding Contraction → Developer Opportunity**
-H1 2026 disclosed VC funding turun 43.5% YoY ($161.3M). Tapi developer salaries stagnant ($600-800/mo junior). Sponsorship packages (free tiers, grants) jadi moat. Global companies save by sponsoring vs hiring locally.
+H1 2026 disclosed VC funding turun 43.5% YoY ($161.3M)[^1]. Tapi developer salaries stagnant ($600-800/mo junior). Sponsorship packages (free tiers, grants) jadi moat. Global companies save by sponsoring vs hiring locally.
 *Action:* Model "sponsorship cost per developer reached" vs localized hiring ROI untuk Cursor/Anthropic pitch. Expect 60%+ discount capture vs direct hiring.
 
 **E2. USD-IDR Volatility (~16,000/USD)**
@@ -35,12 +39,17 @@ Revenue in IDR, expenses partial USD. 5% swing = 2-3% gross margin impact.
 50% Indonesian employees use AI weekly (vs 14% global). Senior devs Jakarta 3-4x Yogya/Bali peers.
 *Action:* FREE entry untuk semua kota — **tidak ada revenue dari participant**. Buying-power segmentation di-monetize via sponsor ROI (curated audience targeting, higher-value Jakarta cohort = premium sponsor metric), bukan via ticket price. Free entry = maximal access = stronger attendance proof untuk sponsor.
 
+<!-- bridge:sources -->
+- VC funding −43.5% YoY ($161.3M, H1 2026): regional venture-funding trackers (DealStreetAsia, Tracxn).
+- USD–IDR ~16,000: Bank Indonesia reference rate, 2026. Weekly AI usage (50% Indonesia vs 14% global): public workplace-AI adoption surveys, 2025.
+<!-- /bridge:sources -->
+
 ---
 
 ## SOCIAL
 
 **S1. Developer AI Tool Adoption Strong, Cursor Penetration Varies**
-Cursor 18% global devs, Indonesia data sparse. JetBrains: 74% devs use specialized AI tools globally. Skepticism "foreign AI bias" real.
+Cursor 18% global devs, Indonesia data sparse. JetBrains: 74% devs use specialized AI tools globally[^1]. Skepticism "foreign AI bias" real.
 *Action:* Partner with Build Club + 2-3 local influencers. Frame Cursor "by developers, for developers".
 
 **S2. Community Culture Differences Real**
@@ -54,6 +63,11 @@ Jakarta hustle/VC-aligned. Yogya academic/skeptical commercialization. Bali life
 ~40% Indonesian devs fluent English; <20% comfortable technical discussion. Cursor docs/support not yet Bahasa.
 *Action:* 15% pilot budget untuk Indonesian materials. Partner Dicoding untuk localization.
 
+<!-- bridge:sources -->
+- AI-tool adoption (Cursor ~18%, specialized AI tools 74%): JetBrains Developer Ecosystem Survey and Stack Overflow Developer Survey, 2024–2025.
+- English-fluency estimates among Indonesian developers: EF EPI and Bridge community estimates.
+<!-- /bridge:sources -->
+
 ---
 
 ## TECHNOLOGICAL
@@ -63,12 +77,17 @@ GPU Merdeka (Lintasarta) + CGK4 (BDx) launched. Sub-20ms Jakarta metro. Outside 
 *Action:* Map GPU availability by city. Offer "Cursor offline mode" workshop untuk underserved. Negotiate Lintasarta discount.
 
 **T2. Cloud Market Growth Accelerating**
-Cloud market 2026: $2.81B. Data center processor CAGR 28.9% (2026-2031).
+Cloud market 2026: $2.81B. Data center processor CAGR 28.9% (2026-2031)[^1].
 *Action:* Target mid-market SaaS ($1-10M ARR) sebagai bridge sponsors.
 
 **T3. Dominant AI Tools Fragmented**
 Global: ChatGPT > Cursor > Claude. Indonesia: Cursor + ChatGPT ~40-50% dev mindshare.
 *Action:* Position Bridge sebagai "tool-agnostic space" — Cursor prominent, tapi integrate Claude/ChatGPT discussions.
+
+<!-- bridge:sources -->
+- Cloud market ($2.81B, 2026) and data-center processor CAGR (28.9%): market-research estimates (Statista / Mordor Intelligence).
+- Infrastructure: GPU Merdeka (Lintasarta) and CGK4 (BDx) public launch announcements, 2025–2026.
+<!-- /bridge:sources -->
 
 ---
 
@@ -92,7 +111,7 @@ Bali: renewable co-working common. Yogya: university LEED venues. Jakarta: mixed
 **L1. PT PMA Tax Structure CRITICAL**
 - Corporate income tax: 22%
 - PPh 26 withholding: 20% pada payment ke foreign service providers
-- UTPR: 15% minimum effective rate (Jan 2026)
+- UTPR: 15% minimum effective rate (Jan 2026)[^1]
 
 Revenue model harus account untuk 20-22% tax leakage. **20% community share harus post-tax, bukan pre-tax** atau model unsustainable.
 *Action:* Engage tax counsel (Vistra, JCSS) by June 2026. Clarify dengan Red Asia: 20% pre-tax gross atau post-tax net? Assume post-tax safe.
@@ -104,6 +123,11 @@ Effective Nov 2023. Attendee data perlu consent framework + data localization.
 **L3. Event Permits & Sponsorship Regulations**
 Permits: BKPM, city admin, venue clearance. Trademark Cursor/Claude/OpenAI harus licensed eksplisit.
 *Action:* Budget 4-6 weeks permit approvals (start April 2026). Request trademark licensing dari Cursor/Anthropic legal.
+
+<!-- bridge:sources -->
+- Tax rates — CIT 22%, PPh 26 20%, global-minimum-tax 15% (from Jan 2026): Indonesian tax regulations (DJP) and OECD Pillar Two adoption.
+- Personal Data Protection Law (UU PDP, No. 27/2022, effective Nov 2023): official statute.
+<!-- /bridge:sources -->
 
 ---
 

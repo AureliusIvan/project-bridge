@@ -33,7 +33,7 @@ Revenue in IDR, expenses partial USD. 5% swing = 2-3% gross margin impact.
 
 **E3. Developer Buying Power Growing tapi Segmented**
 50% Indonesian employees use AI weekly (vs 14% global). Senior devs Jakarta 3-4x Yogya/Bali peers.
-*Action:* 3-tiered ticket pricing (Jakarta $50-80, Yogya $25-40, Bali $20-30). Frame sebagai "equitable access".
+*Action:* FREE entry untuk semua kota — **tidak ada revenue dari participant**. Buying-power segmentation di-monetize via sponsor ROI (curated audience targeting, higher-value Jakarta cohort = premium sponsor metric), bukan via ticket price. Free entry = maximal access = stronger attendance proof untuk sponsor.
 
 ---
 

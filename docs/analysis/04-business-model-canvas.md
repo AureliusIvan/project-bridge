@@ -89,18 +89,19 @@ Bridge melayani tiga segment pelanggan utama dalam ekosistem multi-sided platfor
 
 ### Primary Revenue Model (Recommended Structure):
 
-**Sponsorship Tiering Model (60% dari revenue):**
+> **CORE PRINCIPLE (validated v2):** Bridge revenue adalah **100% sponsor-driven**. **Entry FREE untuk semua attendee — Bridge TIDAK generate revenue dari participant** (no ticketing, no paid passes, no VIP fee). Participant access = 0 friction → maximal attendance → attendance jadi sponsor ROI metric, bukan revenue line.
+
+**Sponsorship Tiering Model (primary & only paid revenue):**
 - **Platinum Sponsor**: IDR 150-200M/kota | naming rights, keynote slot, booth, exclusive community dinner, mentoring hours
 - **Gold Sponsor**: IDR 80-100M/kota | keynote/workshop slot, booth, product showcase
 - **Silver Sponsor**: IDR 40-50M/kota | workshop or booth only
 - **Community Sponsor**: IDR 15-20M/kota | in-kind support (venue, catering, prizes)
 
-**Ticketing & VIP Tiers (25% dari revenue):**
-- **General Admission**: Free (crowd building)
-- **Professional Pass**: IDR 300K-500K (priority seating, networking lunch, swag)
-- **VIP/Founder Pass**: IDR 1.5-2M (all of above + exclusive founder roundtable, 1:1 mentoring)
+**Attendee Access (NON-revenue):**
+- **General Admission**: FREE untuk semua (curated invite via Build Club + GDG + kampus partner)
+- **Pro / VIP experience tiers** (founder roundtable, 1:1 mentoring, priority seating): tetap **gratis** — di-allocate by curation/merit, **bukan dijual**. Funded via sponsor, not participant.
 
-**Recurring Services & Licensing (15% dari revenue):**
+**Recurring Services & Licensing (B2B, non-participant — future):**
 - **Content Licensing**: IDR 5-10M/month untuk repurposing workshop recordings ke Learning Management Systems
 - **Program Management Fee**: IDR 20-30M/quarter untuk communities yang manage ongoing sponsorship relationships
 - **Talent Pipeline Fee**: IDR 3-5M per successful hire placement dari community ke AI companies (future)
@@ -139,7 +140,7 @@ Revenue Sharing:
 - **Venue Partnerships**: 3 anchor venues (1 per kota) via Red Asia Group network
   - Estimated capacity: 300-500 attendees per roadshow
   - Setup requirement: Stage, AV, networking area, sponsor booths
-- **Digital Infrastructure**: Ticketing platform (Eventbrite/custom), CRM (Notion/Pipedrive), analytics dashboard
+- **Digital Infrastructure**: Free RSVP/registration platform (Eventbrite/Luma free tier/custom — no paid checkout), CRM (Notion/Pipedrive), analytics dashboard
 
 ### Financial Resources:
 - **Investor Capital** (Red Asia Group): Seed fund untuk operational runway
@@ -225,6 +226,8 @@ Revenue Sharing:
 
 ## INDICATIVE FINANCIAL MODEL: PILOT 3 KOTA (Q3 2026)
 
+> ⚠️ **SUPERSEDED — legacy optimistic model.** Numbers di bawah (incl. cost % & profit distribution yang derive dari gross ini) adalah draft awal pre-validation. Authoritative validated economics ada di `docs/financial/cost-structure.md` (v3.1) + validated v2 revenue scenarios (Bear 375M / Base 690M / Bull 1.095B). **Revenue 100% sponsor-driven — FREE entry, no participant revenue.**
+
 ### Revenue Projection:
 
 | Revenue Stream | Unit | Rate | Quantity | Total (IDR) |
@@ -234,11 +237,9 @@ Revenue Sharing:
 | Gold (per kota) | Fixed | 90M | 2 | 540M |
 | Silver (per kota) | Fixed | 45M | 3 | 405M |
 | Community Sponsors (per kota) | Fixed | 18M | 2 | 108M |
-| **Ticketing** | | | | |
-| Professional Pass | IDR 400K | 150 | 1,350 | 540M |
-| VIP Pass | IDR 1.5M | 40 | 1,350 | 81M |
+| **Ticketing / participant fees** | — | — | — | **IDR 0 (FREE entry — no participant revenue)** |
 | **Content Licensing** (future projects) | Quoted | 7.5M/mo | 3 mo | 22.5M |
-| **TOTAL GROSS REVENUE** | | | | **IDR 2.22B** |
+| **TOTAL GROSS REVENUE** | | | | **IDR 1.6B** (sponsor + licensing only) |
 
 ### Cost Breakdown:
 
@@ -302,11 +303,11 @@ Revenue Sharing:
 
 ### If Community Adoption Underperforms (attendance <200 per event):
 
-**Pivot C: Hybrid B2B2C Model**
-- Focus on corporate employee programs (bulk ticket sales to tech companies, startups, financial institutions)
-- Charge IDR 500K-1M per employee ticket; let employer subsidize
-- Pro: Reduces dependency on organic community mobilization; leverages corporate training budgets
-- Con: Less organic community building; more transactional relationship
+**Pivot C: Corporate Cohort Sponsorship (B2B — still free to participant)**
+- Sell **corporate-sponsored cohorts** ke tech companies / financial institutions: perusahaan bayar sebagai sponsor untuk reserve N curated seats bagi karyawannya — **karyawan tetap masuk gratis** (perusahaan = sponsor, bukan participant bayar tiket)
+- Price as sponsor package (IDR 25-50M / cohort), bukan per-head ticket — konsisten dengan prinsip no-participant-revenue
+- Pro: Leverages corporate training budgets via sponsor channel; reduces dependency on organic mobilization
+- Con: More transactional relationship; risk dilute community-first positioning
 
 ### If Operational Costs Exceed 40% of Revenue:
 

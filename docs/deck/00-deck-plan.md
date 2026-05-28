@@ -86,10 +86,10 @@ Tone: Tajam, confident, transparan. Pak Damon adalah seasoned operator — tidak
 
 ### Slide 9 — Business Model (Multi-sided platform)
 - **Customer Segments:** AI Companies (primary buyer) | Communities (partners) | Developers (beneficiaries)
-- **Revenue Streams:**
-  - **Sponsorship tiering (60%):** Platinum IDR 150-200M | Gold IDR 80-100M | Silver IDR 40-50M per kota
-  - **Ticketing (25%):** General free / Pro IDR 300-500K / VIP IDR 1.5-2M
-  - **Recurring services (15%):** Content licensing, program mgmt fee, talent pipeline
+- **Revenue Streams — 100% sponsor-driven (validated v2):**
+  - **International sponsor tiering:** Platinum (Cursor anchor) IDR 180-225M | Gold (Anthropic) IDR 105-120M | Silver IDR 30-120M per kota
+  - **Local sponsor (via Redcomm network — make-or-break):** Telkomsel/Indosat/BCA/GoTo 75-200M | local AI startups (Kata.ai/Glair/Datasaur) 30-75M
+  - **FREE entry untuk semua attendee — NO ticket / participant revenue.** Access friction = 0; attendance proof = sponsor ROI metric.
 - **Profit waterfall** (transparency = differentiator):
   - Gross Revenue → Ops Cost → Team Comp → Tax (PT PMA) → **Net Profit → 20% Community / 80% Bridge**
 

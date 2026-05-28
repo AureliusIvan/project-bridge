@@ -30,6 +30,8 @@ This analysis benchmarks free-entry tech event dynamics in Indonesia/SEA 2026 ag
 | **Tech in Asia Jakarta 2025** | 48% | 52% | Larger venue (1,500+), less curated, high casual signups |
 | **Indonesia Startup Summit (free track) 2025** | 55% | 45% | Broad appeal, minimal screening |
 
+<!-- bridge:chart type=bar unit="%" title="Registration-to-attendance conversion by event" data="Google DevFest:65, GDG chapters:68, AWS Community Day:62, FAIS AI Summit:58, Tech in Asia:52, Startup Summit:45" -->
+
 **Indonesian-specific factors influencing higher no-show:**
 - Monsoon seasonality (Jul-Sep risk: flooding, transport disruption)
 - Dual registration behavior (students register multiple events, attend 1-2)
@@ -127,6 +129,8 @@ This analysis benchmarks free-entry tech event dynamics in Indonesia/SEA 2026 ag
 | **Junior devs (1-3yr exp)** | 25% | 150 | Immediate hire-ready + mentor pipeline |
 | **Mid-level dev (3-8yr exp)** | 25% | 150 | Technical decision-maker, influencer |
 | **Senior/founder/CTO (8+yr)** | 10% | 60 | Strategic network, retention value |
+
+<!-- bridge:chart type=donut title="Target 600-person demographic mix (headcount)" data="Students <1yr:240, Junior 1-3yr:150, Mid 3-8yr:150, Senior/CTO 8+yr:60" -->
 
 **Mechanism to achieve 35% experienced (vs 15-25% baseline):**
 
@@ -248,6 +252,8 @@ This **transparency** (post-event ROI measurement) = differentiator vs other eve
 - **Networking quality:** 1,000 in 1,000-cap venue = 100% full; fire code risk; standing-room-only creates friction
 - **Operational risk:** Crowd management, security scaling, Q&A logistics breakdown
 
+<!-- bridge:chart type=bar unit="M" title="Total pilot cost by scenario (IDR M, midpoint)" data="Scenario A · 400:704, Scenario B · 600:803, Scenario C · 1000:951" -->
+
 ### Recommendation: **Scenario B (600 MIXED ATTENDANCE)**
 
 **Rationale:**
@@ -284,6 +290,8 @@ This **transparency** (post-event ROI measurement) = differentiator vs other eve
 | **3-KOTA SUBTOTAL** | 345-726M | 609-996M | +264-390M | |
 | **Shared cost (across 3)** | 88-165M | 88-165M | 0 | Unchanged |
 | **TOTAL PILOT** | **433-891M** | **697-1,161M** | **+264-390M** | **+44-61% pilot cost increase** |
+
+<!-- bridge:chart type=bar unit="M" title="Cost increase by category · 400 to 600 pax (IDR M)" data="Catering:47.5, Security:11.5, Production:7.5, Venue:5, Photo/Video:4, Reg platform:2.5" -->
 
 **Key finding:** Scaling from 350-400 to 600 attendees costs +IDR 264-390M pilot-wide (roughly +IDR 88-130M per city). This is **offset by sponsor revenue growth** (+IDR 200M to 1.2B sponsorship from baseline 800M-1.2B), yielding **net margin expansion** vs cost expansion.
 

@@ -1,0 +1,231 @@
+/* ===========================================================================
+   Bridge Report — print theme (PwC layout system as reference, Bridge brand)
+   Montserrat/Noto Sans + Georgia serif titles. Warm navy + orange.
+   =========================================================================== */
+
+:root {
+  --ink:      #16243B;   /* deep navy — text, headings, structure */
+  --ink-2:    #2A3D5C;
+  --ink-3:    #44587A;
+  --accent:   #E0701A;   /* Bridge warm orange */
+  --accent-d: #B4560F;
+  --accent-2: #1C8C7D;   /* teal secondary highlight */
+  --cream:    #FBF5EE;   /* warm zebra / panel */
+  --peach:    #FBE4D2;   /* highlight tint (heading band, totals) */
+  --peach-top:#F6D7C0;   /* cover gradient top */
+  --band:     #F2F0EB;
+  --line:     #E6E1D8;
+  --line-2:   #D8D2C7;
+  --text:     #1C2733;
+  --muted:    #5E6B7C;
+  --good:     #15633F;  --good-bg: #E8F3EC;
+  --warn:     #8A5A12;  --warn-bg: #FBF1DE;
+  --bad:      #9C2D1C;  --bad-bg:  #FBE9E3;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans:  "Noto Sans", Helvetica, Arial, system-ui, sans-serif;
+  --font-disp:  "Montserrat", "Noto Sans", sans-serif;
+  --mx: 18mm;
+  --my: 19mm;
+}
+
+@page {
+  size: A4;
+  margin: var(--my) var(--mx);
+  @top-right {
+    content: "Bridge   " counter(page);
+    font-family: "Montserrat", sans-serif;
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #8A93A0;
+  }
+}
+@page :first { margin: 0; @top-right { content: none; } }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  font-size: 9.6pt;
+  line-height: 1.5;
+  margin: 0; padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Cover (full-bleed smooth gradient, Bridge brand) -------------------- */
+.report-cover {
+  position: relative;
+  width: 210mm; height: 297mm;
+  page-break-after: always;
+  overflow: hidden;
+  padding: 24mm var(--mx) 22mm;
+  display: flex; flex-direction: column;
+  background:
+    radial-gradient(120% 90% at 100% 100%, rgba(224,112,26,0.10) 0%, transparent 45%),
+    linear-gradient(157deg, var(--peach-top) 0%, var(--cream) 34%, #FFFFFF 72%);
+}
+/* contained arc motif bottom-right — never clipped at an awkward angle */
+.report-cover .cover-arc {
+  position: absolute;
+  right: -40mm; bottom: -40mm;
+  width: 150mm; height: 150mm;
+  border: 2.5px solid rgba(224,112,26,0.30);
+  border-radius: 50%;
+}
+.report-cover .cover-arc::after {
+  content: "";
+  position: absolute; inset: 22mm;
+  border: 2.5px solid rgba(28,140,125,0.22);
+  border-radius: 50%;
+}
+
+.brandmark { display: flex; align-items: center; gap: 11px; margin-bottom: 30mm; z-index: 2; }
+.brandmark .arch {
+  width: 38px; height: 19px;
+  border: 3.5px solid var(--accent);
+  border-bottom: none;
+  border-radius: 19px 19px 0 0;
+  position: relative;
+}
+.brandmark .arch::before, .brandmark .arch::after {
+  content: ""; position: absolute; bottom: -7px; width: 3.5px; height: 8px; background: var(--accent);
+}
+.brandmark .arch::before { left: 1px; } .brandmark .arch::after { right: 1px; }
+.brandmark .word {
+  font-family: var(--font-disp); font-weight: 700;
+  font-size: 20pt; color: var(--ink); letter-spacing: -0.3px; line-height: 1;
+}
+
+.report-cover .cover-spacer { flex: 1; }
+.report-cover .kicker {
+  font-family: var(--font-disp); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 3px;
+  font-size: 9pt; color: var(--accent-d); margin-bottom: 8px; z-index: 2;
+}
+.report-cover h1 {
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: 33pt; line-height: 1.1; margin: 0 0 9mm;
+  max-width: 16ch; color: var(--ink); z-index: 2;
+}
+.report-cover .cover-date {
+  font-family: var(--font-disp); font-size: 10.5pt; font-weight: 600;
+  color: var(--ink-2); z-index: 2;
+}
+.report-cover .cover-rule { width: 60px; height: 4px; background: var(--accent); border-radius: 3px; margin: 16px 0 0; z-index: 2; }
+.report-cover .cover-foot {
+  position: absolute; left: var(--mx); right: var(--mx); bottom: 16mm;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-disp); font-size: 7.5pt; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--muted);
+  border-top: 1px solid var(--line-2); padding-top: 9px; z-index: 2;
+}
+
+/* ---- Content ------------------------------------------------------------- */
+.content { padding: 0; }
+.content > h1 { display: none; }
+
+/* Section heading — orange text, new page per context */
+.content h2 {
+  page-break-before: always;
+  page-break-after: avoid;
+  font-family: var(--font-disp);
+  font-size: 16pt; font-weight: 700; color: var(--accent);
+  margin: 0 0 11px; padding: 0;
+  letter-spacing: -0.2px;
+}
+/* first section flows after the intro — only 2nd+ sections start a fresh page */
+.content > h2:first-child,
+.content h2.first-section { page-break-before: avoid; }
+
+.content h3 {
+  font-family: var(--font-disp); font-size: 11pt; font-weight: 700;
+  color: var(--ink-2); margin: 16px 0 6px; page-break-after: avoid;
+  padding-left: 11px; border-left: 3px solid var(--accent);
+}
+.content h4 {
+  font-family: var(--font-disp); font-size: 9.6pt; font-weight: 700;
+  color: var(--ink-3); margin: 12px 0 4px; page-break-after: avoid;
+}
+.content p { margin: 7px 0; }
+.content strong { color: var(--ink); font-weight: 700; }
+.content a { color: var(--accent-d); text-decoration: none; border-bottom: 1px solid var(--peach); }
+.content ul, .content ol { margin: 7px 0; padding-left: 20px; }
+.content li { margin: 3px 0; }
+.content li::marker { color: var(--accent); }
+/* bold orange standoff separator */
+.content hr { border: none; height: 3px; background: var(--accent); border-radius: 2px; margin: 16px 0; }
+
+/* ---- Tables — scannable, color-highlighted (#5, #6) ---------------------- */
+.content table {
+  width: 100%; border-collapse: collapse; font-size: 8.7pt;
+  margin: 12px 0 16px; page-break-inside: avoid;
+  border-radius: 8px; overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.content thead th {
+  background: var(--ink); color: #fff;
+  font-family: var(--font-disp); font-weight: 600; font-size: 7.8pt;
+  text-transform: uppercase; letter-spacing: 0.4px;
+  text-align: left; padding: 8px 10px;
+}
+.content tbody td {
+  padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top;
+}
+.content tbody tr:nth-child(even) { background: var(--cream); }
+.content tbody tr:last-child td { border-bottom: none; }
+.content td.num, .content th.num {
+  text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.content td.num { font-weight: 600; color: var(--ink); }
+.content tbody tr.total-row { background: var(--peach) !important; }
+.content tbody tr.total-row td { font-weight: 800; color: var(--ink); border-top: 2px solid var(--accent); }
+
+/* ---- Callouts & highlights (#6) ------------------------------------------ */
+.content blockquote, .content .callout {
+  margin: 12px 0; padding: 11px 15px;
+  background: var(--cream); border-left: 4px solid var(--ink-3);
+  border-radius: 0 7px 7px 0; font-size: 9pt;
+}
+.content blockquote p { margin: 4px 0; }
+.content blockquote p:first-child { margin-top: 0; } .content blockquote p:last-child { margin-bottom: 0; }
+.content .callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.content .callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.content .callout-warn, .content .callout-warn strong { color: #6f4708; }
+.content .callout-good strong { color: var(--good); }
+
+/* ---- Code / pre ---------------------------------------------------------- */
+.content pre {
+  background: var(--ink); color: #E7EDF5; border-radius: 8px;
+  padding: 13px 15px; font-family: "Liberation Mono", ui-monospace, monospace;
+  font-size: 8.3pt; line-height: 1.55; page-break-inside: avoid; overflow-x: auto;
+}
+.content pre code { color: inherit; background: none; }
+.content code {
+  font-family: "Liberation Mono", ui-monospace, monospace;
+  background: var(--band); padding: 1px 5px; border-radius: 4px;
+  font-size: 8.5pt; color: var(--ink-2);
+}
+
+/* ---- Charts (inline SVG, offline, vector) -------------------------------- */
+.chart { margin: 14px 0 18px; padding: 12px 14px; background: var(--cream); border: 1px solid var(--line); border-radius: 10px; page-break-inside: avoid; }
+.chart svg { display: block; }
+.chart .cl { font-family: var(--font-sans); font-size: 8.6pt; fill: var(--text); }
+.chart .cv { font-family: var(--font-disp); font-weight: 700; font-size: 8.6pt; fill: var(--ink); }
+.chart figcaption { font-family: var(--font-disp); font-weight: 700; font-size: 8.5pt; color: var(--muted); text-align: center; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.6px; }
+.chart-donut .donut-wrap { display: flex; align-items: center; gap: 18px; }
+.chart-donut .legend { flex: 1; }
+.chart-donut .lg { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 9pt; }
+.chart-donut .sw { width: 11px; height: 11px; border-radius: 3px; flex: 0 0 auto; }
+.chart-donut .ll { color: var(--text); flex: 1; }
+.chart-donut .lv { font-family: var(--font-disp); font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+/* ---- Hero stat band (optional --stats) ----------------------------------- */
+.stat-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 2px 0 18px; }
+.stat-card {
+  background: var(--cream); border: 1px solid var(--line);
+  border-top: 3px solid var(--accent); border-radius: 10px; padding: 13px 14px;
+}
+.stat-card .v { font-family: var(--font-disp); font-weight: 800; font-size: 17pt; color: var(--ink); line-height: 1; }
+.stat-card .k { font-size: 7.4pt; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin-top: 7px; font-weight: 600; }
+.stat-card:nth-child(even) { border-top-color: var(--accent-2); }

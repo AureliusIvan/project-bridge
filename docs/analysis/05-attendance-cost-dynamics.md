@@ -162,32 +162,21 @@ This analysis benchmarks free-entry tech event dynamics in Indonesia/SEA 2026 ag
 
 ## 5. QUALITY CONTROL MECHANISM
 
-### Two-Tier RSVP Architecture
+<div class="qc-sub"><span class="bar"></span><span class="h">Two-Tier RSVP Architecture</span><span class="meta">Pro · General</span></div>
+<div class="spec">
+<div class="spec-row"><div class="corner-cell"></div><div class="track-head pro"><div class="tname">Tier 1 · <span class="nm">Pro Track</span></div><div class="capline"><span class="cap">300–350</span><span class="capunit">cap</span></div><div class="access">Invite-only · screened</div></div><div class="track-head gen"><div class="tname">Tier 2 · <span class="nm">General Track</span></div><div class="capline"><span class="cap">400–450</span><span class="capunit">cap</span></div><div class="access">Open · first-come, first-served</div></div></div>
+<div class="spec-row"><div class="row-label">Eligibility</div><div class="cell">2+ years dev experience <span class="accent">or</span> a build / research portfolio — GitHub stars, research pub, startup founder.</div><div class="cell gen-col">Open to all. Students and juniors actively encouraged.</div></div>
+<div class="spec-row"><div class="row-label">Channel</div><div class="cell">Build Club mailing, GDG chapters, past DevFest attendees, Cursor community.</div><div class="cell gen-col">Standard registration form or social login — GitHub / LinkedIn.</div></div>
+<div class="spec-row"><div class="row-label">Turnaround</div><div class="cell">Application reviewed in <span class="accent">48–72 hrs</span>.</div><div class="cell gen-col">Instant — no screening step.</div></div>
+<div class="spec-row"><div class="row-label">Benefit</div><div class="cell">VIP lounge · exclusive sponsor 1:1 · priority speaker Q&amp;A.</div><div class="cell gen-col">Main auditorium · keynote · group breakout sessions.</div></div>
+<div class="spec-row"><div class="row-label">Catering</div><div class="cell">Elevated — sushi &amp; noodle bar.</div><div class="cell gen-col">Standard — coffee + lunch box.</div></div>
+</div>
+<div class="qc-band"><div class="bcap">Trade-off</div><div class="qstat"><div class="val">+5–10</div><div class="lab">hrs admin / city</div><div class="desc">Screening &amp; tier assignment overhead.</div></div><div class="qstat"><div class="val">35–40%</div><div class="lab">pro attendees</div><div class="desc">Up from a 15–25% baseline.</div></div><div class="qstat hero"><div class="val">+50–80%</div><div class="lab">sponsor ROI</div><div class="desc">Net return on the curation effort.</div></div></div>
 
-**TIER 1: Pro Track (Invite-only, 300-350 cap)**
-- Screening criteria: 2+ years dev experience OR build/research portfolio (GitHub stars, research pub, startup founder)
-- Invite channel: Build Club mailing, GDG chapters, past DevFest attendees, Cursor community
-- Application form turnaround: 48-72 hours
-- Premium benefit: VIP lounge, exclusive sponsor 1:1, priority speaker Q&A
-- Catering: elevated (sushi/noodle bar vs standard snacks)
-
-**TIER 2: General Track (Open, 400-450 cap, FCFS)**
-- Open to all (no screening); students/juniors encouraged
-- Registration via standard form or social login (GitHub/LinkedIn)
-- Standard benefits: main auditorium, keynote, group breakout sessions
-- Catering: standard (coffee + lunch box)
-
-**Operational trade-off:**
-- +5-10 hours admin time per city (screening, tier assignment)
-- Benefit: 35-40% professional attendee (vs 15-25% baseline) → **sponsor ROI +50-80%**
-
-### Registration Platform Requirement
-
-Current assumption (Luma free tier) insufficient. Upgrade to:
-- **Splash or Eventbrite paid tier** (~IDR 1-2M per city) — allows custom form fields + approval workflow
-- OR **Luma Business + Zapier integration** (IDR 2.4M 6-month contract) — auto-screening logic
-
-**Recommended:** Splash (better form flexibility). Cost impact: +IDR 3-6M total (negligible).
+<div class="qc-sub"><span class="bar"></span><span class="h">Registration Platform Requirement</span><span class="meta">Tooling</span></div>
+<p class="lead">Current assumption — the <b>Luma free tier</b> — is insufficient. Custom form fields and an approval workflow are required to run screening. Two viable upgrades:</p>
+<div class="options"><div class="opt rec"><div class="recpill">Recommended</div><div class="ohead"><div class="oname">Splash / Eventbrite paid tier</div><div class="price">~IDR 1–2M / city</div></div><div class="odesc">Custom form fields plus a built-in approval workflow. Best form flexibility for the screening flow.</div></div><div class="opt"><div class="ohead"><div class="oname">Luma Business + Zapier</div><div class="price">IDR 2.4M / 6-mo</div></div><div class="odesc">Auto-screening logic via integration. Contract commitment; less flexible on form design.</div></div></div>
+<div class="verdict"><div class="vk">Recommendation</div><div class="vt"><b>Adopt Splash</b> for its form flexibility. Net cost impact <b>+IDR 3–6M total</b> — negligible against the projected sponsor ROI.</div></div>
 
 ---
 

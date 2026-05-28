@@ -241,3 +241,72 @@ body {
 .stat-card .v { font-family: var(--font-disp); font-weight: 800; font-size: 17pt; color: var(--ink); line-height: 1; }
 .stat-card .k { font-size: 7.4pt; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin-top: 7px; font-weight: 600; }
 .stat-card:nth-child(even) { border-top-color: var(--accent-2); }
+
+/* ===========================================================================
+   Spec-sheet / band / option-card / verdict components
+   (from the "Quality Control Mechanism" design; mono = Liberation Mono)
+   =========================================================================== */
+:root { --font-mono: "Liberation Mono", ui-monospace, monospace; }
+
+/* orange-bar subheading */
+.content .qc-sub { display: flex; align-items: center; gap: 11px; margin: 22px 0 12px; page-break-after: avoid; }
+.content .qc-sub .bar { width: 4px; height: 17px; background: var(--accent); flex: 0 0 auto; }
+.content .qc-sub .h { font-family: var(--font-disp); font-size: 12.5pt; font-weight: 700; color: var(--ink-2); letter-spacing: 0.2px; }
+.content .qc-sub .meta { margin-left: auto; font-family: var(--font-mono); font-size: 7pt; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+
+/* two-tier spec sheet */
+.content .spec { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 4px 0; page-break-inside: avoid; }
+.content .spec-row { display: grid; grid-template-columns: 116px 1fr 1fr; }
+.content .spec-row + .spec-row { border-top: 1px solid var(--line); }
+.content .track-head { padding: 12px 15px 13px; display: flex; flex-direction: column; gap: 6px; }
+.content .track-head.pro { background: var(--ink-2); }
+.content .track-head.gen { background: #F6F7F9; }
+.content .corner-cell { background: #fff; border-right: 1px solid var(--line); }
+.content .track-head .tname { font-family: var(--font-mono); font-size: 7.3pt; letter-spacing: 1.3px; text-transform: uppercase; font-weight: 600; }
+.content .track-head.pro .tname { color: #F4B988; }
+.content .track-head.gen .tname { color: var(--accent); }
+.content .track-head.pro .tname .nm { color: #fff; }
+.content .track-head.gen .tname .nm { color: var(--ink-2); }
+.content .track-head .capline { display: flex; align-items: baseline; gap: 7px; }
+.content .track-head .cap { font-family: var(--font-disp); font-size: 21pt; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
+.content .track-head.pro .cap { color: #fff; }
+.content .track-head.gen .cap { color: var(--ink-2); }
+.content .track-head .capunit { font-size: 8pt; font-weight: 600; }
+.content .track-head.pro .capunit { color: #BCC6D6; }
+.content .track-head.gen .capunit { color: var(--ink-3); }
+.content .track-head .access { font-size: 8.4pt; font-weight: 500; }
+.content .track-head.pro .access { color: #BCC6D6; }
+.content .track-head.gen .access { color: var(--ink-3); }
+.content .row-label { padding: 10px 13px; background: #FCFCFD; border-right: 1px solid var(--line); font-family: var(--font-mono); font-size: 7pt; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: flex-start; }
+.content .spec .cell { padding: 10px 15px; font-size: 8.7pt; line-height: 1.42; color: var(--text); }
+.content .spec .cell.gen-col { border-left: 1px solid var(--line); background: #FCFCFD; }
+.content .spec .cell .accent { color: var(--ink-2); font-weight: 700; }
+
+/* captioned ROI band */
+.content .qc-band { margin: 16px 0; display: grid; grid-template-columns: auto 1fr 1.1fr 1.2fr; align-items: stretch; border: 1px solid #F0D3B8; background: #FBEEE2; border-radius: 8px; overflow: hidden; page-break-inside: avoid; }
+.content .qc-band .bcap { background: var(--accent); color: #fff; padding: 0 15px; display: flex; align-items: center; font-family: var(--font-mono); font-size: 7.3pt; letter-spacing: 1.3px; text-transform: uppercase; font-weight: 600; max-width: 78px; line-height: 1.4; }
+.content .qc-band .qstat { padding: 13px 16px; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+.content .qc-band .qstat + .qstat, .content .qc-band .bcap + .qstat { border-left: 1px solid #F0D3B8; }
+.content .qc-band .qstat .val { font-family: var(--font-disp); font-size: 22pt; font-weight: 800; color: var(--ink-2); line-height: 0.95; letter-spacing: -0.5px; white-space: nowrap; }
+.content .qc-band .qstat.hero .val { color: var(--accent); }
+.content .qc-band .qstat .lab { font-family: var(--font-mono); font-size: 6.5pt; letter-spacing: 1.3px; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.content .qc-band .qstat .desc { font-size: 8pt; color: var(--ink-3); line-height: 1.35; }
+
+/* platform option cards */
+.content .lead { font-size: 9.2pt; color: var(--ink-3); line-height: 1.5; margin: 4px 0 12px; }
+.content .lead b { color: var(--ink-2); font-weight: 700; }
+.content .options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0; }
+.content .opt { border: 1px solid var(--line); border-radius: 8px; padding: 22px 16px 15px; display: flex; flex-direction: column; gap: 8px; position: relative; page-break-inside: avoid; }
+.content .opt .ohead { align-items: center; }
+.content .opt.rec { border-color: var(--accent); }
+.content .opt .ohead { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.content .opt .oname { font-family: var(--font-disp); font-size: 10.5pt; font-weight: 700; color: var(--ink-2); line-height: 1.2; }
+.content .opt .price { font-family: var(--font-mono); font-size: 8pt; color: var(--accent); font-weight: 600; white-space: nowrap; }
+.content .opt .odesc { font-size: 8.5pt; color: var(--ink-3); line-height: 1.45; }
+.content .recpill { position: absolute; top: 0; right: 0; background: var(--accent); color: #fff; font-family: var(--font-mono); font-size: 6.3pt; letter-spacing: 1.3px; text-transform: uppercase; padding: 4px 9px; font-weight: 600; border-radius: 0 7px 0 7px; }
+
+/* navy verdict bar */
+.content .verdict { margin: 14px 0 2px; display: flex; align-items: center; gap: 13px; padding: 12px 16px; background: var(--ink-2); border-radius: 8px; page-break-inside: avoid; }
+.content .verdict .vk { font-family: var(--font-mono); font-size: 7.2pt; letter-spacing: 1.3px; text-transform: uppercase; color: #F4B988; font-weight: 600; flex-shrink: 0; }
+.content .verdict .vt { font-size: 9pt; line-height: 1.4; color: #E4E8EE; }
+.content .verdict .vt b { color: #fff; font-weight: 700; }

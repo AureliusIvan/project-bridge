@@ -1,0 +1,14 @@
+{
+  "name": "bridge-pdf",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Markdown -> enterprise-grade PDF pipeline for Bridge docs",
+  "bin": {
+    "bridge-pdf": "./build.mjs"
+  },
+  "dependencies": {
+    "marked": "^15.0.12",
+    "puppeteer-core": "^23.11.1"
+  }
+}

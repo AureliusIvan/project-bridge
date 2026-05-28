@@ -1,0 +1,43 @@
+{
+  "skill_name": "pwc-report-design-system",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Using the pwc-report-design-system skill, build a PwC-style PDF from evals/files/sample-mini-report.md. Output to outputs/bridge-transparency-pwc.pdf in your working directory. Run validate_pwc_output.py on the PDF and fix until validation passes.",
+      "expected_output": "A multi-page PDF with peach cover, TOC with orange numerals, 2 section openers, sidebar layout, orange stat callout, back matter; validate script exits 0.",
+      "files": ["evals/files/sample-mini-report.md"],
+      "expectations": [
+        "Output file bridge-transparency-pwc.pdf exists",
+        "HTML or PDF contains PwC orange hex #D04A02 or pwc-theme class names",
+        "validate_pwc_output.py exits 0 when run on the output PDF",
+        "Transcript documents reading SKILL.md and following its workflow",
+        "build-pwc.mjs was used (not build.mjs / Bridge theme.css)",
+        "Output does not contain Bridge theme tokens #0C1E38 or cover-mark"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Re-skin docs/analysis/02-pestel.md into a PwC-style report PDF (max 6 pages). Use section openers for POLITICAL, ECONOMIC, and TECHNOLOGICAL blocks. Save as outputs/Bridge-PESTEL-pwc.pdf. Validate with validate_pwc_output.py.",
+      "expected_output": "PESTEL content in PwC visual system with至少 3 section openers and passing validation.",
+      "files": [],
+      "expectations": [
+        "Output file Bridge-PESTEL-pwc.pdf exists",
+        "PDF contains PESTEL or political content from source doc",
+        "validate_pwc_output.py exits 0",
+        "Uses peach/cover-pwc styling not navy Bridge cover"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Compare docs/analysis/pwc-level-report.pdf page 1 (cover) and page 2 (TOC) to a new 2-page sample you generate. Write outputs/pwc-design-audit.md listing: (a) token matches, (b) layout gaps, (c) concrete CSS fixes in tools/pdf/pwc-theme.css. Then apply the top 2 CSS fixes and rebuild a 2-page sample as outputs/pwc-2page-sample.pdf.",
+      "expected_output": "Audit markdown plus improved 2-page PDF after CSS iteration.",
+      "files": [],
+      "expectations": [
+        "outputs/pwc-design-audit.md exists with sections for tokens, layout gaps, and CSS fixes",
+        "outputs/pwc-2page-sample.pdf exists",
+        "Audit references specific hex values from design-tokens.md",
+        "pwc-theme.css was modified at least once"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1140 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><style>/* ===========================================================================
+   Bridge — Enterprise Report Theme
+   Markdown -> HTML -> Chrome print-to-PDF
+   Palette: deep ink-navy primary + warm amber accent (global AI x Indonesia)
+   Type: Montserrat (display) + Noto Sans (body) — both local, no network
+   =========================================================================== */
+
+:root {
+  --ink:       #0C1E38;   /* primary deep navy */
+  --ink-2:     #16335C;   /* lighter navy */
+  --ink-3:     #2B4A78;
+  --accent:    #E8A23B;   /* warm amber */
+  --accent-d:  #C47F1B;
+  --teal:      #1FA89A;   /* secondary accent */
+  --paper:     #FFFFFF;
+  --soft:      #F5F8FC;   /* soft panel bg */
+  --soft-2:    #EEF3F9;
+  --line:      #DCE5EF;
+  --line-2:    #C7D4E3;
+  --text:      #1A2733;
+  --muted:     #5E7188;
+  --good:      #137a4a;
+  --good-bg:   #E7F5ED;
+  --warn:      #B7791F;
+  --warn-bg:   #FBF3E2;
+  --bad:       #B4341F;
+  --bad-bg:    #FBECE8;
+}
+
+/* ---- Page setup -------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+}
+@page :first { margin: 0; }
+
+* { box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: "Noto Sans", system-ui, sans-serif;
+  color: var(--text);
+  font-size: 9.6pt;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Cover page -------------------------------------------------------- */
+.cover {
+  position: relative;
+  height: 297mm;
+  width: 210mm;
+  background:
+    radial-gradient(1200px 600px at 78% -8%, rgba(232,162,59,0.18), transparent 55%),
+    radial-gradient(900px 700px at -10% 110%, rgba(31,168,154,0.16), transparent 50%),
+    linear-gradient(150deg, var(--ink) 0%, var(--ink-2) 60%, #0a1a30 100%);
+  color: #fff;
+  page-break-after: always;
+  overflow: hidden;
+  padding: 30mm 22mm;
+  display: flex;
+  flex-direction: column;
+}
+.cover::before {
+  /* subtle bridge-arc motif */
+  content: "";
+  position: absolute;
+  right: -120px; top: 120px;
+  width: 520px; height: 520px;
+  border: 1.5px solid rgba(255,255,255,0.10);
+  border-radius: 50%;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  right: -40px; top: 220px;
+  width: 360px; height: 360px;
+  border: 1.5px solid rgba(232,162,59,0.30);
+  border-radius: 50%;
+}
+.cover-brand {
+  display: flex; align-items: center; gap: 12px;
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+.cover-mark {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-d));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: var(--ink); font-size: 19px;
+  box-shadow: 0 6px 18px rgba(232,162,59,0.35);
+}
+.cover-brand .name { font-weight: 700; font-size: 16pt; }
+.cover-brand .sub  { font-weight: 400; font-size: 9pt; color: rgba(255,255,255,0.65); letter-spacing: 1.5px; text-transform: uppercase; }
+
+.cover-spacer { flex: 1; }
+
+.cover-kicker {
+  font-family: "Montserrat", sans-serif;
+  text-transform: uppercase; letter-spacing: 3px;
+  font-size: 9.5pt; font-weight: 600;
+  color: var(--accent);
+  z-index: 2;
+}
+.cover h1 {
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 33pt;
+  line-height: 1.08;
+  margin: 10px 0 14px;
+  letter-spacing: -0.5px;
+  z-index: 2;
+  max-width: 15ch;
+}
+.cover .lede {
+  font-size: 11.5pt;
+  color: rgba(255,255,255,0.82);
+  max-width: 46ch;
+  line-height: 1.55;
+  z-index: 2;
+}
+.cover-rule {
+  width: 64px; height: 4px; border-radius: 3px;
+  background: var(--accent);
+  margin: 20px 0 0;
+  z-index: 2;
+}
+.cover-meta {
+  margin-top: 30mm;
+  display: grid; grid-template-columns: repeat(3, auto);
+  gap: 26px 44px; justify-content: start;
+  z-index: 2;
+}
+.cover-meta .label {
+  text-transform: uppercase; letter-spacing: 1.5px;
+  font-size: 7.5pt; color: rgba(255,255,255,0.55);
+  font-family: "Montserrat", sans-serif; font-weight: 600;
+  margin-bottom: 3px;
+}
+.cover-meta .val { font-size: 10.5pt; color: #fff; font-weight: 600; }
+.cover-foot {
+  position: absolute; left: 22mm; right: 22mm; bottom: 18mm;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 8pt; color: rgba(255,255,255,0.55);
+  border-top: 1px solid rgba(255,255,255,0.14);
+  padding-top: 10px; z-index: 2;
+}
+.confidential {
+  font-family: "Montserrat", sans-serif; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+}
+
+/* ---- Body content ------------------------------------------------------ */
+.content { padding: 0; }
+
+h1, h2, h3, h4 { font-family: "Montserrat", sans-serif; color: var(--ink); }
+
+/* Section headers (## -> numbered band) */
+.content h2 {
+  font-size: 15pt;
+  font-weight: 700;
+  margin: 26px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line-2);
+  letter-spacing: -0.2px;
+  page-break-after: avoid;
+}
+.content h3 {
+  font-size: 11.5pt; font-weight: 700; color: var(--ink-2);
+  margin: 18px 0 7px; page-break-after: avoid;
+}
+.content h4 {
+  font-size: 10pt; font-weight: 700; color: var(--ink-3);
+  margin: 14px 0 5px; page-break-after: avoid;
+}
+.content > h1 { display: none; } /* title lives on cover */
+
+p { margin: 7px 0; }
+strong { color: var(--ink); font-weight: 700; }
+a { color: var(--ink-3); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+ul, ol { margin: 7px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
+
+/* ---- Tables ------------------------------------------------------------ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+  font-size: 8.8pt;
+  page-break-inside: avoid;
+  box-shadow: 0 1px 0 var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+thead th {
+  background: var(--ink);
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 8pt;
+  text-align: left;
+  padding: 8px 10px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: var(--soft); }
+tbody tr:last-child td { border-bottom: none; }
+
+/* numeric right-align */
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* total / emphasis rows (detected: cell starts with bold) */
+tbody tr.total-row {
+  background: var(--soft-2) !important;
+  border-top: 2px solid var(--ink);
+}
+tbody tr.total-row td { font-weight: 700; color: var(--ink); font-size: 9.2pt; }
+
+/* ---- Callouts (from blockquotes & ⚠️/✅ paragraphs) -------------------- */
+blockquote, .callout {
+  margin: 12px 0;
+  padding: 12px 16px 12px 16px;
+  background: var(--soft);
+  border-left: 4px solid var(--ink-3);
+  border-radius: 0 8px 8px 0;
+  font-size: 9pt;
+}
+blockquote p { margin: 4px 0; }
+blockquote p:first-child { margin-top: 0; }
+blockquote p:last-child { margin-bottom: 0; }
+
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-bad  { background: var(--bad-bg);  border-left-color: var(--bad); }
+.callout-warn strong, .callout-warn { color: #7c4a06; }
+.callout-good strong { color: var(--good); }
+.callout-bad strong  { color: var(--bad); }
+
+/* ---- Code / pre (the Path B sample budget block) ----------------------- */
+pre {
+  background: var(--ink);
+  color: #E6EDF6;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: "Liberation Mono", ui-monospace, monospace;
+  font-size: 8.4pt;
+  line-height: 1.55;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+pre code { color: inherit; background: none; }
+code {
+  font-family: "Liberation Mono", ui-monospace, monospace;
+  background: var(--soft-2);
+  padding: 1px 5px; border-radius: 4px; font-size: 8.6pt;
+  color: var(--ink-2);
+}
+
+/* ---- Stat band (auto-injected from TL;DR) ------------------------------ */
+.stat-band {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 4px 0 22px;
+}
+.stat-card {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 13px 14px;
+}
+.stat-card .v { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 17pt; color: var(--ink); line-height: 1; }
+.stat-card .k { font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-top: 7px; font-weight: 600; }
+.stat-card.accent { border-top-color: var(--teal); }
+.stat-card.accent .v { color: var(--ink-2); }
+
+/* ---- Section divider intro (executive summary panel) ------------------- */
+.exec-panel {
+  background: linear-gradient(135deg, var(--soft) 0%, #fff 100%);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 2px 0 18px;
+}
+.exec-panel h2 { border: none; margin-top: 0; }
+
+/* keep section heads with following content */
+.content h2 + p, .content h2 + table, .content h3 + p, .content h3 + table { page-break-before: avoid; }
+</style></head>
+<body>
+  <section class="cover">
+    <div class="cover-brand">
+      <div class="cover-mark">B</div>
+      <div><div class="name">Bridge</div><div class="sub">AI × Indonesia · Pilot</div></div>
+    </div>
+    <div class="cover-spacer"></div>
+    <div class="cover-kicker">Financial Model · Pilot Budget</div>
+    <h1>Bridge Pilot — Cost Structure</h1>
+    <div class="lede">Validated cost structure for the 3-city AI roadshow pilot (Jakarta · Yogyakarta · Bali) — 100 pax scale, free entry, sponsor-driven.</div>
+    <div class="cover-rule"></div>
+    <div class="cover-meta"><div><div class="label">Prepared for</div><div class="val">Pak Damon — Red Asia Group</div></div><div><div class="label">Prepared by</div><div class="val">Bridge Founding Team</div></div><div><div class="label">Date</div><div class="val">29 May 2026</div></div><div><div class="label">Version</div><div class="val">v3.1</div></div><div><div class="label">Status</div><div class="val">Validated · 100 pax scale</div></div><div><div class="label">Classification</div><div class="val">Confidential</div></div></div>
+    <div class="cover-foot">
+      <span>Bridge Pilot — Q3/Q4 2026 Roadshow</span>
+      <span class="confidential">Confidential</span>
+    </div>
+  </section>
+<main class="content"><div class="stat-band"><div class="stat-card"><div class="v">≈200M</div><div class="k">Mid Planning</div></div><div class="stat-card accent"><div class="v">160–210M</div><div class="k">Pak Damon Ask</div></div><div class="stat-card"><div class="v">100 × 3</div><div class="k">Pilot Scale</div></div><div class="stat-card accent"><div class="v">≈70M</div><div class="k">Minimum Floor</div></div></div><h1>Bridge Pilot — Cost Structure (VALIDATED v3 — 100 pax scale)</h1>
+<blockquote>
+<p><strong>Last updated:</strong> 2026-05-29 — post 5-subagent validation (catering, hotel/travel, production, media partners, operational hidden costs)</p>
+<p><strong>MAJOR CHANGE from v2:</strong></p>
+<ul>
+<li><strong>Attendance limited to 100 pax max per event</strong> (was 600)</li>
+<li>Catering ceiling <strong>IDR 75K/pax</strong> (nasi kotak format)</li>
+<li>Hotel 3-star + travel breakdown per kota</li>
+<li>Production has 2 options: Pro vs Student collab</li>
+<li>Operational hidden costs surfaced</li>
+<li>Media partner section added (separate section in deck)</li>
+</ul>
+<p><strong>Strategy assumptions:</strong></p>
+<ul>
+<li>FREE entry for all attendees</li>
+<li>Kampus partnership per kota (venue cost minimal)</li>
+<li>Founders unpaid for pilot</li>
+<li>Ride Red Asia Group entity (no PT PMA setup)</li>
+<li>Q3-Q4 2026 timeline</li>
+</ul>
+</blockquote>
+<hr>
+<h2>TL;DR — v3 Numbers (100 pax scale)</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th class="num">3-kota Total (IDR)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>Venue (kampus MoU)</td>
+<td class="num">0–60M</td>
+<td>Mostly nominal/in-kind</td>
+</tr>
+<tr class="">
+<td>Catering (65 box × 75K × 3 kota)</td>
+<td class="num">14–22M</td>
+<td>Order 65% of RSVP karena no-show</td>
+</tr>
+<tr class="">
+<td>Production (Hybrid Pro+Student)</td>
+<td class="num">33–40M</td>
+<td>-25% vs full pro</td>
+</tr>
+<tr class="">
+<td>Hotel + Travel founders (<strong>2 separate rooms</strong>)</td>
+<td class="num">48–62M</td>
+<td>Flight = biggest line. Twin-sharing N/A (mixed-gender team)</td>
+</tr>
+<tr class="">
+<td>Operational hidden cost</td>
+<td class="num">18–45M</td>
+<td>Reg platform, badge, banner, etc</td>
+</tr>
+<tr class="">
+<td>Paid ads (minimal)</td>
+<td class="num">9–15M</td>
+<td>Community channels dominant</td>
+</tr>
+<tr class="">
+<td>Marketing one-time (logo, branding)</td>
+<td class="num">2–5M</td>
+<td>Reusable across pilot</td>
+</tr>
+<tr class="total-row">
+<td><strong>TOTAL</strong></td>
+<td class="num"><strong>138–275M</strong></td>
+<td>Way lower than v2 (was 500-700M)</td>
+</tr>
+<tr class="">
+<td><strong>Realistic planning</strong></td>
+<td><strong>~200M</strong></td>
+<td>Mid-mid scenario</td>
+</tr>
+</tbody></table>
+<p><strong>Pak Damon ask revised: IDR 160–210M</strong> (compressed dari 200-350M karena scale 100 pax much smaller; +8.25M from v3 karena 2 rooms required).</p>
+<div class="callout callout-warn"><p>⚠️ <strong>Bigger picture:</strong> Smaller scale = smaller revenue too. Need to recalibrate sponsor pitch (sponsor value depends on attendee count).</p></div>
+<hr>
+<h2>1. CATERING — Validated 75K/pax Format</h2>
+<p><strong>Format recommended:</strong> Nasi kotak premium + light snack box + kopi/teh self-service.</p>
+<h3>Anti-waste rule: Order 65-70 box for 100 RSVP (35-40% no-show benchmark)</h3>
+<h3>Jakarta — Vendor Shortlist</h3>
+<table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Paket</th>
+<th class="num">Harga</th>
+<th>Contact</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td><strong>D&#39;Pawon Catering</strong></td>
+<td>Paket F (nasi kotak)</td>
+<td class="num">37.5K</td>
+<td>dpawoncatering.com / WA 0821-1319-3570</td>
+</tr>
+<tr class="">
+<td><strong>Alarasa</strong></td>
+<td>Basic (nasi gurih + ayam suwir)</td>
+<td class="num">38K</td>
+<td>0852-8073-0787, free ongkir 100+ pax</td>
+</tr>
+<tr class="">
+<td><strong>Mustafa All-In</strong></td>
+<td>VVIP package</td>
+<td class="num">75K</td>
+<td>WA +62 812 1118 5010</td>
+</tr>
+<tr class="">
+<td><strong>Dapur Catering</strong></td>
+<td>Sultan</td>
+<td class="num">49.5K</td>
+<td><a href="mailto:hallo@dapurcatering.id">hallo@dapurcatering.id</a></td>
+</tr>
+</tbody></table>
+<p><strong>Recommended combo:</strong> Alarasa Basic (38K) + snack box (15K) + kopi/teh station (7K) = <strong>60K/pax</strong>, sisa buffer 15K.
+<strong>Total Jakarta catering @ 65 box × 75K:</strong> <strong>IDR 4.875M</strong></p>
+<h3>Yogyakarta — Vendor Shortlist</h3>
+<table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Paket</th>
+<th class="num">Harga</th>
+<th>Contact</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td><strong>Kencana Catering</strong></td>
+<td>Premium nasi kotak</td>
+<td class="num">50K</td>
+<td>WA +628112886338</td>
+</tr>
+<tr class="">
+<td><strong>Khalila Catering</strong></td>
+<td>Custom corporate</td>
+<td class="num">30-50K</td>
+<td class="num">0821-3746-1384</td>
+</tr>
+<tr class="">
+<td><strong>Pawon Bodjo</strong></td>
+<td>Standard nasi kotak</td>
+<td class="num">25-30K</td>
+<td>WA 088226320396</td>
+</tr>
+<tr class="">
+<td><strong>Catering Arrafi</strong></td>
+<td>Snack box add-on</td>
+<td class="num">12-15K</td>
+<td>WA 085722599807</td>
+</tr>
+</tbody></table>
+<p><strong>Recommended combo:</strong> Kencana Premium (50K) + Arrafi snack (15K) + kopi (5K) = <strong>70K/pax</strong>.
+<strong>Total Yogya catering @ 65 box × 75K:</strong> <strong>IDR 4.875M</strong> (sisa buffer untuk upgrade)</p>
+<h3>Bali — Vendor Shortlist (RECOMMENDED: Damar Bali, MUI certified)</h3>
+<table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Paket</th>
+<th class="num">Harga</th>
+<th>Contact</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td><strong>Damar Bali Catering</strong></td>
+<td>Paket D nasi kotak</td>
+<td class="num">50K</td>
+<td>damarbalicatering.com / WA +62-896-8892-2212</td>
+</tr>
+<tr class="">
+<td><strong>Damar Bali Coffee Break</strong></td>
+<td>Paket C</td>
+<td class="num">25K</td>
+<td>(same vendor)</td>
+</tr>
+<tr class="">
+<td><strong>CateringMurahBali</strong></td>
+<td>Paket 1 lengkap</td>
+<td class="num">45.5K</td>
+<td>WA 081-7471-8712</td>
+</tr>
+<tr class="">
+<td><strong>Ibu Misna</strong></td>
+<td>Budget nasi kotak</td>
+<td class="num">17.5-25K</td>
+<td>WA 0878-6170-0022</td>
+</tr>
+</tbody></table>
+<p><strong>Recommended combo:</strong> Damar Paket D (50K) + Coffee Break C (25K) = <strong>75K exact</strong>, MUI cert.
+<strong>Total Bali catering @ 65 box × 75K:</strong> <strong>IDR 4.875M</strong></p>
+<h3>Catering TOTAL 3 kota</h3>
+<ul>
+<li>65 box × 75K × 3 kota = <strong>IDR 14.625M</strong> (lean mode)</li>
+<li>100 box × 75K × 3 kota = <strong>IDR 22.5M</strong> (worst case, no anti-waste)</li>
+</ul>
+<hr>
+<h2>2. HOTEL + TRAVEL — 2 Founders, 3 Kota</h2>
+<h3>Hotel 3-Star Per Kota (validated 2026 rates)</h3>
+<p><strong>Jakarta (dekat BINUS Anggrek Slipi/Kemanggisan):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Hotel</th>
+<th class="num">Rate/malam</th>
+<th class="num">Jarak ke kampus</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>Amaris Hotel Slipi</td>
+<td class="num">400-520K</td>
+<td class="num">2.5 km</td>
+</tr>
+<tr class="">
+<td>Mega Anggrek Slipi</td>
+<td class="num">440-560K</td>
+<td class="num">1.8 km</td>
+</tr>
+<tr class="">
+<td>Slipi Inn</td>
+<td class="num">330-430K</td>
+<td class="num">2 km</td>
+</tr>
+<tr class="">
+<td>Whiz Hotel Falatehan</td>
+<td class="num">450-600K</td>
+<td class="num">11 km</td>
+</tr>
+</tbody></table>
+<p><strong>Yogyakarta (Malioboro/Sagan):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Hotel</th>
+<th class="num">Rate/malam</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>favehotel Malioboro</td>
+<td class="num">297-420K</td>
+<td>Value champion</td>
+</tr>
+<tr class="">
+<td>LAMORA Sagan</td>
+<td class="num">331-420K</td>
+<td>Dekat UGM (1.5 km)</td>
+</tr>
+<tr class="">
+<td>Cavinton Hotel Malioboro</td>
+<td class="num">400-550K</td>
+<td>Central</td>
+</tr>
+<tr class="">
+<td>Neo Malioboro by ASTON</td>
+<td class="num">600-750K</td>
+<td>Premium 3-star</td>
+</tr>
+</tbody></table>
+<p><strong>Bali (Denpasar/Renon):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Hotel</th>
+<th class="num">Rate/malam</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>Adikara Renon Hotel</td>
+<td class="num">350-500K</td>
+<td>On-spot di Renon</td>
+</tr>
+<tr class="">
+<td>ibis Styles Bali Denpasar</td>
+<td class="num">400-550K</td>
+<td>3 km ke Renon</td>
+</tr>
+<tr class="">
+<td>Hotel Neo Denpasar (ASTON)</td>
+<td class="num">420-500K</td>
+<td>4 km ke Renon</td>
+</tr>
+<tr class="">
+<td>HARRIS Hotel Denpasar</td>
+<td class="num">500-650K</td>
+<td>Conv center</td>
+</tr>
+</tbody></table>
+<h3>Total Travel + Accom Calculation</h3>
+<p><strong>Asumsi:</strong> 3 visit per kota × ~2 malam = 6 malam total per kota. <strong>2 separate rooms (mixed-gender team — twin sharing not viable).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Jakarta</th>
+<th>Yogya</th>
+<th>Bali</th>
+<th class="num">TOTAL</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>Akomodasi (2 kamar × 6 malam)</td>
+<td class="num">5.7M</td>
+<td class="num">4.8M</td>
+<td class="num">6M</td>
+<td class="num">16.5M</td>
+</tr>
+<tr class="">
+<td>Flight (CGK ↔ kota, 2 org × 3 visit RT)</td>
+<td>—</td>
+<td class="num">11.7M</td>
+<td class="num">14.4M</td>
+<td class="num">26.1M</td>
+</tr>
+<tr class="">
+<td>Ground transport (Grab)</td>
+<td class="num">1.05M</td>
+<td class="num">840K</td>
+<td class="num">1.26M</td>
+<td class="num">3.15M</td>
+</tr>
+<tr class="">
+<td>Per-diem makan (250K/hari × 2 org × 6 hari)</td>
+<td class="num">3M</td>
+<td class="num">2.4M</td>
+<td class="num">3M</td>
+<td class="num">8.4M</td>
+</tr>
+<tr class="">
+<td><strong>Per kota</strong></td>
+<td class="num"><strong>9.75M</strong></td>
+<td class="num"><strong>19.74M</strong></td>
+<td class="num"><strong>24.66M</strong></td>
+<td class="num"><strong>54.15M</strong></td>
+</tr>
+</tbody></table>
+<h3>Optimization opportunities (separate rooms preserved)</h3>
+<ul>
+<li><strong>Kampus guesthouse</strong> (UGM Wisma Kagama, BINUS guesthouse, STIKOM area homestay) 200-350K/room: save 5-6M total</li>
+<li><strong>Airbnb 2-bedroom apartment</strong> (1 unit, 2 separate bedrooms): IDR 600-900K/malam vs IDR 800K-1.1M 2 hotel rooms — save 4-5M + kitchen/work area bonus</li>
+<li><strong>Combine visits</strong> (3 → 1.5 avg per kota): save 16-18M (biggest single lever — combine recce + sponsor meeting + event in longer single trip)</li>
+<li>Early booking 8+ weeks: -20-35% flight (save 5-7M Bali)</li>
+<li>TransNusa/AirAsia cheapest tier + advance: save 3-5M</li>
+</ul>
+<p><strong>TOTAL TRAVEL + ACCOM (baseline, 2 rooms): IDR 54.15M</strong>
+<strong>With all compression levers applied: IDR 30-35M (save 19-24M)</strong></p>
+<hr>
+<h2>3. PRODUCTION — 2 Options Per Kota</h2>
+<h3>Equipment Spec untuk 100 pax (auditorium kampus)</h3>
+<ul>
+<li>Sound: 2,000W PA system (10W/pax rule) + 2 wireless mic + 1 lavalier + podium mic + mixer</li>
+<li>Visual: Projector 5,000 lumen + screen 150&quot; (skip LED wall — overkill)</li>
+<li>Lighting: Basic stage wash (4-8 PAR LED + tripod)</li>
+<li>Recording: 2-cam multicam (1 static wide + 1 mobile)</li>
+<li>Documentation: 1 fotografer full-day + 1 videografer + editing highlight reel</li>
+<li>Computing: laptop presentasi + clicker + MiFi backup</li>
+</ul>
+<h3>OPTION A — Full Pro Vendor</h3>
+<table>
+<thead>
+<tr>
+<th>Kota</th>
+<th>Vendor candidates</th>
+<th class="num">Total</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td><strong>Jakarta</strong></td>
+<td>Sound Jakarta (soundjakarta.com), BAB Production (bab.co.id), Over Organizer</td>
+<td>IDR 16M</td>
+</tr>
+<tr class="">
+<td><strong>Yogyakarta</strong></td>
+<td>SoundJogja, AGI Event Yogyakarta, Ars Management</td>
+<td>IDR 13M</td>
+</tr>
+<tr class="">
+<td><strong>Bali</strong></td>
+<td>Bali Sound &amp; Lighting, AGS Pro Bali (Nusa Dua), DS Bali</td>
+<td>IDR 19M</td>
+</tr>
+<tr class="total-row">
+<td><strong>TOTAL PRO</strong></td>
+<td></td>
+<td><strong>IDR 48M</strong></td>
+</tr>
+</tbody></table>
+<h3>OPTION B — Student Collab</h3>
+<p>Per kota, partner dengan kampus multimedia + bayar fee:</p>
+<p><strong>Jakarta:</strong> UMN (Film/Broadcast), IKJ (FFTV), BINUS DKV — fee IDR 500-900K/orang/hari
+<strong>Yogyakarta:</strong> AMIKOM (KOMA komunitas multimedia), ISI Yogya, UII Komunikasi — fee IDR 300-700K/orang/hari
+<strong>Bali:</strong> STIKOM Bali, Primakara, ISI Denpasar — fee IDR 300-700K/orang/hari</p>
+<p><strong>Total per kota student:</strong></p>
+<ul>
+<li>Jakarta: IDR 10M, Yogya: IDR 8.4M, Bali: IDR 11.2M</li>
+<li><strong>TOTAL STUDENT: IDR 29.6M</strong> (-38% vs pro)</li>
+</ul>
+<h3>OPTION C — HYBRID (RECOMMENDED) ✅</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Recommendation</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>Sound + mic</td>
+<td><strong>PRO</strong></td>
+<td>Audio fail = event mati. Non-negotiable</td>
+</tr>
+<tr class="">
+<td>Projector + screen</td>
+<td><strong>Kampus AV (in-kind)</strong></td>
+<td>Banyak auditorium punya built-in</td>
+</tr>
+<tr class="">
+<td>Lighting basic</td>
+<td><strong>Student OK</strong></td>
+<td>Easy operate, hemat 500-700K/kota</td>
+</tr>
+<tr class="">
+<td>Fotografer</td>
+<td><strong>Student dengan portfolio</strong></td>
+<td>Filter via IG portfolio, save 1.5-2M/kota</td>
+</tr>
+<tr class="">
+<td>Videografer + editing</td>
+<td><strong>PRO untuk master, student secondary</strong></td>
+<td>Sponsor deliverable quality</td>
+</tr>
+<tr class="">
+<td>Livestream</td>
+<td><strong>PRO untuk kota 1; student untuk kota 2-3 jika proven</strong></td>
+<td>Risk-managed test</td>
+</tr>
+<tr class="">
+<td>MiFi + clicker</td>
+<td><strong>Beli/bawa sendiri</strong></td>
+<td>Investasi sekali</td>
+</tr>
+</tbody></table>
+<p><strong>Total hybrid per kota:</strong></p>
+<ul>
+<li>Jakarta: IDR 12M, Yogya: IDR 9.5M, Bali: IDR 14.5M</li>
+<li><strong>TOTAL HYBRID: IDR 36M</strong> (-25% vs pro, +22% vs full student)</li>
+</ul>
+<hr>
+<h2>4. PAID ADS (handled directly — minimal)</h2>
+<p>Given 100 pax target + community-channel distribution (kampus internal + Build Club + GDG + media partner amplification), paid ads role minimal — purely top-of-funnel boost.</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th class="num">Per kota (IDR)</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>Instagram boost (Meta Ads)</td>
+<td class="num">2-3M</td>
+<td>Visual reach, dev demographic</td>
+</tr>
+<tr class="">
+<td>LinkedIn paid promo</td>
+<td class="num">1-2M</td>
+<td>Professional segment</td>
+</tr>
+<tr class="">
+<td><strong>Per kota subtotal</strong></td>
+<td class="num"><strong>3-5M</strong></td>
+<td></td>
+</tr>
+<tr class="">
+<td><strong>3-kota total</strong></td>
+<td class="num"><strong>9-15M</strong></td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>Why low:</strong> Free entry + 100 pax cap + curated invite-only Pro tier = demand &gt;&gt; supply. Organic + community-channel sufficient. Paid ads = signal-amplification, not customer acquisition.</p>
+<hr>
+<h2>5. OPERATIONAL HIDDEN COSTS</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Mandatory (3 kota)</th>
+<th>Optional add-on</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>1. Registration + attendee mgmt (Luma free + Brevo free + badge IDR 1.5M/kota)</td>
+<td class="num">4.5-7.5M</td>
+<td>+18-36M (welcome kit)</td>
+</tr>
+<tr class="">
+<td>2. Event logistics (permit, security, cleaning)</td>
+<td class="num">1.5-6M</td>
+<td>+4.5-9M (event insurance)</td>
+</tr>
+<tr class="">
+<td>3. Printed materials (backdrop + roll banner — frame reuse)</td>
+<td class="num">4.5-7.5M</td>
+<td>+3-5.4M (step &amp; repeat, agenda)</td>
+</tr>
+<tr class="">
+<td>4. Branding &amp; creative (logo one-time + speaker gift)</td>
+<td class="num">2.4-5M</td>
+<td class="num">+0.9-4.5M</td>
+</tr>
+<tr class="">
+<td>5. Speaker/talent (pro-bono via community + MC)</td>
+<td class="num">1.5-6M</td>
+<td>+3-15M (external honorarium)</td>
+</tr>
+<tr class="">
+<td>6. Audience experience (water station basic)</td>
+<td class="num">0.6-1M</td>
+<td>+4.5-10.5M (photo booth + welcome coffee)</td>
+</tr>
+<tr class="">
+<td>7. Communications &amp; promo (free tools)</td>
+<td class="num">0.3-1.5M</td>
+<td class="num">0</td>
+</tr>
+<tr class="">
+<td>8. Contingency operations (P3K, refund processing)</td>
+<td class="num">0.6-1.5M</td>
+<td>+0.6-1.5M (standby teknisi)</td>
+</tr>
+<tr class="">
+<td>9. Post-event (video editing + sponsor report)</td>
+<td class="num">2.4-7.5M</td>
+<td>+2.1-4.5M (Typeform + case study writer)</td>
+</tr>
+<tr class="">
+<td>10. Admin/overhead (bank fee + tools — Red Asia overhead)</td>
+<td class="num">0.5-1.5M</td>
+<td>+1.5-4.5M (Notion Plus, premium tools)</td>
+</tr>
+<tr class="total-row">
+<td><strong>TOTAL OPERATIONAL</strong></td>
+<td class="num"><strong>18-45M</strong></td>
+<td class="num"><strong>+37-91M</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Mandatory planning baseline: IDR 25-35M</strong> dengan cost-saving moves applied (free tools, kampus liability, etc).</p>
+<h3>Top 3 Hidden Cost yang sering missed</h3>
+<ol>
+<li>Welcome kit fisik (8M × 3 kota = 24M if not controlled)</li>
+<li>Post-event deliverables: video editing + sponsor PDF report (3-9M)</li>
+<li>WhatsApp Business API setup + per-msg cost (300K-1.5M)</li>
+</ol>
+<h3>Top 3 Cost-Saving Plays</h3>
+<ol>
+<li><strong>In-kind tech tools dari sponsor</strong> sebagai speaker gift (Cursor Pro trial, Anthropic credits) → save 5-15M</li>
+<li><strong>Free tool trifecta:</strong> Luma + Brevo + Google Form → save 5-8M</li>
+<li><strong>Centralized printing Jakarta + ship to Yogya/Bali</strong> → save 2-4M</li>
+</ol>
+<hr>
+<h2>6. TOTAL PILOT BUDGET v3.1 (100 pax × 3 kota, 2 hotel rooms default)</h2>
+<table>
+<thead>
+<tr>
+<th>Bucket</th>
+<th class="num">Aggressive (IDR)</th>
+<th class="num">Mid Planning (IDR)</th>
+<th class="num">Conservative (IDR)</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>Venue (kampus MoU)</td>
+<td class="num">0</td>
+<td class="num">30M</td>
+<td class="num">60M</td>
+</tr>
+<tr class="">
+<td>Catering (65 box × 75K × 3)</td>
+<td class="num">14.6M</td>
+<td class="num">18M</td>
+<td class="num">22.5M</td>
+</tr>
+<tr class="">
+<td>Production (Hybrid)</td>
+<td class="num">33M</td>
+<td class="num">36M</td>
+<td class="num">40M</td>
+</tr>
+<tr class="">
+<td>Hotel + Travel (2 rooms)</td>
+<td class="num"><strong>48M</strong></td>
+<td class="num"><strong>54.15M</strong></td>
+<td class="num"><strong>62M</strong></td>
+</tr>
+<tr class="">
+<td>Paid ads</td>
+<td class="num">9M</td>
+<td class="num">12M</td>
+<td class="num">15M</td>
+</tr>
+<tr class="">
+<td>Operational hidden</td>
+<td class="num">18M</td>
+<td class="num">30M</td>
+<td class="num">45M</td>
+</tr>
+<tr class="">
+<td>Branding/marketing one-time</td>
+<td class="num">2M</td>
+<td class="num">3.5M</td>
+<td class="num">5M</td>
+</tr>
+<tr class="">
+<td>Contingency 10%</td>
+<td class="num">13M</td>
+<td class="num">19M</td>
+<td class="num">25M</td>
+</tr>
+<tr class="total-row">
+<td><strong>TOTAL</strong></td>
+<td class="num"><strong>137.6M</strong></td>
+<td class="num"><strong>202.65M</strong></td>
+<td class="num"><strong>274.5M</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Recommended Pak Damon ask: IDR 160-210M</strong> (revised v3.1 dari v3 150-200M karena 2-rooms default; still compressed dari v2 200-350M)</p>
+<hr>
+<h2>6B. COMPRESSION SCENARIOS (v3.1 — separate rooms preserved)</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th class="num">Strategy</th>
+<th align="right">TOTAL</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td><strong>Baseline v3.1</strong> (2 rooms, 3 visits/kota, hybrid production)</td>
+<td>As above</td>
+<td align="right"><strong>138-275M</strong></td>
+</tr>
+<tr class="">
+<td><strong>Path A — Conservative compression</strong></td>
+<td>Travel: kampus guesthouse + Airbnb 2-BR + early flight</td>
+<td align="right"><strong>160-175M</strong></td>
+</tr>
+<tr class="">
+<td><strong>Path B — Pragmatic</strong> (recommended)</td>
+<td>Path A + combine visits 3→1.5 + student production + ops lean</td>
+<td align="right"><strong>115-130M</strong></td>
+</tr>
+<tr class="">
+<td><strong>Path C — Ultra-lean</strong></td>
+<td>Path B + half-day format (snack only) + zero paid ads</td>
+<td align="right"><strong>90-105M</strong></td>
+</tr>
+</tbody></table>
+<h3>Sample Path B v3.1 — IDR ~120M (recommended compressed target)</h3>
+<pre><code>Venue (kampus MoU):                       0
+Catering (65 box × 75K × 3):              14.6M
+Production (student + kampus AV):         22M
+Travel (1.5 visit avg + Airbnb 2-BR):     36M    ← 2 rooms preserved, combine visits
+Paid ads (minimal):                       6M
+Operational (lean):                       15M
+Branding one-time:                        2M
+Contingency 10%:                          10M
+TOTAL:                                   ~106M
+</code></pre>
+<h3>⚠️ Compression Risk Multiplier</h3>
+<p>Setiap 10% cost compression naikkan execution risk ~15-20%:</p>
+<ul>
+<li>Less travel/visits = weaker relationship building dengan kampus &amp; community lokal</li>
+<li>Less production = weaker sponsor deliverable → harder Round 2 close</li>
+<li>Less operational buffer = no recovery dari supplier/venue surprise</li>
+</ul>
+<h3>Hard Floors (compression batas)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th align="right">Floor (IDR)</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>Founder travel (2 separate rooms, 3 kota, 1.5 visit avg)</td>
+<td align="right">~30M</td>
+<td>Physical presence + 2 rooms mandatory</td>
+</tr>
+<tr class="">
+<td>Catering 100 pax × 3 kota (even snack-only format)</td>
+<td align="right">~6M</td>
+<td>Vendor minimums</td>
+</tr>
+<tr class="">
+<td>Production basics (sound + photo)</td>
+<td align="right">~15M</td>
+<td>Audio + visual deliverable mandatory</td>
+</tr>
+<tr class="">
+<td>Operational mandatory</td>
+<td align="right">~10M</td>
+<td>Registration + badge + comms</td>
+</tr>
+<tr class="">
+<td>Contingency 10%</td>
+<td align="right">~7M</td>
+<td>Non-negotiable buffer</td>
+</tr>
+<tr class="total-row">
+<td><strong>MINIMUM FLOOR</strong></td>
+<td align="right"><strong>~70M</strong></td>
+<td>Below = unsustainable / amateur execution</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>7. REVENUE PROJECTION ADJUSTMENT (Critical insight)</h2>
+<p>100 pax scale ≠ 600 pax. Sponsor value drops accordingly.</p>
+<h3>Sponsor pricing harus turun pro-rata</h3>
+<ul>
+<li><strong>Old assumption (600 pax):</strong> Cursor Platinum 180-225M, Anthropic Gold 105-120M</li>
+<li><strong>New realistic (100 pax curated):</strong> <ul>
+<li>Cursor anchor: 80-150M (less audience reach, but higher quality + intimate)</li>
+<li>Anthropic/Replit Gold: 40-80M each</li>
+<li>Silver tier (Vercel/GitHub/Modal): 20-40M each</li>
+<li>Local Gold (Telkomsel/Indosat/BCA): 50-120M (corporate AI budget tightening factor)</li>
+<li>Local Silver (Kata.ai/Bahasa.ai): 15-40M</li>
+</ul>
+</li>
+</ul>
+<h3>Revenue scenarios (100 pax × 3 kota)</h3>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>International</th>
+<th>Local (Redcomm)</th>
+<th class="num">TOTAL</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>Bear (Cursor only + 1 local)</td>
+<td class="num">80M</td>
+<td class="num">50M</td>
+<td class="num"><strong>130M</strong></td>
+</tr>
+<tr class="">
+<td>Base (Cursor + Anthropic + 1 GH + 2 local)</td>
+<td class="num">230M</td>
+<td class="num">150M</td>
+<td class="num"><strong>380M</strong></td>
+</tr>
+<tr class="">
+<td>Bull (5+ international + 3+ local)</td>
+<td class="num">350M</td>
+<td class="num">250M</td>
+<td class="num"><strong>600M</strong></td>
+</tr>
+</tbody></table>
+<h3>Net Economics (vs IDR 193M mid-cost)</h3>
+<ul>
+<li>Bear: −63M LOSS</li>
+<li>Base: +186M (Community 20% = 37M, Bridge 80% = 149M)</li>
+<li>Bull: +406M (Community 20% = 81M, Bridge 80% = 325M)</li>
+</ul>
+<div class="callout callout-warn"><p>⚠️ <strong>Bear case loss smaller now (-63M vs -225M v2)</strong> — risk lebih manageable di scale 100 pax.
+⚠️ <strong>Bull case upside still meaningful</strong> — Bridge 80% net could fund Round 2 entity setup.</p></div>
+<hr>
+<h2>8. PAK DAMON ASK STRUCTURE (revised v3)</h2>
+<p><strong>The Ask: IDR 150-200M</strong> (compressed 30-50% dari v2)</p>
+<table>
+<thead>
+<tr>
+<th>Bucket</th>
+<th class="num">IDR</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr class="">
+<td>Working capital float</td>
+<td class="num">60-90M</td>
+<td>Sponsor pay post-event, opex pre-event</td>
+</tr>
+<tr class="">
+<td>Founder travel + per-diem</td>
+<td class="num">45-55M</td>
+<td>Twin sharing optimized</td>
+</tr>
+<tr class="">
+<td>Pre-event marketing</td>
+<td class="num">10-20M</td>
+<td>Ads + content</td>
+</tr>
+<tr class="">
+<td>Tech infra + branding</td>
+<td class="num">5-10M</td>
+<td>Logo, registration, tools</td>
+</tr>
+<tr class="">
+<td>Operational mandatory</td>
+<td class="num">25-35M</td>
+<td>Hidden costs</td>
+</tr>
+<tr class="">
+<td>Contingency 10-15%</td>
+<td class="num">15-30M</td>
+<td>FX, venue, permit surprise</td>
+</tr>
+</tbody></table>
+<p><strong>No equity. No founder salary. Cost-recovery + Round 2 first refusal.</strong></p>
+<hr>
+<h2>SOURCES</h2>
+<p><strong>Catering:</strong> D&#39;Pawon Catering, Alarasa, Mustafa, Damar Bali (MUI cert), Kencana, Pawon Bodjo, Arrafi
+<strong>Hotel/Travel:</strong> Traveloka, Tiket.com, Agoda, Trip.com, KAYAK; Grab Indonesia tarif 2026
+<strong>Production:</strong> Sound Jakarta, BAB Production, Over Organizer, SoundJogja, AGI Event, Bali Sound &amp; Lighting, AGS Pro Bali
+<strong>Student Partners:</strong> UMN, IKJ, BINUS DKV, AMIKOM (KOMA), ISI Yogya, STIKOM Bali, Primakara
+<strong>Operational:</strong> Luma, Brevo, WA Business API rates 2026 Indonesia, kartuidcard.com, Primagraphia, Sribu, Fastwork</p>
+</main></body></html>

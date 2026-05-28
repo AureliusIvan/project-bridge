@@ -1,0 +1,13 @@
+# Node deps for the PDF tooling
+tools/pdf/node_modules/
+**/node_modules/
+
+# Claude runtime artifacts
+.claude/scheduled_tasks.lock
+.claude/**/*.lock
+
+# Skill-eval scratch (transient benchmark/grading output, not a deliverable)
+.claude/skills/pwc-report-design-system-workspace/
+
+# Local PDF build debug previews (regenerated on each build)
+docs/**/*.__audit.html

@@ -1,11 +1,11 @@
 # Business Model Canvas: BRIDGE
-## AI Mediator Platform untuk Komunitas Tech Indonesia
+## AI Mediator & Brokerage Service untuk Komunitas Tech Indonesia
 
 ---
 
 ## 1. CUSTOMER SEGMENTS
 
-Bridge melayani tiga segment pelanggan utama dalam ekosistem multi-sided platform:
+Bridge adalah bisnis jasa/brokerage yang melayani tiga segment pelanggan utama dalam ekosistem:
 
 ### Segment A: Global AI Companies (Anchor + Future)
 - **Primary**: Cursor (anchor partner saat ini), future expansion ke Anthropic, OpenAI, Claude, dsb
@@ -18,19 +18,19 @@ Bridge melayani tiga segment pelanggan utama dalam ekosistem multi-sided platfor
 - **Tier**: Growth-stage, resource-constrained, high engagement motivation
 
 ### Segment C: Individual Developers & Tech Professionals (End Users)
-- **Primary**: 3M+ Indonesia developers on GitHub; active community members; potential Cursor users
+- **Primary**: ~50K active AI/ML developers di Indonesia (serviceable target); active community members; potential Cursor users. Konteks pasar: ~3M+ total akun GitHub terdaftar di Indonesia (registered, bukan active AI devs) — bukan serviceable market.
 - **Needs**: Practical AI training; networking dengan peers & global companies; career opportunities; product access/discounts
-- **Tier**: Mass market segment; price-sensitive; network-effect driven
+- **Tier**: Serviceable AI/ML segment; price-sensitive; network-effect driven
 
 ---
 
 ## 2. VALUE PROPOSITIONS
 
 ### For Global AI Companies:
-- **Standardized, risk-managed community engagement** (vs. ad-hoc BD dengan random communities yang sering abuse)
-- **Pre-vetted, organized communities** dengan measurable engagement metrics
-- **Dedicated mediator infrastructure** yang handle logistics, local regulations, cultural context
-- **Scalable market entry model** tanpa hire local DevRel teams
+- **One contract, one local counterparty** untuk akses 3 kota — Bridge urus permit, tax withholding, venue logistics, dan kontrak komunitas, daripada sponsor negosiasi tiap komunitas terpisah
+- **Pre-vetted, curated audiences** dengan attendance + engagement metrics yang dilaporkan per event
+- **Cultural & regulatory brokering** — Bridge yang handle bahasa, norma lokal, dan compliance, bukan tim sponsor
+- **Market entry tanpa hire DevRel lokal** — bayar per event/sponsorship, bukan headcount tetap
 
 ### For Indonesian Tech Communities:
 - **Structured investment flow** dari global tech leaders (money + product access + training)
@@ -91,11 +91,12 @@ Bridge melayani tiga segment pelanggan utama dalam ekosistem multi-sided platfor
 
 > **CORE PRINCIPLE (validated v2):** Bridge revenue adalah **100% sponsor-driven**. **Entry FREE untuk semua attendee — Bridge TIDAK generate revenue dari participant** (no ticketing, no paid passes, no VIP fee). Participant access = 0 friction → maximal attendance → attendance jadi sponsor ROI metric, bukan revenue line.
 
-**Sponsorship Tiering Model (primary & only paid revenue):**
-- **Platinum Sponsor**: IDR 150-200M/kota | naming rights, keynote slot, booth, exclusive community dinner, mentoring hours
-- **Gold Sponsor**: IDR 80-100M/kota | keynote/workshop slot, booth, product showcase
-- **Silver Sponsor**: IDR 40-50M/kota | workshop or booth only
-- **Community Sponsor**: IDR 15-20M/kota | in-kind support (venue, catering, prizes)
+**Sponsorship Tiering Model (primary & only paid revenue — 100-pax curated scale):**
+- **Anchor (Cursor)**: IDR 80-150M | naming rights, keynote slot, booth, exclusive community dinner, mentoring hours
+- **Gold (Anthropic/Replit)**: IDR 40-80M each | keynote/workshop slot, booth, product showcase
+- **Silver (Vercel/GitHub/Modal)**: IDR 20-40M each | workshop or booth only
+- **Local Gold (Telkomsel/Indosat/BCA)**: IDR 50-120M | corporate AI budget; naming + booth
+- **Local Silver (Kata.ai)**: IDR 15-40M | in-kind support (venue, catering, prizes) atau workshop slot
 
 **Attendee Access (NON-revenue):**
 - **General Admission**: FREE untuk semua (curated invite via Build Club + GDG + kampus partner)
@@ -109,14 +110,14 @@ Bridge melayani tiga segment pelanggan utama dalam ekosistem multi-sided platfor
 ### Financial Split (Revenue Sharing Model):
 
 ```
-Gross Revenue (3 kota): IDR X
-Less: Operational Costs: -40% (venue, catering, AV, staff)
-= Net Operating Profit: IDR Y (60% of gross)
+Net Profit = Sponsor Revenue − Opex (venue, catering, AV, travel, ops)
 
-Revenue Sharing:
-- Bridge (Founder + Partner): 80% of Net Profit = Sustainability + Growth
-- Community Share (20 communities): 20% of Net Profit = IDR Z (distributed based on participation metrics)
+Profit split atas NET profit (konsisten dengan cost-structure.md §7):
+- Bridge: 80% of NET profit = sustainability + growth + Round 2 setup
+- Community Share: 20% of NET profit = distributed based on participation metrics
 ```
+
+> Base case (Sponsor 380M − Opex ~205M = ~175M net): Community 20% = ~35M, Bridge 80% = ~140M. Founder comp IDR 0 untuk pilot.
 
 ---
 
@@ -131,14 +132,18 @@ Revenue Sharing:
   - Event producers & AV technicians (outsourced per event)
 
 ### Intellectual Resources:
+
+**Existing (current):**
 - **Cursor Ambassador Status**: Official channel untuk AI company partnerships & content
 - **Community Network**: Existing relationships dengan Build Club + local tech leaders
-- **Process/Framework IP**: Standardized engagement playbook, risk mitigation templates, ROI measurement model
-- **Data Assets**: Community mapping, developer profiling, engagement metrics
+
+**To be built during pilot (not yet existing):**
+- **Process/Framework IP**: engagement playbook, tax/permit checklist, sponsor ROI report template — dibangun & divalidasi selama 3 event pilot
+- **Data Assets**: community mapping, attendance & engagement metrics — terkumpul setelah event pertama berjalan
 
 ### Physical Resources:
 - **Venue Partnerships**: 3 anchor venues (1 per kota) via Red Asia Group network
-  - Estimated capacity: 300-500 attendees per roadshow
+  - Capacity: 100 attendees/event (hard cap; 150-180 RSVP @ 60-65% konversi), 300 total across 3 kota
   - Setup requirement: Stage, AV, networking area, sponsor booths
 - **Digital Infrastructure**: Free RSVP/registration platform (Eventbrite/Luma free tier/custom — no paid checkout), CRM (Notion/Pipedrive), analytics dashboard
 
@@ -157,7 +162,7 @@ Revenue Sharing:
 |----------|-----------|-------|--------|
 | **Community Curation** | Ongoing | Founder + local champions | Ensure quality of participants; prevent low-engagement registrations |
 | **Business Development** | Weekly | Founder | Close sponsorship deals; negotiate with AI companies |
-| **Event Logistics** | Per-event (3x) | Partner + city coordinator | Execute flawless 300-500 person events |
+| **Event Logistics** | Per-event (3x) | Partner + city coordinator | Execute flawless 100-pax (150-180 RSVP) events |
 | **Content Curation** | Monthly | Founder | Select speakers, workshops, panel themes aligned with sponsor + community needs |
 | **Community Management** | 3x per week | Partner | Respond to community inquiries, manage Discord/Telegram, nurture relationships |
 | **Sponsor Relations** | Bi-weekly | Founder | Deliver sponsor ROI, manage expectations, gather feedback |
@@ -192,91 +197,57 @@ Revenue Sharing:
 
 ### Fixed vs. Variable Costs:
 
-**Fixed Costs (per quarter, recurring):**
-- Founder salary: IDR 30-40M/month = IDR 90-120M/quarter
-- Partner salary: IDR 20-25M/month = IDR 60-75M/quarter
-- Marketing & content creation: IDR 8-10M/month = IDR 24-30M/quarter
-- CRM/software/tools: IDR 2-3M/month = IDR 6-9M/quarter
-- **Total Fixed**: IDR 180-234M/quarter
+> **Authoritative cost numbers live in `docs/financial/cost-structure.md` (v3.1, 100-pax scale).** Ringkasan di bawah direkonsiliasi ke sana.
 
-**Variable Costs (per event, per kota):**
+**Fixed / one-time Costs (pilot):**
+- Founder comp: **IDR 0 (deferred to Round 2)** — founders unpaid untuk pilot
+- Marketing & branding one-time (logo, content): IDR 2-5M
+- Paid ads (minimal, top-of-funnel): IDR 9-15M
+- Reg platform / CRM / tools: free-tier (Luma + Brevo + Google Form) — ~IDR 0
+
+**Variable Costs (per event, per kota — 100-pax scale):**
 
 | Cost Item | Per Event Estimate | 3 Events Total |
 |-----------|------------------|-----------------|
-| Venue rental (3-4 hours) | IDR 30-40M | IDR 90-120M |
-| Catering (300-400 pax) | IDR 25-35M | IDR 75-105M |
-| AV/Production & livestream | IDR 15-20M | IDR 45-60M |
-| Printing/signage/swag | IDR 8-10M | IDR 24-30M |
-| City coordinator & staff | IDR 12-15M | IDR 36-45M |
-| Travel (sponsor + team) | IDR 10-15M | IDR 30-45M |
-| Contingency (10%) | IDR 12M | IDR 36M |
-| **Subtotal per event** | **IDR 112-145M** | **IDR 336-435M** |
+| Venue (kampus MoU, mostly in-kind) | IDR 0-20M | IDR 0-60M |
+| Catering (~100 box × 75K) | IDR 6-7.5M | IDR 18-22.5M |
+| AV/Production (hybrid pro+student) | IDR 11-14.5M | IDR 33-40M |
+| Operational hidden (badge, banner, permit, post-event) | IDR 6-15M | IDR 18-45M |
+| Hotel + travel founders (2 rooms, allocated 3 kota) | — | IDR 48-62M |
+| Contingency (10%) | — | IDR 13-25M |
+| **Total pilot** | — | **IDR 141-275M** |
 
 **Total Pilot Program Cost (3 events):**
-- Fixed costs (Q3): IDR 180-234M
-- Variable costs: IDR 336-435M
-- **Total: IDR 516-669M** (avg IDR 590M)
+- **Total: IDR 141-275M** (mid-planning ~205M) — per cost-structure.md v3.1
+- Investor ask (Pak Damon): **IDR 160-210M**
 
 **Cost Drivers:**
-1. Venue (35-40% of variable costs) — location prestige + capacity drives value proposition
-2. Catering (25-30%) — high-touch community experience is core differentiator
-3. Production (15-20%) — professional quality needed for sponsor credibility & social content
+1. Hotel + travel founders (biggest line) — flight CGK↔kota dominasi; 2 separate rooms (mixed-gender team)
+2. Production (hybrid pro+student) — audio + sponsor-deliverable video non-negotiable
+3. Operational hidden — registration, badge, permit, post-event sponsor report
 
 ---
 
-## INDICATIVE FINANCIAL MODEL: PILOT 3 KOTA (Q3 2026)
+## FINANCIAL MODEL — see cost-structure.md (v3.1)
 
-> ⚠️ **SUPERSEDED — legacy optimistic model.** Numbers di bawah (incl. cost % & profit distribution yang derive dari gross ini) adalah draft awal pre-validation. Authoritative validated economics ada di `docs/financial/cost-structure.md` (v3.1) + validated v2 revenue scenarios (Bear 375M / Base 690M / Bull 1.095B). **Revenue 100% sponsor-driven — FREE entry, no participant revenue.**
+The validated pilot economics live in **`docs/financial/cost-structure.md` (v3.1, 100-pax scale)** — that is the single source of truth. Canonical headline numbers:
 
-### Revenue Projection:
-
-| Revenue Stream | Unit | Rate | Quantity | Total (IDR) |
-|---|---|---|---|---|
-| **Sponsorships** | | | | |
-| Platinum (per kota) | Fixed | 175M | 1 | 525M |
-| Gold (per kota) | Fixed | 90M | 2 | 540M |
-| Silver (per kota) | Fixed | 45M | 3 | 405M |
-| Community Sponsors (per kota) | Fixed | 18M | 2 | 108M |
-| **Ticketing / participant fees** | — | — | — | **IDR 0 (FREE entry — no participant revenue)** |
-| **Content Licensing** (future projects) | Quoted | 7.5M/mo | 3 mo | 22.5M |
-| **TOTAL GROSS REVENUE** | | | | **IDR 1.6B** (sponsor + licensing only) |
-
-### Cost Breakdown:
-
-| Cost Category | Amount (IDR) | % of Gross |
-|---|---|---|
-| Fixed Costs (Q3) | 207M | 9.3% |
-| Variable Costs (3 events) | 500M | 22.5% |
-| **Total Operating Cost** | **707M** | **31.8%** |
-| **Net Operating Profit** | **IDR 1.51B** | **68.2%** |
-
-### Profit Distribution:
-
-| Recipient | % | Amount (IDR) | Notes |
-|---|---|---|---|
-| Bridge (Founder + Partner) | 80% | IDR 1.21B | Covers team salaries (Q4), reinvestment, growth |
-| Community Share (20 communities) | 20% | IDR 302M | Avg IDR 15M per community for participation |
-
-### Unit Economics (Per Event):
-
-| Metric | Value |
-|---|---|
-| Cost per attendee | IDR 1.67M (500M ÷ 300 avg attendees) |
-| Revenue per attendee | IDR 7.4M (2.22B ÷ 300 avg) |
-| Attendee conversion (reg to actual) | 60-70% assumed |
-| Sponsor ROI (assuming 5% lead conversion) | 2.8x-3.2x |
+- **Total pilot budget:** IDR 141-275M (mid-planning ~205M) | **Investor ask:** IDR 160-210M
+- **Sponsor revenue scenarios (100-pax):** Bear 130M / Base 380M / Bull 600M
+- **Profit split:** 20% of NET profit to community, 80% to Bridge. Founder comp IDR 0 for pilot.
+- **Cost per attendee reached:** ~IDR 0.7M (mid-cost ~205M ÷ 300 attendees) — *Bridge estimate*. Entry is free / 100% sponsor-driven, so there is no "revenue per attendee" line.
 
 ---
 
 ## CRITICAL ASSUMPTIONS TO VALIDATE
 
-1. **Sponsorship Demand**: Global AI companies will pay IDR 150-200M per kota for structured community access (vs. current market rate IDR 80-120M for generic sponsorships)
+1. **Sponsorship Demand**: AI companies will pay Cursor anchor 80-150M and Gold 40-80M for curated 100-pax community access
    - Validation: 2-3 pre-sales calls with Cursor + 2 other AI companies before finalizing budget
 
-2. **Community Participation**: 300-400 attendees per event achievable through Build Club + grassroots activation (vs. cold outreach)
+2. **Community Participation**: 100 attendees/event (hard cap) achievable from 150-180 RSVP @ 60-65% konversi via Build Club + grassroots activation (vs. cold outreach)
    - Validation: Pre-registration targets & community sentiment surveys in Q2 2026
 
-3. **Operational Efficiency**: 40% opex ratio sustainable at 3-kota scale (achievable if venue & catering negotiated early)
+3. **Operational Efficiency**: total pilot cost stays within IDR 141-275M at 100-pax × 3-kota scale (achievable if venue via kampus MoU & catering negotiated early)
    - Validation: RFQ from 3 major venues + catering suppliers by May 2026
 
 4. **Revenue Share Acceptance**: Communities will accept 20% split if transparent, predictable, and paid reliably
@@ -301,7 +272,7 @@ Revenue Sharing:
 - Pro: Higher predictability; deeper partnership; less event execution risk
 - Con: Requires fewer clients but longer sales cycles; reduces reach
 
-### If Community Adoption Underperforms (attendance <200 per event):
+### If Community Adoption Underperforms (attendance <60 per event, i.e. RSVP konversi jatuh):
 
 **Pivot C: Corporate Cohort Sponsorship (B2B — still free to participant)**
 - Sell **corporate-sponsored cohorts** ke tech companies / financial institutions: perusahaan bayar sebagai sponsor untuk reserve N curated seats bagi karyawannya — **karyawan tetap masuk gratis** (perusahaan = sponsor, bukan participant bayar tiket)
@@ -309,7 +280,7 @@ Revenue Sharing:
 - Pro: Leverages corporate training budgets via sponsor channel; reduces dependency on organic mobilization
 - Con: More transactional relationship; risk dilute community-first positioning
 
-### If Operational Costs Exceed 40% of Revenue:
+### If Operational Costs Exceed Budget (pilot cost trending above IDR 275M):
 
 **Pivot D: Virtual + Hybrid Format**
 - Shift 1-2 of 3 roadshows to hybrid (live in one city, virtual access for others)

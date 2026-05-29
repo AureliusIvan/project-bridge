@@ -25,29 +25,29 @@ Moral authority: founder hidup di dalam ekosistem ini.
 **3-city AI roadshow, Q3 2026 (Jul-Sep 2026):**
 - Kandidat kota: Jakarta + Yogyakarta + Bali
 - Distinct narrative per kota (Jakarta: scale, Yogya: research, Bali: nomad/remote)
-- Target attendance: 300-400 per event (~1,000 devs total)
+- Target attendance: MAX 100 per event (~300 devs total) — see Format Decisions below (revised down 2026-05-29)
 
-## Revenue Model (VALIDATED v2 — 2026-05-28)
+## Revenue Model (VALIDATED v3.1 — 2026-05-29, 100 pax scale)
 
 **100% sponsor-driven** (no ticket revenue — free entry decision)
 
+⚠️ Sponsor pricing scaled DOWN from v2 — 100 pax curated ≠ 600 pax reach. Source of truth: `docs/financial/cost-structure.md` §7.
+
 ### International sponsor (via Build Club channel, SEA-discounted prices)
-- Cursor (Platinum anchor): IDR 180-225M (~$12-15K)
-- Anthropic (Gold): IDR 105-120M (~$7-8K)
-- GitHub/MS, Vercel, Replit, Modal (Silver): IDR 30-120M each
-- **International realistic total: IDR 225M (bear) → 645M (bull)**
+- Cursor (Platinum anchor): IDR 80-150M (intimate + high-quality audience)
+- Anthropic / Replit (Gold): IDR 40-80M each
+- GitHub/MS, Vercel, Modal (Silver): IDR 20-40M each
 
 ### Local Indonesian sponsor (via Redcomm/Pak Damon network — CRITICAL)
-- Telkomsel Veronika, Indosat AI, BCA AI, GoTo AI: 75-200M each (corporate AI budget)
-- Kata.ai, Bahasa.ai, Glair.ai, Datasaur: 30-75M each (local AI startups)
-- **Local realistic total: IDR 150M (conservative) → 450M (aggressive)**
+- Telkomsel, Indosat, BCA AI (Local Gold): 50-120M each (corporate AI budget)
+- Kata.ai, Bahasa.ai, Glair.ai, Datasaur (Local Silver): 15-40M each
 
-### Combined revenue scenarios
-- Bear: 375M | Base: 690M | Bull: 1.095B
+### Combined revenue scenarios (100 pax × 3 kota)
+- Bear: 130M | Base: 380M | Bull: 600M
 
 **Profit split:** Bridge kelola, **20% net profit ke community** (post-tax, post-opex). Sisanya untuk Bridge.
 
-⚠️ **Critical insight:** Bear case = NET LOSS 75-225M. Base case = thin +90M margin. Local sponsor via Redcomm = make-or-break. Lihat `docs/financial/cost-structure.md` section 7 untuk full economics.
+⚠️ **Critical insight:** Bear case = NET LOSS ~75M (vs mid-cost ~205M). Base case = +175M net (community 35M / Bridge 140M). Local sponsor via Redcomm = make-or-break. Lihat `docs/financial/cost-structure.md` §7 untuk full economics.
 
 ## Team & Investor
 

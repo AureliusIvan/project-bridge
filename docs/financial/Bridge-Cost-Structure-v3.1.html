@@ -1,323 +1,336 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><style>/* ===========================================================================
-   Bridge — Enterprise Report Theme
-   Markdown -> HTML -> Chrome print-to-PDF
-   Palette: deep ink-navy primary + warm amber accent (global AI x Indonesia)
-   Type: Montserrat (display) + Noto Sans (body) — both local, no network
+   Bridge Report — print theme (PwC layout system as reference, Bridge brand)
+   Montserrat/Noto Sans + Georgia serif titles. Warm navy + orange.
    =========================================================================== */
 
 :root {
-  --ink:       #0C1E38;   /* primary deep navy */
-  --ink-2:     #16335C;   /* lighter navy */
-  --ink-3:     #2B4A78;
-  --accent:    #E8A23B;   /* warm amber */
-  --accent-d:  #C47F1B;
-  --teal:      #1FA89A;   /* secondary accent */
-  --paper:     #FFFFFF;
-  --soft:      #F5F8FC;   /* soft panel bg */
-  --soft-2:    #EEF3F9;
-  --line:      #DCE5EF;
-  --line-2:    #C7D4E3;
-  --text:      #1A2733;
-  --muted:     #5E7188;
-  --good:      #137a4a;
-  --good-bg:   #E7F5ED;
-  --warn:      #B7791F;
-  --warn-bg:   #FBF3E2;
-  --bad:       #B4341F;
-  --bad-bg:    #FBECE8;
+  --ink:      #16243B;   /* deep navy — text, headings, structure */
+  --ink-2:    #2A3D5C;
+  --ink-3:    #44587A;
+  --accent:   #E0701A;   /* Bridge warm orange */
+  --accent-d: #B4560F;
+  --accent-2: #1C8C7D;   /* teal secondary highlight */
+  --cream:    #FBF5EE;   /* warm zebra / panel */
+  --peach:    #FBE4D2;   /* highlight tint (heading band, totals) */
+  --peach-top:#F6D7C0;   /* cover gradient top */
+  --band:     #F2F0EB;
+  --line:     #E6E1D8;
+  --line-2:   #D8D2C7;
+  --text:     #1C2733;
+  --muted:    #5E6B7C;
+  --good:     #15633F;  --good-bg: #E8F3EC;
+  --warn:     #8A5A12;  --warn-bg: #FBF1DE;
+  --bad:      #9C2D1C;  --bad-bg:  #FBE9E3;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans:  "Noto Sans", Helvetica, Arial, system-ui, sans-serif;
+  --font-disp:  "Montserrat", "Noto Sans", sans-serif;
+  --mx: 18mm;
+  --my: 19mm;
 }
 
-/* ---- Page setup -------------------------------------------------------- */
 @page {
   size: A4;
-  margin: 18mm 16mm 20mm 16mm;
+  margin: var(--my) var(--mx);
+  @top-right {
+    content: "Bridge   " counter(page);
+    font-family: "Montserrat", sans-serif;
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #8A93A0;
+  }
 }
-@page :first { margin: 0; }
+@page :first { margin: 0; @top-right { content: none; } }
 
 * { box-sizing: border-box; }
-
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-
 body {
-  font-family: "Noto Sans", system-ui, sans-serif;
+  font-family: var(--font-sans);
   color: var(--text);
   font-size: 9.6pt;
   line-height: 1.5;
-  margin: 0;
-  padding: 0;
+  margin: 0; padding: 0;
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---- Cover page -------------------------------------------------------- */
-.cover {
+/* ---- Cover (full-bleed smooth gradient, Bridge brand) -------------------- */
+.report-cover {
   position: relative;
-  height: 297mm;
-  width: 210mm;
-  background:
-    radial-gradient(1200px 600px at 78% -8%, rgba(232,162,59,0.18), transparent 55%),
-    radial-gradient(900px 700px at -10% 110%, rgba(31,168,154,0.16), transparent 50%),
-    linear-gradient(150deg, var(--ink) 0%, var(--ink-2) 60%, #0a1a30 100%);
-  color: #fff;
+  width: 210mm; height: 297mm;
   page-break-after: always;
   overflow: hidden;
-  padding: 30mm 22mm;
-  display: flex;
-  flex-direction: column;
+  padding: 24mm var(--mx) 22mm;
+  display: flex; flex-direction: column;
+  background:
+    radial-gradient(120% 90% at 100% 100%, rgba(224,112,26,0.10) 0%, transparent 45%),
+    linear-gradient(157deg, var(--peach-top) 0%, var(--cream) 34%, #FFFFFF 72%);
 }
-.cover::before {
-  /* subtle bridge-arc motif */
-  content: "";
+/* contained arc motif bottom-right — never clipped at an awkward angle */
+.report-cover .cover-arc {
   position: absolute;
-  right: -120px; top: 120px;
-  width: 520px; height: 520px;
-  border: 1.5px solid rgba(255,255,255,0.10);
+  right: -40mm; bottom: -40mm;
+  width: 150mm; height: 150mm;
+  border: 2.5px solid rgba(224,112,26,0.30);
   border-radius: 50%;
 }
-.cover::after {
+.report-cover .cover-arc::after {
   content: "";
-  position: absolute;
-  right: -40px; top: 220px;
-  width: 360px; height: 360px;
-  border: 1.5px solid rgba(232,162,59,0.30);
+  position: absolute; inset: 22mm;
+  border: 2.5px solid rgba(28,140,125,0.22);
   border-radius: 50%;
 }
-.cover-brand {
-  display: flex; align-items: center; gap: 12px;
-  font-family: "Montserrat", sans-serif;
-  letter-spacing: 0.5px;
-  z-index: 2;
-}
-.cover-mark {
-  width: 34px; height: 34px; border-radius: 9px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-d));
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 800; color: var(--ink); font-size: 19px;
-  box-shadow: 0 6px 18px rgba(232,162,59,0.35);
-}
-.cover-brand .name { font-weight: 700; font-size: 16pt; }
-.cover-brand .sub  { font-weight: 400; font-size: 9pt; color: rgba(255,255,255,0.65); letter-spacing: 1.5px; text-transform: uppercase; }
 
-.cover-spacer { flex: 1; }
+.brandmark { display: flex; align-items: center; gap: 11px; margin-bottom: 30mm; z-index: 2; }
+.brandmark .arch {
+  width: 38px; height: 19px;
+  border: 3.5px solid var(--accent);
+  border-bottom: none;
+  border-radius: 19px 19px 0 0;
+  position: relative;
+}
+.brandmark .arch::before, .brandmark .arch::after {
+  content: ""; position: absolute; bottom: -7px; width: 3.5px; height: 8px; background: var(--accent);
+}
+.brandmark .arch::before { left: 1px; } .brandmark .arch::after { right: 1px; }
+.brandmark .word {
+  font-family: var(--font-disp); font-weight: 700;
+  font-size: 20pt; color: var(--ink); letter-spacing: -0.3px; line-height: 1;
+}
 
-.cover-kicker {
-  font-family: "Montserrat", sans-serif;
+.report-cover .cover-spacer { flex: 1; }
+.report-cover .kicker {
+  font-family: var(--font-disp); font-weight: 600;
   text-transform: uppercase; letter-spacing: 3px;
-  font-size: 9.5pt; font-weight: 600;
-  color: var(--accent);
-  z-index: 2;
+  font-size: 9pt; color: var(--accent-d); margin-bottom: 8px; z-index: 2;
 }
-.cover h1 {
-  color: #ffffff;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 800;
-  font-size: 33pt;
-  line-height: 1.08;
-  margin: 10px 0 14px;
-  letter-spacing: -0.5px;
-  z-index: 2;
-  max-width: 15ch;
+.report-cover h1 {
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: 33pt; line-height: 1.1; margin: 0 0 9mm;
+  max-width: 16ch; color: var(--ink); z-index: 2;
 }
-.cover .lede {
-  font-size: 11.5pt;
-  color: rgba(255,255,255,0.82);
-  max-width: 46ch;
-  line-height: 1.55;
-  z-index: 2;
+.report-cover .cover-date {
+  font-family: var(--font-disp); font-size: 10.5pt; font-weight: 600;
+  color: var(--ink-2); z-index: 2;
 }
-.cover-rule {
-  width: 64px; height: 4px; border-radius: 3px;
-  background: var(--accent);
-  margin: 20px 0 0;
-  z-index: 2;
-}
-.cover-meta {
-  margin-top: 30mm;
-  display: grid; grid-template-columns: repeat(3, auto);
-  gap: 26px 44px; justify-content: start;
-  z-index: 2;
-}
-.cover-meta .label {
-  text-transform: uppercase; letter-spacing: 1.5px;
-  font-size: 7.5pt; color: rgba(255,255,255,0.55);
-  font-family: "Montserrat", sans-serif; font-weight: 600;
-  margin-bottom: 3px;
-}
-.cover-meta .val { font-size: 10.5pt; color: #fff; font-weight: 600; }
-.cover-foot {
-  position: absolute; left: 22mm; right: 22mm; bottom: 18mm;
+.report-cover .cover-rule { width: 60px; height: 4px; background: var(--accent); border-radius: 3px; margin: 16px 0 0; z-index: 2; }
+.report-cover .cover-foot {
+  position: absolute; left: var(--mx); right: var(--mx); bottom: 16mm;
   display: flex; justify-content: space-between; align-items: center;
-  font-size: 8pt; color: rgba(255,255,255,0.55);
-  border-top: 1px solid rgba(255,255,255,0.14);
-  padding-top: 10px; z-index: 2;
-}
-.confidential {
-  font-family: "Montserrat", sans-serif; font-weight: 600;
-  letter-spacing: 2px; text-transform: uppercase;
+  font-family: var(--font-disp); font-size: 7.5pt; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--muted);
+  border-top: 1px solid var(--line-2); padding-top: 9px; z-index: 2;
 }
 
-/* ---- Body content ------------------------------------------------------ */
+/* ---- Content ------------------------------------------------------------- */
 .content { padding: 0; }
+.content > h1 { display: none; }
 
-h1, h2, h3, h4 { font-family: "Montserrat", sans-serif; color: var(--ink); }
-
-/* Section headers (## -> numbered band) */
+/* Section heading — orange text, new page per context */
 .content h2 {
-  font-size: 15pt;
-  font-weight: 700;
-  margin: 26px 0 12px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--line-2);
-  letter-spacing: -0.2px;
+  page-break-before: always;
   page-break-after: avoid;
+  font-family: var(--font-disp);
+  font-size: 16pt; font-weight: 700; color: var(--accent);
+  margin: 0 0 11px; padding: 0;
+  letter-spacing: -0.2px;
 }
+/* first section flows after the intro — only 2nd+ sections start a fresh page */
+.content > h2:first-child,
+.content h2.first-section { page-break-before: avoid; }
+
 .content h3 {
-  font-size: 11.5pt; font-weight: 700; color: var(--ink-2);
-  margin: 18px 0 7px; page-break-after: avoid;
+  font-family: var(--font-disp); font-size: 11pt; font-weight: 700;
+  color: var(--ink-2); margin: 16px 0 6px; page-break-after: avoid;
+  padding-left: 11px; border-left: 3px solid var(--accent);
 }
 .content h4 {
-  font-size: 10pt; font-weight: 700; color: var(--ink-3);
-  margin: 14px 0 5px; page-break-after: avoid;
+  font-family: var(--font-disp); font-size: 9.6pt; font-weight: 700;
+  color: var(--ink-3); margin: 12px 0 4px; page-break-after: avoid;
 }
-.content > h1 { display: none; } /* title lives on cover */
+.content p { margin: 7px 0; }
+.content strong { color: var(--ink); font-weight: 700; }
+.content a { color: var(--accent-d); text-decoration: none; border-bottom: 1px solid var(--peach); }
+.content ul, .content ol { margin: 7px 0; padding-left: 20px; }
+.content li { margin: 3px 0; }
+.content li::marker { color: var(--accent); }
+/* bold orange standoff separator */
+.content hr { border: none; height: 3px; background: var(--accent); border-radius: 2px; margin: 16px 0; }
 
-p { margin: 7px 0; }
-strong { color: var(--ink); font-weight: 700; }
-a { color: var(--ink-3); text-decoration: none; border-bottom: 1px solid var(--line-2); }
-ul, ol { margin: 7px 0; padding-left: 20px; }
-li { margin: 3px 0; }
-hr { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
-
-/* ---- Tables ------------------------------------------------------------ */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 12px 0 16px;
-  font-size: 8.8pt;
-  page-break-inside: avoid;
-  box-shadow: 0 1px 0 var(--line);
-  border-radius: 8px;
-  overflow: hidden;
+/* ---- Tables — scannable, color-highlighted (#5, #6) ---------------------- */
+.content table {
+  width: 100%; border-collapse: collapse; font-size: 8.7pt;
+  margin: 12px 0 16px; page-break-inside: avoid;
+  border-radius: 8px; overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line);
 }
-thead th {
-  background: var(--ink);
-  color: #fff;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 600;
-  font-size: 8pt;
-  text-align: left;
-  padding: 8px 10px;
-  letter-spacing: 0.2px;
-  text-transform: uppercase;
+.content thead th {
+  background: var(--ink); color: #fff;
+  font-family: var(--font-disp); font-weight: 600; font-size: 7.8pt;
+  text-transform: uppercase; letter-spacing: 0.4px;
+  text-align: left; padding: 8px 10px;
 }
-tbody td {
-  padding: 7px 10px;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
+.content tbody td {
+  padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top;
 }
-tbody tr:nth-child(even) { background: var(--soft); }
-tbody tr:last-child td { border-bottom: none; }
-
-/* numeric right-align */
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-/* total / emphasis rows (detected: cell starts with bold) */
-tbody tr.total-row {
-  background: var(--soft-2) !important;
-  border-top: 2px solid var(--ink);
+.content tbody tr:nth-child(even) { background: var(--cream); }
+.content tbody tr:last-child td { border-bottom: none; }
+.content td.num, .content th.num {
+  text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-tbody tr.total-row td { font-weight: 700; color: var(--ink); font-size: 9.2pt; }
+.content td.num { font-weight: 600; color: var(--ink); }
+.content tbody tr.total-row { background: var(--peach) !important; }
+.content tbody tr.total-row td { font-weight: 800; color: var(--ink); border-top: 2px solid var(--accent); }
 
-/* ---- Callouts (from blockquotes & ⚠️/✅ paragraphs) -------------------- */
-blockquote, .callout {
-  margin: 12px 0;
-  padding: 12px 16px 12px 16px;
-  background: var(--soft);
-  border-left: 4px solid var(--ink-3);
-  border-radius: 0 8px 8px 0;
-  font-size: 9pt;
+/* ---- Callouts & highlights (#6) ------------------------------------------ */
+.content blockquote, .content .callout {
+  margin: 12px 0; padding: 11px 15px;
+  background: var(--cream); border-left: 4px solid var(--ink-3);
+  border-radius: 0 7px 7px 0; font-size: 9pt;
 }
-blockquote p { margin: 4px 0; }
-blockquote p:first-child { margin-top: 0; }
-blockquote p:last-child { margin-bottom: 0; }
+.content blockquote p { margin: 4px 0; }
+.content blockquote p:first-child { margin-top: 0; } .content blockquote p:last-child { margin-bottom: 0; }
+.content .callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.content .callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.content .callout-warn, .content .callout-warn strong { color: #6f4708; }
+.content .callout-good strong { color: var(--good); }
 
-.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
-.callout-good { background: var(--good-bg); border-left-color: var(--good); }
-.callout-bad  { background: var(--bad-bg);  border-left-color: var(--bad); }
-.callout-warn strong, .callout-warn { color: #7c4a06; }
-.callout-good strong { color: var(--good); }
-.callout-bad strong  { color: var(--bad); }
+/* ---- Footnotes / per-section sources ------------------------------------- */
+.content sup.fn { color: var(--accent); font-weight: 700; font-size: 0.62em; vertical-align: super; line-height: 0; padding-left: 1px; }
+.content .footnotes {
+  margin-top: 16px; padding-top: 7px; border-top: 1.5px solid var(--accent);
+  font-size: 7.6pt; line-height: 1.45; color: var(--muted); page-break-inside: avoid;
+}
+.content .footnotes .fn-label { font-family: var(--font-disp); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 7pt; color: var(--ink-3); margin-bottom: 4px; }
+.content .footnotes ol { margin: 0; padding-left: 15px; }
+.content .footnotes li { margin: 2px 0; }
+.content .footnotes li::marker { color: var(--accent); font-weight: 700; }
+.content .footnotes a { color: var(--accent-d); border: none; text-decoration: underline; text-underline-offset: 1.5px; }
 
-/* ---- Code / pre (the Path B sample budget block) ----------------------- */
-pre {
-  background: var(--ink);
-  color: #E6EDF6;
-  border-radius: 8px;
-  padding: 14px 16px;
+/* ---- Code / pre ---------------------------------------------------------- */
+.content pre {
+  background: var(--ink); color: #E7EDF5; border-radius: 8px;
+  padding: 13px 15px; font-family: "Liberation Mono", ui-monospace, monospace;
+  font-size: 8.3pt; line-height: 1.55; page-break-inside: avoid; overflow-x: auto;
+}
+.content pre code { color: inherit; background: none; }
+.content code {
   font-family: "Liberation Mono", ui-monospace, monospace;
-  font-size: 8.4pt;
-  line-height: 1.55;
-  overflow-x: auto;
-  page-break-inside: avoid;
-}
-pre code { color: inherit; background: none; }
-code {
-  font-family: "Liberation Mono", ui-monospace, monospace;
-  background: var(--soft-2);
-  padding: 1px 5px; border-radius: 4px; font-size: 8.6pt;
-  color: var(--ink-2);
+  background: var(--band); padding: 1px 5px; border-radius: 4px;
+  font-size: 8.5pt; color: var(--ink-2);
 }
 
-/* ---- Stat band (auto-injected from TL;DR) ------------------------------ */
-.stat-band {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin: 4px 0 22px;
-}
+/* ---- Charts (inline SVG, offline, vector) -------------------------------- */
+.chart { margin: 14px 0 18px; padding: 12px 14px; background: var(--cream); border: 1px solid var(--line); border-radius: 10px; page-break-inside: avoid; }
+.chart svg { display: block; }
+.chart .cl { font-family: var(--font-sans); font-size: 8.6pt; fill: var(--text); }
+.chart .cv { font-family: var(--font-disp); font-weight: 700; font-size: 8.6pt; fill: var(--ink); }
+.chart figcaption { font-family: var(--font-disp); font-weight: 700; font-size: 8.5pt; color: var(--muted); text-align: center; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.6px; }
+.chart-donut .donut-wrap { display: flex; align-items: center; gap: 18px; }
+.chart-donut .legend { flex: 1; }
+.chart-donut .lg { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 9pt; }
+.chart-donut .sw { width: 11px; height: 11px; border-radius: 3px; flex: 0 0 auto; }
+.chart-donut .ll { color: var(--text); flex: 1; }
+.chart-donut .lv { font-family: var(--font-disp); font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+/* ---- Hero stat band (optional --stats) ----------------------------------- */
+.stat-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 2px 0 18px; }
 .stat-card {
-  background: var(--soft);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 13px 14px;
+  background: var(--cream); border: 1px solid var(--line);
+  border-top: 3px solid var(--accent); border-radius: 10px; padding: 13px 14px;
 }
-.stat-card .v { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 17pt; color: var(--ink); line-height: 1; }
-.stat-card .k { font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-top: 7px; font-weight: 600; }
-.stat-card.accent { border-top-color: var(--teal); }
-.stat-card.accent .v { color: var(--ink-2); }
+.stat-card .v { font-family: var(--font-disp); font-weight: 800; font-size: 17pt; color: var(--ink); line-height: 1; }
+.stat-card .k { font-size: 7.4pt; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin-top: 7px; font-weight: 600; }
+.stat-card:nth-child(even) { border-top-color: var(--accent-2); }
 
-/* ---- Section divider intro (executive summary panel) ------------------- */
-.exec-panel {
-  background: linear-gradient(135deg, var(--soft) 0%, #fff 100%);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px 18px;
-  margin: 2px 0 18px;
-}
-.exec-panel h2 { border: none; margin-top: 0; }
+/* ===========================================================================
+   Spec-sheet / band / option-card / verdict components
+   (from the "Quality Control Mechanism" design; mono = Liberation Mono)
+   =========================================================================== */
+:root { --font-mono: "Liberation Mono", ui-monospace, monospace; }
 
-/* keep section heads with following content */
-.content h2 + p, .content h2 + table, .content h3 + p, .content h3 + table { page-break-before: avoid; }
+/* orange-bar subheading */
+.content .qc-sub { display: flex; align-items: center; gap: 11px; margin: 22px 0 12px; page-break-after: avoid; }
+.content .qc-sub .bar { width: 4px; height: 17px; background: var(--accent); flex: 0 0 auto; }
+.content .qc-sub .h { font-family: var(--font-disp); font-size: 12.5pt; font-weight: 700; color: var(--ink-2); letter-spacing: 0.2px; }
+.content .qc-sub .meta { margin-left: auto; font-family: var(--font-mono); font-size: 7pt; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+
+/* two-tier spec sheet */
+.content .spec { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 4px 0; page-break-inside: avoid; }
+.content .spec-row { display: grid; grid-template-columns: 116px 1fr 1fr; }
+.content .spec-row + .spec-row { border-top: 1px solid var(--line); }
+.content .track-head { padding: 12px 15px 13px; display: flex; flex-direction: column; gap: 6px; }
+.content .track-head.pro { background: var(--ink-2); }
+.content .track-head.gen { background: #F6F7F9; }
+.content .corner-cell { background: #fff; border-right: 1px solid var(--line); }
+.content .track-head .tname { font-family: var(--font-mono); font-size: 7.3pt; letter-spacing: 1.3px; text-transform: uppercase; font-weight: 600; }
+.content .track-head.pro .tname { color: #F4B988; }
+.content .track-head.gen .tname { color: var(--accent); }
+.content .track-head.pro .tname .nm { color: #fff; }
+.content .track-head.gen .tname .nm { color: var(--ink-2); }
+.content .track-head .capline { display: flex; align-items: baseline; gap: 7px; }
+.content .track-head .cap { font-family: var(--font-disp); font-size: 21pt; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
+.content .track-head.pro .cap { color: #fff; }
+.content .track-head.gen .cap { color: var(--ink-2); }
+.content .track-head .capunit { font-size: 8pt; font-weight: 600; }
+.content .track-head.pro .capunit { color: #BCC6D6; }
+.content .track-head.gen .capunit { color: var(--ink-3); }
+.content .track-head .access { font-size: 8.4pt; font-weight: 500; }
+.content .track-head.pro .access { color: #BCC6D6; }
+.content .track-head.gen .access { color: var(--ink-3); }
+.content .row-label { padding: 10px 13px; background: #FCFCFD; border-right: 1px solid var(--line); font-family: var(--font-mono); font-size: 7pt; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: flex-start; }
+.content .spec .cell { padding: 10px 15px; font-size: 8.7pt; line-height: 1.42; color: var(--text); }
+.content .spec .cell.gen-col { border-left: 1px solid var(--line); background: #FCFCFD; }
+.content .spec .cell .accent { color: var(--ink-2); font-weight: 700; }
+
+/* captioned ROI band */
+.content .qc-band { margin: 16px 0; display: grid; grid-template-columns: auto 1fr 1.1fr 1.2fr; align-items: stretch; border: 1px solid #F0D3B8; background: #FBEEE2; border-radius: 8px; overflow: hidden; page-break-inside: avoid; }
+.content .qc-band .bcap { background: var(--accent); color: #fff; padding: 0 15px; display: flex; align-items: center; font-family: var(--font-mono); font-size: 7.3pt; letter-spacing: 1.3px; text-transform: uppercase; font-weight: 600; max-width: 78px; line-height: 1.4; }
+.content .qc-band .qstat { padding: 13px 16px; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+.content .qc-band .qstat + .qstat, .content .qc-band .bcap + .qstat { border-left: 1px solid #F0D3B8; }
+.content .qc-band .qstat .val { font-family: var(--font-disp); font-size: 22pt; font-weight: 800; color: var(--ink-2); line-height: 0.95; letter-spacing: -0.5px; white-space: nowrap; }
+.content .qc-band .qstat.hero .val { color: var(--accent); }
+.content .qc-band .qstat .lab { font-family: var(--font-mono); font-size: 6.5pt; letter-spacing: 1.3px; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.content .qc-band .qstat .desc { font-size: 8pt; color: var(--ink-3); line-height: 1.35; }
+
+/* platform option cards */
+.content .lead { font-size: 9.2pt; color: var(--ink-3); line-height: 1.5; margin: 4px 0 12px; }
+.content .lead b { color: var(--ink-2); font-weight: 700; }
+.content .options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0; }
+.content .opt { border: 1px solid var(--line); border-radius: 8px; padding: 22px 16px 15px; display: flex; flex-direction: column; gap: 8px; position: relative; page-break-inside: avoid; }
+.content .opt .ohead { align-items: center; }
+.content .opt.rec { border-color: var(--accent); }
+.content .opt .ohead { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.content .opt .oname { font-family: var(--font-disp); font-size: 10.5pt; font-weight: 700; color: var(--ink-2); line-height: 1.2; }
+.content .opt .price { font-family: var(--font-mono); font-size: 8pt; color: var(--accent); font-weight: 600; white-space: nowrap; }
+.content .opt .odesc { font-size: 8.5pt; color: var(--ink-3); line-height: 1.45; }
+.content .recpill { position: absolute; top: 0; right: 0; background: var(--accent); color: #fff; font-family: var(--font-mono); font-size: 6.3pt; letter-spacing: 1.3px; text-transform: uppercase; padding: 4px 9px; font-weight: 600; border-radius: 0 7px 0 7px; }
+
+/* numbered findings grid (Executive Summary) */
+.content .findings { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-left: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 6px 0; page-break-inside: avoid; }
+.content .finding { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 15px 17px 17px; display: grid; grid-template-columns: 32px 1fr; gap: 3px 13px; align-content: start; }
+.content .finding .idx { grid-row: 1 / 3; font-family: var(--font-mono); font-size: 15pt; font-weight: 600; color: var(--accent); line-height: 1; padding-top: 2px; }
+.content .finding .ft { font-family: var(--font-disp); font-size: 10pt; font-weight: 700; color: var(--ink-2); line-height: 1.25; }
+.content .finding .fd { font-size: 9pt; color: var(--ink-3); line-height: 1.45; }
+.content .finding .fd .hl { color: var(--text); font-weight: 700; }
+
+/* navy verdict bar */
+.content .verdict { margin: 14px 0 2px; display: flex; align-items: center; gap: 13px; padding: 12px 16px; background: var(--ink-2); border-radius: 8px; page-break-inside: avoid; }
+.content .verdict .vk { font-family: var(--font-mono); font-size: 7.2pt; letter-spacing: 1.3px; text-transform: uppercase; color: #F4B988; font-weight: 600; flex-shrink: 0; }
+.content .verdict .vt { font-size: 9pt; line-height: 1.4; color: #E4E8EE; }
+.content .verdict .vt b { color: #fff; font-weight: 700; }
 </style></head>
 <body>
-  <section class="cover">
-    <div class="cover-brand">
-      <div class="cover-mark">B</div>
-      <div><div class="name">Bridge</div><div class="sub">AI × Indonesia · Pilot</div></div>
-    </div>
-    <div class="cover-spacer"></div>
-    <div class="cover-kicker">Financial Model · Pilot Budget</div>
-    <h1>Bridge Pilot — Cost Structure</h1>
-    <div class="lede">Validated cost structure for the 3-city AI roadshow pilot (Jakarta · Yogyakarta · Bali) — 100 pax scale, free entry, sponsor-driven.</div>
-    <div class="cover-rule"></div>
-    <div class="cover-meta"><div><div class="label">Prepared for</div><div class="val">Pak Damon — Red Asia Group</div></div><div><div class="label">Prepared by</div><div class="val">Bridge Founding Team</div></div><div><div class="label">Date</div><div class="val">29 May 2026</div></div><div><div class="label">Version</div><div class="val">v3.1</div></div><div><div class="label">Status</div><div class="val">Validated · 100 pax scale</div></div><div><div class="label">Classification</div><div class="val">Confidential</div></div></div>
-    <div class="cover-foot">
-      <span>Bridge Pilot — Q3/Q4 2026 Roadshow</span>
-      <span class="confidential">Confidential</span>
-    </div>
-  </section>
-<main class="content"><div class="stat-band"><div class="stat-card"><div class="v">≈200M</div><div class="k">Mid Planning</div></div><div class="stat-card accent"><div class="v">160–210M</div><div class="k">Pak Damon Ask</div></div><div class="stat-card"><div class="v">100 × 3</div><div class="k">Pilot Scale</div></div><div class="stat-card accent"><div class="v">≈70M</div><div class="k">Minimum Floor</div></div></div><h1>Bridge Pilot — Cost Structure (VALIDATED v3 — 100 pax scale)</h1>
-<blockquote>
+<section class="report-cover">
+  <div class="cover-arc"></div>
+  <div class="brandmark"><span class="arch"></span><span class="word">Bridge</span></div>
+  <div class="cover-spacer"></div>
+  <div class="kicker">Financial Model · Pilot Budget</div>
+  <h1>Bridge Pilot — Cost Structure</h1>
+  <div class="cover-date">Pilot Budget · Q3–Q4 2026</div>
+  <div class="cover-rule"></div>
+  <div class="cover-foot"><span>Bridge Pilot · Q3–Q4 2026 Roadshow</span><span>Confidential</span></div>
+</section>
+<main class="content"><div class="stat-band"><div class="stat-card"><div class="v">≈205M</div><div class="k">Mid Planning</div></div><div class="stat-card"><div class="v">160–210M</div><div class="k">Pak Damon Ask</div></div><div class="stat-card"><div class="v">100 × 3</div><div class="k">Pilot Scale</div></div><div class="stat-card"><div class="v">≈70M</div><div class="k">Minimum Floor</div></div></div><blockquote>
 <p><strong>Last updated:</strong> 2026-05-29 — post 5-subagent validation (catering, hotel/travel, production, media partners, operational hidden costs)</p>
 <p><strong>MAJOR CHANGE from v2:</strong></p>
 <ul>
@@ -338,7 +351,7 @@ code {
 </ul>
 </blockquote>
 <hr>
-<h2>TL;DR — v3 Numbers (100 pax scale)</h2>
+<h2 class="first-section">TL;DR — v3 Numbers (100 pax scale)</h2>
 <table>
 <thead>
 <tr>
@@ -353,9 +366,9 @@ code {
 <td>Mostly nominal/in-kind</td>
 </tr>
 <tr class="">
-<td>Catering (65 box × 75K × 3 kota)</td>
-<td class="num">14–22M</td>
-<td>Order 65% of RSVP karena no-show</td>
+<td>Catering (~100 box × 75K × 3 kota)</td>
+<td class="num">20–22.5M</td>
+<td>~65% of 150–180 RSVP, capped at 100 attendance</td>
 </tr>
 <tr class="">
 <td>Production (Hybrid Pro+Student)</td>
@@ -384,21 +397,21 @@ code {
 </tr>
 <tr class="total-row">
 <td><strong>TOTAL</strong></td>
-<td class="num"><strong>138–275M</strong></td>
+<td class="num"><strong>141–275M</strong></td>
 <td>Way lower than v2 (was 500-700M)</td>
 </tr>
 <tr class="">
 <td><strong>Realistic planning</strong></td>
-<td><strong>~200M</strong></td>
+<td><strong>~205M</strong></td>
 <td>Mid-mid scenario</td>
 </tr>
 </tbody></table>
 <p><strong>Pak Damon ask revised: IDR 160–210M</strong> (compressed dari 200-350M karena scale 100 pax much smaller; +8.25M from v3 karena 2 rooms required).</p>
 <div class="callout callout-warn"><p>⚠️ <strong>Bigger picture:</strong> Smaller scale = smaller revenue too. Need to recalibrate sponsor pitch (sponsor value depends on attendee count).</p></div>
 <hr>
-<h2>1. CATERING — Validated 75K/pax Format</h2>
+<h2>1. CATERING — Validated 75K/pax Format<sup class="fn">1</sup></h2>
 <p><strong>Format recommended:</strong> Nasi kotak premium + light snack box + kopi/teh self-service.</p>
-<h3>Anti-waste rule: Order 65-70 box for 100 RSVP (35-40% no-show benchmark)</h3>
+<h3>Anti-waste rule: Order ~100 box per event (target 100 attendance, curated from 150-180 RSVP at 60-65% conversion; 35-40% no-show benchmark)</h3>
 <h3>Jakarta — Vendor Shortlist</h3>
 <table>
 <thead>
@@ -435,7 +448,7 @@ code {
 </tr>
 </tbody></table>
 <p><strong>Recommended combo:</strong> Alarasa Basic (38K) + snack box (15K) + kopi/teh station (7K) = <strong>60K/pax</strong>, sisa buffer 15K.
-<strong>Total Jakarta catering @ 65 box × 75K:</strong> <strong>IDR 4.875M</strong></p>
+<strong>Total Jakarta catering @ ~100 box × 75K:</strong> <strong>IDR 7.5M</strong></p>
 <h3>Yogyakarta — Vendor Shortlist</h3>
 <table>
 <thead>
@@ -472,7 +485,7 @@ code {
 </tr>
 </tbody></table>
 <p><strong>Recommended combo:</strong> Kencana Premium (50K) + Arrafi snack (15K) + kopi (5K) = <strong>70K/pax</strong>.
-<strong>Total Yogya catering @ 65 box × 75K:</strong> <strong>IDR 4.875M</strong> (sisa buffer untuk upgrade)</p>
+<strong>Total Yogya catering @ ~100 box × 75K:</strong> <strong>IDR 7.5M</strong> (sisa buffer untuk upgrade)</p>
 <h3>Bali — Vendor Shortlist (RECOMMENDED: Damar Bali, MUI certified)</h3>
 <table>
 <thead>
@@ -509,15 +522,19 @@ code {
 </tr>
 </tbody></table>
 <p><strong>Recommended combo:</strong> Damar Paket D (50K) + Coffee Break C (25K) = <strong>75K exact</strong>, MUI cert.
-<strong>Total Bali catering @ 65 box × 75K:</strong> <strong>IDR 4.875M</strong></p>
+<strong>Total Bali catering @ ~100 box × 75K:</strong> <strong>IDR 7.5M</strong></p>
 <h3>Catering TOTAL 3 kota</h3>
 <ul>
-<li>65 box × 75K × 3 kota = <strong>IDR 14.625M</strong> (lean mode)</li>
-<li>100 box × 75K × 3 kota = <strong>IDR 22.5M</strong> (worst case, no anti-waste)</li>
+<li>~100 box × 75K × 3 kota = <strong>IDR 22.5M</strong> (planning baseline — serves 100-attendance cap)</li>
+<li>~90 box × 75K × 3 kota = <strong>IDR 20.25M</strong> (lean, if RSVP lands at the 150 low end)</li>
 </ul>
+<div class="footnotes"><div class="fn-label">Sources</div><ol><li>Vendor quotes (May 2026): D&#39;Pawon Catering (<a href="https://dpawoncatering.com">dpawoncatering.com</a>), Alarasa, Mustafa, Dapur Catering — Jakarta; Kencana, Khalila, Pawon Bodjo, Catering Arrafi — Yogyakarta; Damar Bali Catering (<a href="https://damarbalicatering.com">damarbalicatering.com</a>, MUI-certified), CateringMurahBali, Ibu Misna — Bali.</li></ol></div>
+
+
+
 <hr>
 <h2>2. HOTEL + TRAVEL — 2 Founders, 3 Kota</h2>
-<h3>Hotel 3-Star Per Kota (validated 2026 rates)</h3>
+<h3>Hotel 3-Star Per Kota (validated 2026 rates)<sup class="fn">1</sup></h3>
 <p><strong>Jakarta (dekat BINUS Anggrek Slipi/Kemanggisan):</strong></p>
 <table>
 <thead>
@@ -666,6 +683,10 @@ code {
 </ul>
 <p><strong>TOTAL TRAVEL + ACCOM (baseline, 2 rooms): IDR 54.15M</strong>
 <strong>With all compression levers applied: IDR 30-35M (save 19-24M)</strong></p>
+<div class="footnotes"><div class="fn-label">Sources</div><ol><li>Hotel rates (3-star, 2026): <a href="https://traveloka.com">traveloka.com</a>, <a href="https://tiket.com">tiket.com</a>, <a href="https://agoda.com">agoda.com</a>, <a href="https://trip.com">trip.com</a>, <a href="https://kayak.com">kayak.com</a>.</li><li>Flights (advance-purchase CGK↔JOG / DPS): TransNusa (<a href="https://transnusa.co.id">transnusa.co.id</a>), AirAsia (<a href="https://airasia.com">airasia.com</a>), Citilink (<a href="https://citilink.co.id">citilink.co.id</a>) published fares, 2026.</li><li>Ground transport: Grab Indonesia (<a href="https://grab.com">grab.com</a>) published fares, 2026.</li></ol></div>
+
+
+
 <hr>
 <h2>3. PRODUCTION — 2 Options Per Kota</h2>
 <h3>Equipment Spec untuk 100 pax (auditorium kampus)</h3>
@@ -677,7 +698,7 @@ code {
 <li>Documentation: 1 fotografer full-day + 1 videografer + editing highlight reel</li>
 <li>Computing: laptop presentasi + clicker + MiFi backup</li>
 </ul>
-<h3>OPTION A — Full Pro Vendor</h3>
+<h3>OPTION A — Full Pro Vendor<sup class="fn">1</sup></h3>
 <table>
 <thead>
 <tr>
@@ -767,6 +788,10 @@ code {
 <li>Jakarta: IDR 12M, Yogya: IDR 9.5M, Bali: IDR 14.5M</li>
 <li><strong>TOTAL HYBRID: IDR 36M</strong> (-25% vs pro, +22% vs full student)</li>
 </ul>
+<div class="footnotes"><div class="fn-label">Sources</div><ol><li>Pro vendor quotes: Sound Jakarta (<a href="https://soundjakarta.com">soundjakarta.com</a>), BAB Production (<a href="https://bab.co.id">bab.co.id</a>), Over Organizer; SoundJogja, AGI Event, Ars Management; Bali Sound &amp; Lighting, AGS Pro Bali, DS Bali — May 2026.</li><li>Student-collab rates: UMN, IKJ, BINUS DKV, AMIKOM, ISI Yogyakarta, STIKOM Bali, Primakara.</li></ol></div>
+
+
+
 <hr>
 <h2>4. PAID ADS (handled directly — minimal)</h2>
 <p>Given 100 pax target + community-channel distribution (kampus internal + Build Club + GDG + media partner amplification), paid ads role minimal — purely top-of-funnel boost.</p>
@@ -801,7 +826,7 @@ code {
 </tbody></table>
 <p><strong>Why low:</strong> Free entry + 100 pax cap + curated invite-only Pro tier = demand &gt;&gt; supply. Organic + community-channel sufficient. Paid ads = signal-amplification, not customer acquisition.</p>
 <hr>
-<h2>5. OPERATIONAL HIDDEN COSTS</h2>
+<h2>5. OPERATIONAL HIDDEN COSTS<sup class="fn">1</sup></h2>
 <table>
 <thead>
 <tr>
@@ -879,6 +904,10 @@ code {
 <li><strong>Free tool trifecta:</strong> Luma + Brevo + Google Form → save 5-8M</li>
 <li><strong>Centralized printing Jakarta + ship to Yogya/Bali</strong> → save 2-4M</li>
 </ol>
+<div class="footnotes"><div class="fn-label">Sources</div><ol><li>Tooling &amp; pricing: Luma (<a href="https://lu.ma">lu.ma</a>), Brevo, WhatsApp Business API (Indonesia 2026 rates); badge &amp; printing — <a href="https://kartuidcard.com">kartuidcard.com</a>, Primagraphia; design — Sribu, Fastwork.</li></ol></div>
+
+
+
 <hr>
 <h2>6. TOTAL PILOT BUDGET v3.1 (100 pax × 3 kota, 2 hotel rooms default)</h2>
 <table>
@@ -897,9 +926,9 @@ code {
 <td class="num">60M</td>
 </tr>
 <tr class="">
-<td>Catering (65 box × 75K × 3)</td>
-<td class="num">14.6M</td>
+<td>Catering (~100 box × 75K × 3)</td>
 <td class="num">18M</td>
+<td class="num">21M</td>
 <td class="num">22.5M</td>
 </tr>
 <tr class="">
@@ -940,11 +969,15 @@ code {
 </tr>
 <tr class="total-row">
 <td><strong>TOTAL</strong></td>
-<td class="num"><strong>137.6M</strong></td>
-<td class="num"><strong>202.65M</strong></td>
+<td class="num"><strong>141M</strong></td>
+<td class="num"><strong>205.65M</strong></td>
 <td class="num"><strong>274.5M</strong></td>
 </tr>
 </tbody></table>
+<figure class="chart"><svg viewBox="0 0 600 270" width="100%"><text x="158" y="27" text-anchor="end" class="cl">Hotel + Travel</text><rect x="168" y="13" width="358.0" height="20" rx="3" fill="#E0701A"/><text x="534.0" y="27" class="cv">54M</text><text x="158" y="59" text-anchor="end" class="cl">Production</text><rect x="168" y="45" width="238.7" height="20" rx="3" fill="#1C8C7D"/><text x="414.7" y="59" class="cv">36M</text><text x="158" y="91" text-anchor="end" class="cl">Venue</text><rect x="168" y="77" width="198.9" height="20" rx="3" fill="#E0701A"/><text x="374.9" y="91" class="cv">30M</text><text x="158" y="123" text-anchor="end" class="cl">Operational</text><rect x="168" y="109" width="198.9" height="20" rx="3" fill="#1C8C7D"/><text x="374.9" y="123" class="cv">30M</text><text x="158" y="155" text-anchor="end" class="cl">Catering</text><rect x="168" y="141" width="139.2" height="20" rx="3" fill="#E0701A"/><text x="315.2" y="155" class="cv">21M</text><text x="158" y="187" text-anchor="end" class="cl">Contingency</text><rect x="168" y="173" width="126.0" height="20" rx="3" fill="#1C8C7D"/><text x="302.0" y="187" class="cv">19M</text><text x="158" y="219" text-anchor="end" class="cl">Paid ads</text><rect x="168" y="205" width="79.6" height="20" rx="3" fill="#E0701A"/><text x="255.6" y="219" class="cv">12M</text><text x="158" y="251" text-anchor="end" class="cl">Branding</text><rect x="168" y="237" width="23.2" height="20" rx="3" fill="#1C8C7D"/><text x="199.2" y="251" class="cv">3.5M</text></svg><figcaption>Mid-planning budget by bucket (IDR M)</figcaption></figure>
+
+
+
 <p><strong>Recommended Pak Damon ask: IDR 160-210M</strong> (revised v3.1 dari v3 150-200M karena 2-rooms default; still compressed dari v2 200-350M)</p>
 <hr>
 <h2>6B. COMPRESSION SCENARIOS (v3.1 — separate rooms preserved)</h2>
@@ -977,6 +1010,10 @@ code {
 <td align="right"><strong>90-105M</strong></td>
 </tr>
 </tbody></table>
+<figure class="chart"><svg viewBox="0 0 600 142" width="100%"><text x="158" y="27" text-anchor="end" class="cl">Baseline</text><rect x="168" y="13" width="358.0" height="20" rx="3" fill="#E0701A"/><text x="534.0" y="27" class="cv">206M</text><text x="158" y="59" text-anchor="end" class="cl">Path A</text><rect x="168" y="45" width="290.2" height="20" rx="3" fill="#1C8C7D"/><text x="466.2" y="59" class="cv">167M</text><text x="158" y="91" text-anchor="end" class="cl">Path B</text><rect x="168" y="77" width="212.0" height="20" rx="3" fill="#E0701A"/><text x="388.0" y="91" class="cv">122M</text><text x="158" y="123" text-anchor="end" class="cl">Path C</text><rect x="168" y="109" width="168.6" height="20" rx="3" fill="#1C8C7D"/><text x="344.6" y="123" class="cv">97M</text></svg><figcaption>Total budget by compression path (IDR M, midpoint)</figcaption></figure>
+
+
+
 <h3>Sample Path B v3.1 — IDR ~120M (recommended compressed target)</h3>
 <pre><code>Venue (kampus MoU):                       0
 Catering (65 box × 75K × 3):              14.6M
@@ -1079,17 +1116,27 @@ TOTAL:                                   ~106M
 <td class="num"><strong>600M</strong></td>
 </tr>
 </tbody></table>
-<h3>Net Economics (vs IDR 193M mid-cost)</h3>
+<figure class="chart"><svg viewBox="0 0 600 110" width="100%"><text x="158" y="27" text-anchor="end" class="cl">Bear</text><rect x="168" y="13" width="77.6" height="20" rx="3" fill="#E0701A"/><text x="253.6" y="27" class="cv">130M</text><text x="158" y="59" text-anchor="end" class="cl">Base</text><rect x="168" y="45" width="226.7" height="20" rx="3" fill="#1C8C7D"/><text x="402.7" y="59" class="cv">380M</text><text x="158" y="91" text-anchor="end" class="cl">Bull</text><rect x="168" y="77" width="358.0" height="20" rx="3" fill="#E0701A"/><text x="534.0" y="91" class="cv">600M</text></svg><figcaption>Sponsor revenue by scenario (IDR M)</figcaption></figure>
+
+
+
+
+
+<figure class="chart chart-donut"><div class="donut-wrap"><svg viewBox="0 0 190 190" width="190" height="190"><path d="M95.00,17.00 A78,78 0 1 1 47.09,156.55 L66.75,131.30 A46,46 0 1 0 95.00,49.00 Z" fill="#E0701A"/><path d="M47.09,156.55 A78,78 0 0 1 95.00,17.00 L95.00,49.00 A46,46 0 0 0 66.75,131.30 Z" fill="#1C8C7D"/></svg><div class="legend"><div class="lg"><span class="sw" style="background:#E0701A"></span><span class="ll">International</span><span class="lv">230M · 61%</span></div><div class="lg"><span class="sw" style="background:#1C8C7D"></span><span class="ll">Local · Redcomm</span><span class="lv">150M · 39%</span></div></div></div><figcaption>Base case revenue mix (IDR M)</figcaption></figure>
+
+
+
+<h3>Net Economics (vs IDR ~205M mid-cost)</h3>
 <ul>
-<li>Bear: −63M LOSS</li>
-<li>Base: +186M (Community 20% = 37M, Bridge 80% = 149M)</li>
-<li>Bull: +406M (Community 20% = 81M, Bridge 80% = 325M)</li>
+<li>Bear: −75M LOSS</li>
+<li>Base: +175M (Community 20% = 35M, Bridge 80% = 140M)</li>
+<li>Bull: +395M (Community 20% = 79M, Bridge 80% = 316M)</li>
 </ul>
-<div class="callout callout-warn"><p>⚠️ <strong>Bear case loss smaller now (-63M vs -225M v2)</strong> — risk lebih manageable di scale 100 pax.
+<div class="callout callout-warn"><p>⚠️ <strong>Bear case loss smaller now (-75M vs -225M v2)</strong> — risk lebih manageable di scale 100 pax.
 ⚠️ <strong>Bull case upside still meaningful</strong> — Bridge 80% net could fund Round 2 entity setup.</p></div>
 <hr>
 <h2>8. PAK DAMON ASK STRUCTURE (revised v3)</h2>
-<p><strong>The Ask: IDR 150-200M</strong> (compressed 30-50% dari v2)</p>
+<p><strong>The Ask: IDR 160-210M</strong> (revised v3.1 — 2 separate rooms; compressed dari v2 200-350M)</p>
 <table>
 <thead>
 <tr>
@@ -1106,7 +1153,7 @@ TOTAL:                                   ~106M
 <tr class="">
 <td>Founder travel + per-diem</td>
 <td class="num">45-55M</td>
-<td>Twin sharing optimized</td>
+<td>2 separate rooms (mixed-gender team)</td>
 </tr>
 <tr class="">
 <td>Pre-event marketing</td>
@@ -1130,11 +1177,7 @@ TOTAL:                                   ~106M
 </tr>
 </tbody></table>
 <p><strong>No equity. No founder salary. Cost-recovery + Round 2 first refusal.</strong></p>
-<hr>
-<h2>SOURCES</h2>
-<p><strong>Catering:</strong> D&#39;Pawon Catering, Alarasa, Mustafa, Damar Bali (MUI cert), Kencana, Pawon Bodjo, Arrafi
-<strong>Hotel/Travel:</strong> Traveloka, Tiket.com, Agoda, Trip.com, KAYAK; Grab Indonesia tarif 2026
-<strong>Production:</strong> Sound Jakarta, BAB Production, Over Organizer, SoundJogja, AGI Event, Bali Sound &amp; Lighting, AGS Pro Bali
-<strong>Student Partners:</strong> UMN, IKJ, BINUS DKV, AMIKOM (KOMA), ISI Yogya, STIKOM Bali, Primakara
-<strong>Operational:</strong> Luma, Brevo, WA Business API rates 2026 Indonesia, kartuidcard.com, Primagraphia, Sribu, Fastwork</p>
-</main></body></html>
+<div class="footnotes"><div class="fn-label">Sources</div><ol><li><strong>Catering:</strong> D&#39;Pawon (<a href="https://dpawoncatering.com">dpawoncatering.com</a>), Alarasa, Mustafa, Damar Bali (<a href="https://damarbalicatering.com">damarbalicatering.com</a>, MUI cert), Kencana, Pawon Bodjo, Arrafi.</li><li><strong>Hotel / travel:</strong> <a href="https://traveloka.com">traveloka.com</a>, <a href="https://tiket.com">tiket.com</a>, <a href="https://agoda.com">agoda.com</a>, <a href="https://trip.com">trip.com</a>, <a href="https://kayak.com">kayak.com</a>; Grab (<a href="https://grab.com">grab.com</a>) fares, 2026.</li><li><strong>Production:</strong> Sound Jakarta (<a href="https://soundjakarta.com">soundjakarta.com</a>), BAB Production (<a href="https://bab.co.id">bab.co.id</a>), Over Organizer, SoundJogja, AGI Event, Bali Sound &amp; Lighting, AGS Pro Bali.</li><li><strong>Student partners:</strong> UMN (<a href="https://umn.ac.id">umn.ac.id</a>), IKJ, BINUS DKV (<a href="https://binus.ac.id">binus.ac.id</a>), AMIKOM (KOMA), ISI Yogyakarta, STIKOM Bali, Primakara.</li><li><strong>Operational tooling:</strong> Luma (<a href="https://lu.ma">lu.ma</a>), Brevo (<a href="https://brevo.com">brevo.com</a>), WhatsApp Business API (Indonesia 2026 rates), <a href="https://kartuidcard.com">kartuidcard.com</a>, Primagraphia, Sribu (<a href="https://sribu.com">sribu.com</a>), Fastwork (<a href="https://fastwork.id">fastwork.id</a>).</li></ol></div>
+
+</main>
+</body></html>

@@ -1,6 +1,6 @@
 # Attendance & Cost Optimization Playbook
 ## Bridge AI Roadshow Q3 2026 — Operational Execution Guide
-**Last updated:** 2026-05-28
+**Last updated:** 2026-05-29 (rescaled to 100-pax curated model per cost-structure.md v3.1)
 
 ---
 
@@ -21,17 +21,17 @@ This document bridges analytical findings (05-attendance-cost-dynamics.md) into 
 
 ### Platform Selection Criteria
 
-**Requirement:** Handle 1,000 registrations across 3 cities; support two-tier RSVP; integrate screening workflow
+**Requirement:** Handle 450-540 RSVPs across 3 cities (150-180/event); support two-tier RSVP; integrate screening workflow
 
 | Platform[^1] | Tier model | Form customization | Approval workflow | Cost | Recommendation |
 |---|---|---|---|---|---|
-| Luma (free) | Limited | Basic | No | Free | ✗ Cannot scale 1,000+ |
-| Luma (paid) | Yes | Good | Basic | IDR 400K/mo | ✓ Acceptable if webhook-enabled |
-| Splash | Yes | Excellent | Full | IDR 1-1.5M per month | ✓✓ RECOMMENDED (best form control) |
+| Luma (free) | Limited | Basic | No | Free | ✓ Sufficient at 150-180/event scale |
+| Luma (paid) | Yes | Good | Basic | IDR 400K/mo | ✓✓ RECOMMENDED if webhook/automation needed |
+| Splash | Yes | Excellent | Full | IDR 1-1.5M per month | ✓ Acceptable (best form control, but overkill at this scale) |
 | Eventbrite | Yes | Good | Moderate | IDR 2-3M per month | ✓ Acceptable (larger platform) |
 | Tix.id (local) | Yes | Basic | Manual | IDR 500K-1M | ✓ Acceptable (local payment integration) |
 
-**Bridge recommendation:** **Splash** for all 3 cities (cost: ~IDR 3-4.5M for 3-4 months contract)
+**Bridge recommendation:** At 150-180 RSVP/event, the free trifecta (Luma + Brevo + Google Form) covers it; upgrade to **Luma paid** (~IDR 400K/mo) only if you need approval-workflow automation for the Pro tier. Splash remains the premium fallback if form control becomes a bottleneck. (Aligns with cost-structure.md ops baseline — registration is a minor line, not a per-month scaling cost.)
 
 <!-- bridge:sources -->
 - Registration-platform pricing & feature tiers: Luma (lu.ma), Splash (splashthat.com), Eventbrite, Tix.id published pricing, 2026.
@@ -75,7 +75,7 @@ Eligibility criteria (auto-screen):
 
 Approval workflow:
   - Manual review by local liaison (48-72 hr turnaround)
-  - Approval rate target: 70-80% (want to fill 300-350 Pro tier)
+  - Approval rate target: 70-80% (want to fill ~50-60 Pro tier per event)
   - Reject if: insufficient experience + no portfolio signal
   - Waitlist if: Pro tier full, offer General tier instead
 
@@ -87,23 +87,23 @@ Post-approval:
 ### Platform Timeline & Checklist
 
 **June 1-15, 2026:**
-- [ ] Select platform (Splash recommended)
+- [ ] Select platform (Luma free/paid recommended at this scale; Splash as premium fallback)
 - [ ] Set up 3 event instances (Jakarta / Yogyakarta / Bali)
 - [ ] Configure form fields (custom questions per tier)
 - [ ] Design confirmation email templates (branded with Bridge logo)
 - [ ] Test registration workflow (full mock registration, 5-10 test signups)
-- [ ] Lock payment term (3-4 month contract, IDR 3-4.5M total)
+- [ ] Lock tooling term (Luma paid ~IDR 400K/mo if needed, or free trifecta)
 
 **June 15-30, 2026:**
-- [ ] Soft-launch registration (200 target signups in 1 city; measure conversion; refine form if needed)
+- [ ] Soft-launch registration (40-50 RSVP target in 1 city; measure conversion; refine form if needed)
 - [ ] Document approval SLA (48-72 hr Pro tier decisions)
 - [ ] Assign local liaison approval responsibility (1 person per city)
 
 **July 1-31, 2026:**
 - [ ] Full registration open across 3 cities
-- [ ] Pro tier screening ongoing (approve 300-350 total across 3)
-- [ ] Weekly registration status reports (conversion funnel: registrations → Pro approved → General approved)
-- [ ] Monitor FCFS cap behavior (when General tier hits 400 per city, trigger full capacity notification)
+- [ ] Pro tier screening ongoing (approve ~50-60 per event, ~150-180 total across 3)
+- [ ] Weekly registration status reports (conversion funnel: RSVP → Pro approved → General approved → expected attendance)
+- [ ] Monitor RSVP cap behavior (cap RSVP at 180/event; once hit, move to waitlist — protects the 100 attendance cap)
 
 **Aug 1-15, 2026:**
 - [ ] Close registration or move to waitlist-only (final 2 weeks = buffer for RSVP melt/cancellation)
@@ -117,17 +117,17 @@ Post-approval:
 ### BINUS Jakarta — Negotiation Script
 
 **Opening position:**
-> "Bridge is piloting a 3-city AI roadshow with university partners to standardize engagement between global AI companies and Indonesian developer community. We're looking for BINUS as our Jakarta anchor venue (600-700 capacity, tech-focused audience). This is Round 1 of a 3-year initiative; successful pilot positions BINUS as preferred venue for Round 2+ scaling."
+> "Bridge is piloting a 3-city AI roadshow with university partners to standardize engagement between global AI companies and Indonesian developer community. We're looking for BINUS as our Jakarta anchor venue — a curated, invite-only format capped at 100 attendees, so we only need a ~100-seat auditorium or lecture room, not a large hall. This is Round 1 of a 3-year initiative; successful pilot positions BINUS as preferred venue for Round 2+ scaling."
 
 **Value proposition to dean/events manager:**
-1. **Student recruitment:** 400-450 students/junior devs per event; majority from BINUS (via mailing + campus channels)
+1. **Student recruitment:** ~40-50 students/junior devs per event; majority from BINUS (via mailing + campus channels)
 2. **Alumni network building:** 3-5 BINUS alumni in attendee list → direct engagement with grads in tech career track
 3. **Research visibility:** Access to 35% experienced audience (mid-senior devs) → potential research collaboration angle for Fasilkom
 4. **No reputational risk:** Academic co-branded (tri-partite MOU: Bridge-BINUS-Sponsors); not pure commercial event
 5. **Multi-year MOU opportunity:** Lock relationship for Round 2-3 (2027+)
 
 **Financial ask:**
-- Venue cost: **IDR 0-10M** (vs market 50-80M for commercial)
+- Venue cost: **IDR 0-10M** (vs market 15-30M for a comparable ~100-cap commercial function room)
 - Rationale: BINUS gets marketing value + student engagement; Bridge provides content + sponsor network
 - In-kind contribution: AV setup (minimize rental), campus F&B partner coordination, cleaning/security (campus staff)
 
@@ -144,25 +144,25 @@ Bridge commits to:
   - Multi-year: Right of first refusal for Round 2 (same venue, same terms if successful)
 
 BINUS commits to:
-  - Venue access (auditorium 700 cap, setup 6am-10pm on event day)
+  - Venue access (~100-seat auditorium or lecture room, setup 6am-10pm on event day)
   - Campus resources (mailing list distribution, internal comms, cleaning, security)
   - Liaison assignment (1 BINUS staff as point-person for Bridge logistics)
-  - Audience recruitment (target 400+ BINUS students from CS + adjacent programs)
+  - Audience recruitment (target 40-50 BINUS students from CS + adjacent programs)
 ```
 
 ### UGM Yogyakarta — Negotiation Script
 
 **Opening position (differ from BINUS):**
-> "UGM Grha Sabha is premier venue in Yogyakarta. Bridge wants to partner with UGM to position Yogyakarta as regional research hub for AI (not just startup/commercial hub like Jakarta). Event will attract senior AI researchers, entrepreneurs, and students from across Jateng/DIY region."
+> "Bridge wants to partner with UGM to position Yogyakarta as regional research hub for AI (not just startup/commercial hub like Jakarta). This is a curated, ~100-attendee event, so a single faculty auditorium or seminar room (e.g. Fakultas Teknik / DTETI, or a Grha Sabha breakout room — not the main hall) is the right fit. Event will attract senior AI researchers, entrepreneurs, and students from across Jateng/DIY region."
 
 **Value proposition:**
 1. **Research visibility:** 25-30% mid-senior developers → recruitment for UGM graduate school AI programs
 2. **Faculty recruitment:** Access to experienced dev talent (potential adjunct teaching or research collaboration)
-3. **Grha Sabha utilization:** Venue available for academic collab; builds case for future events
+3. **Faculty room utilization:** Seminar/auditorium space available for academic collab; builds case for future events
 4. **Government relations:** Academic co-branding → potential Komdigi liaison through UGM connections
 
 **Financial ask:**
-- Venue cost: **IDR 0-15M** (larger capacity = slightly higher ask; still 80% cheaper than commercial)
+- Venue cost: **IDR 0-15M** (UGM prestige premium; still well below commercial rate for a ~100-cap room)
 - Rationale: University prestige + FX savings on talent recruitment; Break-even for UGM
 
 **Unique angle for Yogyakarta:**
@@ -172,19 +172,19 @@ BINUS commits to:
 
 ### STIKOM Bali + Co-working Hybrid
 
-**Challenge:** STIKOM (350 cap) insufficient for 600 target. Pure campus doesn't capture Canggu/Ubud nomad scene.
+**Challenge:** A pure campus room is fine for the 100-pax cap, but doesn't naturally capture the Canggu/Ubud nomad scene. The hybrid model is now about *audience mix and networking vibe*, not overflow capacity.
 
-**Solution: Hybrid model**
-- Daytime (9am-1pm): STIKOM auditorium + academic track (keynotes, panels) — 350 seated
-- Lunch break (1-2pm): Move to co-working venue
-- Afternoon (2-6pm): Co-working + networking (Biliq, Outpost, Ubud Coworking) — 200-300 flexible standing
+**Solution: Hybrid model (optional)**
+- Daytime (9am-1pm): STIKOM auditorium + academic track (keynotes, panels) — ~100 seated (well within STIKOM capacity)
+- Lunch break (1-2pm): optional move to co-working venue
+- Afternoon (2-6pm): Co-working + networking (Biliq, Outpost, Ubud Coworking) — same ~100 attendees, relaxed format
 
 **Negotiation (STIKOM):**
 - Daytime venue: IDR 0-10M (campus rate)
-- Evening co-working: IDR 5-10M (casual rental; sponsor pitch area)
+- Evening co-working (optional): IDR 5-10M (casual rental; sponsor pitch area)
 
 **Unique positioning for Bali:**
-- "Nomad developer pipeline" (Canggu/Ubud diaspora represent 30% of attendees)
+- "Nomad developer pipeline" (Canggu/Ubud diaspora target ~30% of attendees)
 - Sponsor value: Cursor/Anthropic access to remote-work dev culture
 - Content angle: "Building AI startups from anywhere" (appeals to founder segment)
 
@@ -192,34 +192,31 @@ BINUS commits to:
 
 ## 3. CATERING: RFQ SCOPE & NEGOTIATION
 
-### Catering Scope (600-person, full-day event)
+### Catering Scope (~100-pax, full-day event) — 75K nasi-kotak format
 
-**Breakfast/Coffee (8-9am)**
-- Coffee + tea (3 stations, 1 person per 100 attendees)
-- Light pastry (donut, croissant, local roti)
-- Per-person cost: ~15-20K
+Per cost-structure.md v3.1, catering is capped at **IDR 75K/pax (nasi kotak premium + light snack box + kopi/teh self-service)**. No separate premium-tier catering line — everyone gets the same box; Pro-tier benefit is the dedicated lane and networking, not a different meal.
 
-**Lunch (12-1:30pm)**
-- Rice + main protein (chicken + vegetarian option)
-- Side dishes (2-3 types)
-- Beverage included
-- Per-person cost: ~100-120K
+**Coffee/tea self-service (all day)**
+- Kopi/teh station (self-service, refilled), water station
+- Folded into the 75K box budget (~5-7K/pax allocation)
 
-**Afternoon snack (3-4pm)**
-- Snack box or catering station (chips, fruit, nuts, cookies)
-- Soft drink + water refill
-- Per-person cost: ~20-30K
+**Lunch — nasi kotak (12-1:30pm)**
+- Rice + main protein (chicken + vegetarian option) in a single box format
+- Premium nasi kotak vendor (see cost-structure.md vendor shortlists per city)
+- ~38-50K/pax box cost
 
-**Premium option (Pro tier, separate catering)**
-- Pro tier: 300-350 pax → sushi/noodle bar upgrade (add +50K per person)
-- General tier: 400-450 pax → standard lunch (no premium)
-- Segregated by check-in lane (visible benefit to Pro tier attendees)
+**Snack box (afternoon)**
+- Light snack box (kue/roti/fruit)
+- ~12-15K/pax
 
-**Total per-person cost (Scenario B):**
-- General tier: 135-170K per person (breakfast + lunch + snack)
-- Pro tier: 185-220K per person (premium lunch upgrade)
-- Blended average: ~160K per person
-- **3 events × 600 pax × 160K = IDR 288M** (vs baseline estimate 120-135M because of premium tier segregation)
+**Format ceiling:** combo lands at ~60-75K/pax (e.g. Alarasa Basic 38K + snack 15K + kopi 7K = 60K; Damar Bali Paket D 50K + Coffee Break 25K = 75K exact). 75K is the **hard ceiling**, not the target.
+
+**Anti-waste rule (from cost-structure.md):** Order **~100 box per event** — that matches the 100-attendance cap, curated from 150-180 RSVP at 60-65% conversion (35-40% no-show). If RSVP lands at the 150 low end, drop to ~90 box.
+
+**Total catering cost:**
+- ~100 box × 75K × 3 events = **IDR 22.5M** (planning baseline)
+- ~90 box × 75K × 3 events = **IDR 20.25M** (lean)
+- Consistent with cost-structure.md catering line (20–22.5M)
 
 ### RFQ Prep (May 28 - June 15, 2026)
 
@@ -227,7 +224,7 @@ BINUS commits to:
 1. Multi-city capacity (can serve Jakarta + Yogyakarta + Bali)
 2. Dietary accommodation (vegetarian, halal, gluten-free awareness)
 3. Setup speed (2-3 hour delivery + 1 hour setup for venue-based service)
-4. Cost competitiveness (target 250rb/pax for standard, 180-200K for premium differentiation)
+4. Cost competitiveness (target ≤75K/pax all-in nasi-kotak + snack + kopi; this is the cost-structure.md ceiling)
 5. Reference check (other tech events, corporate lunches)
 
 **RFQ timeline:**
@@ -238,10 +235,12 @@ BINUS commits to:
 - [ ] Lock contract + prepayment terms by June 30
 
 **Negotiation talking points:**
-- "3-city contract (1,800 total pax) = volume play"
+- "3-city contract (~300 total pax across 3 events) = repeat business across cities"
 - "Same caterer across 3 cities = repeat business + referral opportunity"
 - "Possibility of Round 2 (Q1-Q2 2027, 3 cities again) if this runs well"
-- "Flexible tier system: allow different menus per tier (standard + premium) to maximize appeal"
+- "Single nasi-kotak format keeps your prep simple; we just need consistent quality + halal/vegetarian options"
+
+> Note: at ~100 box/event the volume lever is weaker than at large scale — lead with the multi-city + Round 2 repeat-business angle, not raw volume.
 
 **Risk mitigation:**
 - Backup caterer confirmed (same price, same terms) by June 30
@@ -252,21 +251,23 @@ BINUS commits to:
 
 ## 4. SPONSOR PITCH: ATTENDANCE DATA & ROI METRICS
 
-### ROI Deck Talking Points (Use Scenario B: 600-person)
+### ROI Deck Talking Points (100-pax curated model)
+
+> Pitch the **quality + intimacy** of a curated 100-pax room, not raw reach. At this scale the value is decision-maker density and screened Pro-tier access, not headcount.
 
 **Slide: Event Scale & Audience Composition**
 ```
-Total attendance: 600 per event × 3 cities = 1,800 developers
+Total attendance: 100 per event × 3 cities = 300 developers (HARD CAP, curated)
 
-Demographic mix (Scenario B):
-  • 40% Students (240 pax)         → Talent funnel (3-5yr ROI)
-  • 25% Junior devs (150 pax)      → Hire-ready + mentor pipeline
-  • 25% Mid-level (150 pax)        → Decision-maker, technical influencer
-  • 10% Senior/founder (60 pax)    → Strategic network (C-level hiring)
+Demographic mix (per event, ~100 pax):
+  • 40% Students (~40 pax)         → Talent funnel (3-5yr ROI)
+  • 25% Junior devs (~25 pax)      → Hire-ready + mentor pipeline
+  • 25% Mid-level (~25 pax)        → Decision-maker, technical influencer
+  • 10% Senior/founder (~10 pax)   → Strategic network (C-level hiring)
 
 Pro tier attendee segmentation:
-  • 300-350 Pro tier (screened, 2+ years experience)     [35% of 600]
-  • 250-300 General tier (open, student/junior primary)   [65% of 600]
+  • ~50-60 Pro tier (screened, 2+ years experience)     [~55% of ~100]
+  • ~40-50 General tier (open, student/junior primary)   [~45% of ~100]
 
   → Sponsor gets decision-maker access (Pro tier 1:1s) + talent funnel (General tier hiring)
 ```
@@ -275,12 +276,11 @@ Pro tier attendee segmentation:
 ```
 Candidate conversion metric (Indonesia 2026):
   • 2-3 qualified candidates per 100 attendees (industry baseline)
-  • Bridge target: 12-19 candidates per 600-person event (3% conversion at higher end)
+  • Bridge target: 2-3 candidates per ~100-person event (Bridge estimate, 2-3% conversion)
 
 Cost-per-qualified-candidate (Cursor/Anthropic perspective):
   • Traditional recruiting: IDR 30-50M per hire (3-6 month engagement)
-  • Bridge event sponsorship: IDR 12-18M per qualified candidate
-  • Sponsor ROI: 2.5-4.0× vs direct recruiting cost
+  • Curated-event quality means higher signal-per-attendee vs an open mass event
 
 Post-event transparency (3-month tracking):
   • Attendee-to-application conversion
@@ -291,18 +291,20 @@ Post-event transparency (3-month tracking):
   → Bridge commits to transparent metrics dashboard (sponsor differentiator)
 ```
 
-**Slide: Sponsorship Package (Scenario B)**
+**Slide: Sponsorship Package (100-pax model — pricing per cost-structure.md v3.1 §7)**
 
 | Package | Price | Benefits |
 |---|---|---|
-| **Platinum (Max 1 per city)** | IDR 150-200M | Keynote slot + sponsor booth (prime location) + 10 Pro tier reserved seats + post-event hiring report + lead follow-up email blast |
-| **Gold (Max 2 per city)** | IDR 80-100M | Panel slot or product demo + sponsor booth (standard) + 5 Pro tier reserved seats + lead list |
-| **Silver (Max 3 per city)** | IDR 40-50M | Sponsor booth only + 2 Pro tier reserved seats + attendee list (post-event) |
+| **Platinum / Anchor (Max 1 per city)** | IDR 80-150M | Keynote slot + sponsor booth (prime location) + reserved Pro tier seats + post-event hiring report + lead follow-up email blast |
+| **Gold (Max 2 per city)** | IDR 40-80M | Panel slot or product demo + sponsor booth (standard) + reserved Pro tier seats + lead list |
+| **Silver (Max 3 per city)** | IDR 20-40M | Sponsor booth only + reserved Pro tier seats + attendee list (post-event) |
 | **Community (In-kind)** | IDR 0 | AWS/GCP credits, GPU access, tech services = valued at 10-20M notional |
 
-**Platinum cost-per-reach metric:**
-- IDR 150M sponsorship ÷ 600 attendees = IDR 250K per person reached
-- IDR 150M sponsorship ÷ 12-19 qualified candidates = IDR 8-12.5M per candidate (cheaper than alternative recruiting)
+**Anchor cost-per-reach metric (Bridge estimate):**
+- An anchor sponsor reaches a fully curated, screened ~100-pax room — cost-per-reach is higher per head than a mass event, but signal quality is the trade-up.
+- Lead the pitch with quality-per-attendee and Pro-tier 1:1 access, not cost-per-head.
+
+> Reference: full sponsor pricing rationale + revenue scenarios (Bear 130M / Base 380M / Bull 600M across 3 cities) live in cost-structure.md v3.1 §7.
 
 ---
 
@@ -310,30 +312,30 @@ Post-event transparency (3-month tracking):
 
 ### Pre-launch messaging (Soft-launch early June)
 
-**Target: 200 registrations in soft-launch (1 city, 2 weeks)**
+**Target: 40-50 RSVP in soft-launch (1 city, 2 weeks)**
 
 Campaign headline:
 > **"Bridge AI Roadshow: Where Indonesian Developers Meet Global AI"**
-> Free entry. 3 cities (Jakarta / Yogyakarta / Bali). Learn Cursor, Anthropic AI, and more. Networking with 600 developers across Indonesia.
+> Free entry. 3 cities (Jakarta / Yogyakarta / Bali). Learn Cursor, Anthropic AI, and more. A curated room of Indonesia's AI builders.
 
-Channels:
-1. **Build Club Slack** (internal announcement, 2,500 members) — recruitment target: 80-100 registrations
-2. **GDG Indonesia chapters** (mailing, Slack channels) — 50-80 registrations
-3. **Campus marketing** (BINUS, UGM, STIKOM) — 40-50 registrations
-4. **Cursor ambassador network** — 20-30 registrations
-5. **Reddit r/indonesia + r/learnprogramming** — 10-20 registrations
-6. **Twitter/LinkedIn (Bridge account)** — 10-20 registrations
+Channels (soft-launch RSVP, ~40-50 total — Bridge estimate):
+1. **Build Club Slack** (internal announcement, 2,500 members) — recruitment target: 15-20 RSVP
+2. **GDG Indonesia chapters** (mailing, Slack channels) — 10-15 RSVP
+3. **Campus marketing** (BINUS, UGM, STIKOM) — 8-12 RSVP
+4. **Cursor ambassador network** — 5-8 RSVP
+5. **Reddit r/indonesia + r/learnprogramming** — 2-5 RSVP
+6. **Twitter/LinkedIn (Bridge account)** — 2-5 RSVP
 
-**Soft-launch goal:** 200-250 registrations from 1 city in 2 weeks → validate 60-65% conversion assumption
+**Soft-launch goal:** 40-50 RSVP from 1 city in 2 weeks → validate 60-65% conversion assumption (→ ~100 attendance from 150-180 RSVP at full launch)
 
 ### Full-launch messaging (July 1+)
 
-**Target: 1,000 registrations across 3 cities (3-4 weeks)**
+**Target: 150-180 RSVP per event, 450-540 across 3 cities (3-4 weeks)**
 
 Messaging shift (post-validation):
-> **"600 Developers. 3 Cities. 1 AI Future."**
+> **"300 Builders. 3 Cities. 1 AI Future."**
 > Jakarta (July 15) | Yogyakarta (July 29) | Bali (Aug 12)
-> Hear from Cursor, Anthropic, local founders. Learn hands-on. Network with 600 developers building AI in Indonesia.
+> Hear from Cursor, Anthropic, local founders. Learn hands-on. Join a curated room of developers building AI in Indonesia — 100 seats per city, invite-curated.
 
 Audience segmentation:
 
@@ -356,79 +358,79 @@ Audience segmentation:
 
 ## 6. ON-SITE LOGISTICS: CAPACITY & CROWD MANAGEMENT
 
-### Venue Layout (600-person model)
+### Venue Layout (~100-pax model)
 
-**Auditorium (350-400 seated):**
+**Auditorium (~100 seated):**
 ```
 ┌────────────────────────────────────────────────┐
 │  STAGE (Speaker podium, AV screen)             │
 ├────────────────────────────────────────────────┤
 │                                                │
-│  Rows 1-15 (270-300 seats, general section)    │
-│  Row 16-18 (60 seats, Pro tier + sponsor VIP)  │
+│  Rows 1-8 (~70-80 seats, general section)      │
+│  Front rows (~20 seats, Pro tier + sponsor VIP)│
 │                                                │
-│  Standing room (back, 30-50 pax capacity)      │
+│  (No standing room needed at 100-pax cap)      │
 └────────────────────────────────────────────────┘
 
-Booth area (sponsor tables, 4-6 tables per city):
+Booth area (sponsor tables, 3-4 tables per city):
   • Positioned at auditorium entrance/exit (max foot traffic)
   • 1 table per Gold sponsor
   • Shared table for Silver sponsors (2-3 per table)
 
-Networking lounge (Pro tier reserved, 50-80 capacity):
-  • Separate room (if venue allows)
-  • High-top tables (5-8 tables)
+Networking lounge (Pro tier reserved, 20-30 capacity):
+  • Separate room or corner (if venue allows)
+  • High-top tables (3-4 tables)
   • Sponsor 1:1 booking stations (calendar software, signup sheet)
 ```
 
-**Co-working overflow (Bali only, 150-200 pax):**
+**Co-working session (Bali only, ~100 pax, same attendees):**
 ```
 Evening venue (4-6pm):
   • Casual seating (couches, low tables)
   • 1-2 sponsor booth area (more relaxed vibe)
   • Networking-focused (no formal presentations)
-  • Refreshment station (beer, snacks, coffee)
+  • Refreshment station (snacks, coffee)
 ```
 
 ### Staffing & Crowd Management
 
-**On-site team per city (8-10 people):**
+**On-site team per city (4-6 people — leaner at 100-pax scale):**
 
-1. **Check-in coordinator** (2 people)
-   - Assign name badges (Pre/General tier distinction)
+1. **Check-in coordinator** (1-2 people)
+   - Assign name badges (Pro/General tier distinction)
    - Scan QR code (attendance tracking)
    - Direct attendee to correct auditorium lane
 
-2. **Booth liaisons** (2-3 people)
+2. **Booth liaison** (1 person)
    - Monitor sponsor booth areas
    - Facilitate 1:1 sponsor meetings (Pro tier)
    - Collect sponsor feedback (satisfaction NPS)
 
-3. **Crowd management** (2 people)
-   - Monitor auditorium capacity (max 350 seated + 50 standing)
-   - Manage food line queues (prevent bottleneck at lunch)
-   - Direct overflow to standing room or co-working (if Bali)
+3. **Floor / food-line management** (1 person)
+   - Monitor auditorium (~100 seated, well within room capacity)
+   - Manage nasi-kotak distribution + kopi station queue (prevent bottleneck at lunch)
+   - Guide attendees to co-working session (if Bali)
 
 4. **AV/Tech support** (1-2 people)
    - Manage livestream (recording for post-event content)
    - Troubleshoot speaker tech (mic, slide transitions)
    - Backup internet connectivity
 
-5. **Liaison manager** (1 person, Bridge team lead)
+5. **Liaison manager** (1 person, Bridge team lead — founders unpaid for pilot)
    - Overall event coordination
    - Sponsor satisfaction check-ins
    - Real-time problem solving
 
-**Cost implication:** IDR 8-15M per city (4-5 local staff at 500K-1M per person + 1 Bridge team lead)
+**Cost implication:** IDR 4-8M per city (3-4 local/student staff at 500K-1M per person; Bridge founder lead is unpaid for the pilot). Consistent with cost-structure.md operational-hidden line; no founder salary booked.
 
 ### Security & Insurance
 
-**Security needs (600-person event):**
-- 2-3 security guards (entrance/exit monitoring, bag checks if needed)
-- Insurance: liability + guest accident coverage (IDR 3-5M per city)
+**Security needs (~100-person event):**
+- 1-2 security guards (entrance/exit monitoring; campus security usually covers this in-kind)
+- Insurance: liability + guest accident coverage (optional add-on; see cost-structure.md ops line)
 
 **Risk mitigation:**
-- Fire code inspection pre-event (ensure 700-cap venue confirmed)
+- Fire code / capacity check pre-event (ensure the ~100-cap room is rated for the headcount)
 - Emergency exit signage + warden briefing
 - First aid kit on-site (1 trained staff)
 - Campus security coordination (BINUS/UGM security team on standby)
@@ -455,24 +457,24 @@ Metrics dashboard (per sponsor):
 | Metric | Target | Data source |
 |---|---|---|
 | **Reach** | | |
-| Attendees reached | 600 | Registration system |
-| Booth visits | 300+ | Sponsor tracker form |
-| 1:1 meetings held | 30-50 | Sponsor calendar |
+| Attendees reached | ~100 | Registration system |
+| Booth visits | 50+ | Sponsor tracker form |
+| 1:1 meetings held | 10-20 | Sponsor calendar |
 | | | |
 | **Engagement** | | |
 | Follow-up email opens | 40%+ | Email platform tracking |
-| Website visits (sponsor link) | 100+ | UTM tracking |
-| Tool trial signups | 50+ | Sponsor conversion data |
+| Website visits (sponsor link) | 30+ | UTM tracking |
+| Tool trial signups | 15+ | Sponsor conversion data |
 | | | |
 | **Quality** | | |
-| Pro tier attendees met | 20+ | Registration tier flag |
+| Pro tier attendees met | 10+ | Registration tier flag |
 | Attendee NPS (post-event) | 7.0+ | Survey data |
 | Sponsor satisfaction NPS | 8.0+ | Sponsor feedback form |
 | | | |
 | **Hiring Pipeline** | | |
-| Qualified applications received | 12-19 | Sponsor HR system |
-| Interview conversions | 3-5 | Sponsor HR system |
-| Offer conversions | 1-2 | Sponsor HR system |
+| Qualified applications received | 2-3 | Sponsor HR system |
+| Interview conversions | 1-2 | Sponsor HR system |
+| Offer conversions | 0-1 | Sponsor HR system |
 | Hire completion (6-month check) | 70%+ retention | Sponsor HR system |
 
 **Sponsor reporting format:**
@@ -495,40 +497,40 @@ Track for Pak Damon + Round 2 planning:
 
 ## 8. CONTINGENCY & RISK MITIGATION
 
-### Risk: No-show rate exceeds 40% (conversion drops to 50%)
+### Risk: No-show rate exceeds 40% (conversion drops below 60%)
 
-**Scenario:** 1,000 registrations → only 500 attendees (instead of 600)
+**Scenario:** 150-180 RSVP → fewer than ~90 attendees (instead of the ~100 cap)
 
 **Mitigation:**
-- 2-week soft-launch test (June) to validate conversion assumption early; if <60%, adjust targeting + catering pre-booking
+- 2-week soft-launch test (June) to validate conversion assumption early; if <60%, raise RSVP target toward the 180 high end + adjust catering pre-booking
 - SMS reminder 2 days before (higher conversion vs email alone; +5-10% attendance lift expected)
-- Flexible catering contract (allow final headcount adjustment 1 week pre-event; scale catering down if needed)
+- Flexible catering contract (allow final headcount adjustment 1 week pre-event; drop to ~90 box if RSVP lands low)
 
-### Risk: Venue capacity insufficient (registrations > 1,000)
+### Risk: RSVP demand exceeds the curated cap
 
-**Scenario:** Demand outpaces FCFS cap (especially in Jakarta)
+**Scenario:** RSVP demand outpaces the 100-attendance cap (especially in Jakarta)
 
 **Mitigation:**
-- Hard cap at 1,000 registrations per city (technical limit in registration platform)
+- Cap RSVP at 180 per event (technical limit in registration platform) to protect the 100-attendance hard cap
 - Create waitlist (offer alternate dates, future roadshow, or satellite event)
-- Communicate clearly: "First come, first served. Registration closes when capacity reached."
+- Communicate clearly: "Curated, limited to 100 seats. RSVP closes when the curated list is full."
 
-### Risk: Catering cost inflation (250K per pax not achievable)
+### Risk: Catering cost inflation (75K/pax ceiling not achievable)
 
-**Scenario:** Best quote is 300K per pax (vs 250K target)
+**Scenario:** Best quote pushes above the 75K/pax all-in ceiling
 
 **Mitigation:**
-- RFQ 5-6 caterers per city (more competition = lower pricing)
-- Shift to simpler menu (rice + 1 protein, less sides) to reduce per-unit cost
-- Negotiate multi-city discount (2-3 events, same caterer = 10-15% volume discount)
-- Fallback: reduce Pro tier premium segregation (accept blended 200K per pax across both tiers)
+- RFQ 5-6 caterers per city (more competition = lower pricing); see cost-structure.md vendor shortlists (several land 38-50K/box)
+- Shift to simpler nasi-kotak (rice + 1 protein, lighter snack) to stay under 75K
+- Negotiate multi-city repeat-business discount (3 events, same caterer)
+- Fallback: snack-only / half-day format pulls per-pax well below 75K (cost-structure.md hard floor ~6M for catering across 3 kota)
 
 ### Risk: Sponsor budget delayed (cash flow squeeze)
 
 **Scenario:** Sponsor payment delayed post-event (net 60+ days) but Bridge needs pre-event catering payment
 
 **Mitigation:**
-- Pak Damon working capital float (150-250M pre-allocated to cover catering deposit)
+- Pak Damon working-capital float (60-90M within the 160-210M ask covers opex pre-event; see cost-structure.md §8)
 - Negotiate catering 50% deposit due 2 weeks pre-event; 50% due post-event (allow 30-day payment)
 - Sponsor contract: require 30% upfront payment (T-30) + 70% post-event (T+30)
 
@@ -554,32 +556,33 @@ Track for Pak Damon + Round 2 planning:
 
 ---
 
-## 9. DECISION MATRIX: SCENARIO A vs B vs C (Quick Reference)
+## 9. DECISION MATRIX: 100-PAX MODEL (Quick Reference)
 
-Use this table in team decisions when attending-related cost/operational questions arise:
+The pivot to a **100-pax hard cap per event (300 total)** settles most of the old scale debates. Use this table when attendance-related cost/operational questions arise. The only live variation now is RSVP target *within* the curated cap (lean ~150 RSVP vs full ~180 RSVP).
 
-| Decision point | Scenario A (400 curated) | Scenario B (600 mixed) ✓ | Scenario C (800-1K open) |
-|---|---|---|---|
-| **Should we increase catering budget?** | No; already optimized | Yes; add 50% for volume | Yes; add 60% + logistics overhead |
-| **Should we hire external event agency?** | No; internal team sufficient | No; local liaisons + staff | Yes; required for logistics scaling |
-| **Should we cap registrations?** | Hard cap at 400 | Hard cap at 1,000 FCFS | Soft cap 1,000-1,200 (waitlist after) |
-| **Should we upgrade registration platform?** | Luma free acceptable | Yes; Splash paid tier (~2-3M) | Yes; Eventbrite (3-4M) for larger load |
-| **Should we create Pro tier?** | Already tight; skip | Yes; essential for 35% experienced | Maybe; less value (25% experienced anyway) |
-| **Should we negotiate bigger venue?** | 350-400 cap OK | 700-800 cap required | 1,000+ cap required |
-| **Should we increase speaker honoraria?** | No; costs same | No; costs same | No; costs same |
-| **Should we add security guards?** | Maybe 1 per city | Yes; 2-3 per city standard | Yes; 4-5 per city + external team |
+| Decision point | Lean (~150 RSVP) | Standard (~180 RSVP → 100 attendance) ✓ |
+|---|---|---|
+| **Should we increase catering budget?** | No; ~90 box × 75K | No; ~100 box × 75K (ceiling, ~22.5M total) |
+| **Should we hire external event agency?** | No; internal team + student staff | No; local liaisons + 3-4 staff per city |
+| **Should we cap RSVP?** | Cap RSVP ~150 | Cap RSVP at 180; 100-attendance hard cap |
+| **Should we upgrade registration platform?** | Luma free sufficient | Luma paid (~400K/mo) only if approval automation needed |
+| **Should we create Pro tier?** | Yes; essential for curated quality | Yes; ~50-60 Pro tier per event |
+| **Should we negotiate bigger venue?** | No; ~100-cap room | No; ~100-cap room (campus auditorium/lecture room) |
+| **Should we increase speaker honoraria?** | No; mostly pro-bono via community | No; mostly pro-bono via community |
+| **Should we add security guards?** | Campus security in-kind | 1-2 per city if campus doesn't cover |
 
-**Decision rule:** If deciding between scenarios, **default to Scenario B unless:**
-- Cursor commits 200M+ (→ escalate to C)
-- Venue unexpectedly unavailable for 600 (→ drop to A)
-- Catering cost spike exceeds budget (→ drop to A)
+**Decision rule:** Default to the **Standard ~180 RSVP target** (lands ~100 attendance at 60-65% conversion). Drop toward Lean ~150 RSVP only if:
+- Soft-launch conversion runs above 65% (fewer RSVPs needed to fill 100)
+- Catering or venue pre-booking needs a tighter headcount commitment
+
+> The 100-pax cap is a curation decision, not a capacity ceiling — do NOT scale up just because a venue is bigger or a sponsor commits more. Larger scale is a Round 2 question, not a pilot lever.
 
 ---
 
 ## FINAL CHECKLIST: LAUNCH READINESS (June 1, 2026)
 
 **REGISTRATION PLATFORM:**
-- [ ] Platform selected (Splash recommended)
+- [ ] Platform selected (Luma free/paid recommended at 100-pax scale)
 - [ ] 3 event instances created (Jakarta / Yogyakarta / Bali)
 - [ ] Form fields configured (custom questions, tier logic)
 - [ ] Email templates designed (confirmation, reminder, approval)
@@ -600,7 +603,7 @@ Use this table in team decisions when attending-related cost/operational questio
 **MARKETING:**
 - [ ] Campaign messaging finalized (brand voice, headline, CTA)
 - [ ] Marketing channels identified (Build Club, GDG, campus, social)
-- [ ] Soft-launch timeline set (June 5-15, target 200 registrations in 1 city)
+- [ ] Soft-launch timeline set (June 5-15, target 40-50 RSVP in 1 city)
 
 **SPONSOR OUTREACH:**
 - [ ] Cursor pre-pitch scheduled (confirm anchor sponsorship)
@@ -617,5 +620,5 @@ Use this table in team decisions when attending-related cost/operational questio
 ---
 
 **Document owner:** Operations Lead (Bridge)  
-**Last updated:** 2026-05-28  
+**Last updated:** 2026-05-29 (rescaled to 100-pax curated model per cost-structure.md v3.1)  
 **Next review:** 2026-06-15 (post-soft-launch, validate assumptions)

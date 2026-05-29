@@ -1,7 +1,7 @@
 # Porter's Five Forces — Bridge
 
 > Source: competitive-analyst subagent, 2026-05-28
-> Overall Industry Attractiveness: **6.5 / 10**
+> Verdict: **Attractive market, but defensibility-dependent — moat-or-die within ~180 days.**
 
 ---
 
@@ -15,9 +15,9 @@ Barrier-to-entry sedang, tapi kompetitor potensial visible & well-resourced.
 - Marketing/PR agency lokal (Intrepid, Indie Accelerators) siap repackage "dev relations + partnership management" sebagai service.
 
 **Moat Bridge bisa build (3-6 bulan):**
-- **Proprietary community network** — aggregate 20+ communities (Build Club, GDG, WTM, Ruby Indonesia, PERKODI) dengan transaction transparency → network effect sulit di-replicate.
-- **Standardized SLA framework** — "Partnership Quality Standards" jadi de-facto industry benchmark.
-- **First-mover di fair-value model** — positioning "anti-exploitative broker" sulit di-undercut tanpa accept lower margin.
+- **Aggregation advantage** — aggregate 20+ communities (Build Club, GDG, WTM, Ruby Indonesia, PERKODI) dengan transaction transparency. Hipotesis loop-nya: more communities → better sponsor pricing → more sponsor money → more communities want in. Loop ini belum terbukti dan baru jalan kalau supply (communities) dan demand (sponsors) dua-duanya cukup tebal.
+- **Standardized SLA framework** — "Partnership Quality Standards". Adoption mechanism: kalau sponsor mensyaratkan Partnership Quality Score sebelum cair dana, communities terpaksa adopt standar Bridge. Tapi ini contingent — baru relevan setelah Bridge menang sponsors duluan.
+- **Fair-value positioning** — entrant cuma bisa undercut posisi fair-value Bridge dengan ambil <20%, yang langsung menekan margin mereka sendiri. Positioning "anti-exploitative broker" jadi sulit dilawan tanpa mengorbankan ekonomi sendiri.
 
 ---
 
@@ -92,11 +92,13 @@ No direct competitor doing exactly Bridge's model YET, tapi adjacency fierce + c
 
 ---
 
-## INDUSTRY ATTRACTIVENESS: **6.5/10**
+## INDUSTRY ATTRACTIVENESS: **Attractive but defensibility-dependent**
 
-<!-- bridge:chart type=bar unit="/10" title="Five Forces intensity (0-10, higher = stronger pressure against Bridge)" data="Supplier power:8, Substitutes:8, New entrants:6.5, Rivalry:6.5, Buyer power:5" -->
+<!-- bridge:chart type=bar unit="/10" title="Five Forces — qualitative intensity (HIGH/MED labels mapped to 0-10, illustrative — not measured scores)" data="Supplier power:8, Substitutes:8, New entrants:6.5, Rivalry:6.5, Buyer power:5" -->
 
-**Positive:** High growth market, clear pain point, first-mover model design, network effects possible.
+> Angka di chart adalah pemetaan ilustratif dari rating kualitatif HIGH/MEDIUM/LOW ke skala 0-10 (lihat source note), bukan skor terukur.
+
+**Positive:** High growth market, clear pain point, fair-value model design. Aggregation advantage hipotetis: more communities → better sponsor pricing → more sponsor money → more communities want in (belum terbukti).
 **Negative:** HIGH substitutes threat, HIGH supplier power, MEDIUM-HIGH entrant threat, small initial market (~50K active devs Indonesia vs 500K US)[^1], execution risk, margin compression likely.
 
 **Attractiveness depends entirely** pada Bridge ability build defensible moat dalam first 180 days.
@@ -113,8 +115,8 @@ No direct competitor doing exactly Bridge's model YET, tapi adjacency fierce + c
 ### Move 1: Lock-in Communities dengan Equity + Governance
 Offer top 5 communities (Build Club, GDG Jakarta, GDG Bali, WTM Indonesia, PERKODI) 1-2% equity + board seat. Cost: 5-10% dilution. Worth it untuk defend against community alternatives.
 
-### Move 2: Proprietary "Partnership Quality Score" (PQS)
-Standardized metrics (attendance, engagement, NPS, dev hiring pipeline). Tier communities, negotiate tiered revenue splits, create positive competitive pressure. Global companies prefer Bridge karena reduces due diligence cost. Defensible — kompetitor butuh 12+ bulan replicate credibility.
+### Move 2: "Partnership Quality Score" (PQS)
+Standardized metrics (attendance, engagement, NPS, dev hiring pipeline). Tier communities, negotiate tiered revenue splits, create positive competitive pressure. Global companies prefer Bridge karena reduces due diligence cost. Scorecard-nya sendiri pakai metrik standar yang siapa pun bisa tiru — defensibility-nya bukan di rumus, tapi di **akumulasi data cross-event** yang Bridge kumpulkan dari waktu ke waktu, yang tidak bisa di-backfill kompetitor baru.
 
 ### Move 3: Bundle "Community + Content" Offering
 Bukan jual "roadshow access" saja. Jual: [event sponsorship] + [50 community ambassadors social promo] + [blog/podcast feature] + [post-event dev pipeline access] sebagai integrated package. Kompetitor à la carte; Bridge integrated solution → higher stickiness.

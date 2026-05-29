@@ -1,4 +1,4 @@
-# Bridge Pilot — Cost Structure (VALIDATED v3 — 100 pax scale)
+# Bridge Pilot — Cost Structure (VALIDATED v3.1 — 100 pax scale)
 
 > **Last updated:** 2026-05-29 — post 5-subagent validation (catering, hotel/travel, production, media partners, operational hidden costs)
 >
@@ -27,14 +27,14 @@
 | Component                              | 3-kota Total (IDR) | Notes                            |
 | -------------------------------------- | ------------------ | -------------------------------- |
 | Venue (kampus MoU)                     | 0–60M              | Mostly nominal/in-kind           |
-| Catering (65 box × 75K × 3 kota)       | 14–22M             | Order 65% of RSVP karena no-show |
+| Catering (~100 box × 75K × 3 kota)     | 20–22.5M           | ~65% of 150–180 RSVP, capped at 100 attendance |
 | Production (Hybrid Pro+Student)        | 33–40M             | -25% vs full pro                 |
 | Hotel + Travel founders (**2 separate rooms**) | 48–62M             | Flight = biggest line. Twin-sharing N/A (mixed-gender team)      |
 | Operational hidden cost                | 18–45M             | Reg platform, badge, banner, etc |
 | Paid ads (minimal)                     | 9–15M              | Community channels dominant      |
 | Marketing one-time (logo, branding)    | 2–5M               | Reusable across pilot            |
-| **TOTAL**                              | **138–275M**       | Way lower than v2 (was 500-700M) |
-| **Realistic planning**                 | **~200M**          | Mid-mid scenario                 |
+| **TOTAL**                              | **141–275M**       | Way lower than v2 (was 500-700M) |
+| **Realistic planning**                 | **~205M**          | Mid-mid scenario                 |
 
 
 **Pak Damon ask revised: IDR 160–210M** (compressed dari 200-350M karena scale 100 pax much smaller; +8.25M from v3 karena 2 rooms required).
@@ -47,7 +47,7 @@
 
 **Format recommended:** Nasi kotak premium + light snack box + kopi/teh self-service.
 
-### Anti-waste rule: Order 65-70 box for 100 RSVP (35-40% no-show benchmark)
+### Anti-waste rule: Order ~100 box per event (target 100 attendance, curated from 150-180 RSVP at 60-65% conversion; 35-40% no-show benchmark)
 
 ### Jakarta — Vendor Shortlist
 
@@ -61,7 +61,7 @@
 
 
 **Recommended combo:** Alarasa Basic (38K) + snack box (15K) + kopi/teh station (7K) = **60K/pax**, sisa buffer 15K.
-**Total Jakarta catering @ 65 box × 75K:** **IDR 4.875M**
+**Total Jakarta catering @ ~100 box × 75K:** **IDR 7.5M**
 
 ### Yogyakarta — Vendor Shortlist
 
@@ -75,7 +75,7 @@
 
 
 **Recommended combo:** Kencana Premium (50K) + Arrafi snack (15K) + kopi (5K) = **70K/pax**.
-**Total Yogya catering @ 65 box × 75K:** **IDR 4.875M** (sisa buffer untuk upgrade)
+**Total Yogya catering @ ~100 box × 75K:** **IDR 7.5M** (sisa buffer untuk upgrade)
 
 ### Bali — Vendor Shortlist (RECOMMENDED: Damar Bali, MUI certified)
 
@@ -89,12 +89,12 @@
 
 
 **Recommended combo:** Damar Paket D (50K) + Coffee Break C (25K) = **75K exact**, MUI cert.
-**Total Bali catering @ 65 box × 75K:** **IDR 4.875M**
+**Total Bali catering @ ~100 box × 75K:** **IDR 7.5M**
 
 ### Catering TOTAL 3 kota
 
-- 65 box × 75K × 3 kota = **IDR 14.625M** (lean mode)
-- 100 box × 75K × 3 kota = **IDR 22.5M** (worst case, no anti-waste)
+- ~100 box × 75K × 3 kota = **IDR 22.5M** (planning baseline — serves 100-attendance cap)
+- ~90 box × 75K × 3 kota = **IDR 20.25M** (lean, if RSVP lands at the 150 low end)
 
 <!-- bridge:sources -->
 - Vendor quotes (May 2026): D'Pawon Catering (dpawoncatering.com), Alarasa, Mustafa, Dapur Catering — Jakarta; Kencana, Khalila, Pawon Bodjo, Catering Arrafi — Yogyakarta; Damar Bali Catering (damarbalicatering.com, MUI-certified), CateringMurahBali, Ibu Misna — Bali.
@@ -294,17 +294,17 @@ Given 100 pax target + community-channel distribution (kampus internal + Build C
 | Bucket                      | Aggressive (IDR) | Mid Planning (IDR) | Conservative (IDR) |
 | --------------------------- | ---------------- | ------------------ | ------------------ |
 | Venue (kampus MoU)          | 0                | 30M                | 60M                |
-| Catering (65 box × 75K × 3) | 14.6M            | 18M                | 22.5M              |
+| Catering (~100 box × 75K × 3)| 18M             | 21M                | 22.5M              |
 | Production (Hybrid)         | 33M              | 36M                | 40M                |
 | Hotel + Travel (2 rooms)    | **48M**          | **54.15M**         | **62M**            |
 | Paid ads                    | 9M               | 12M                | 15M                |
 | Operational hidden          | 18M              | 30M                | 45M                |
 | Branding/marketing one-time | 2M               | 3.5M               | 5M                 |
 | Contingency 10%             | 13M              | 19M                | 25M                |
-| **TOTAL**                   | **137.6M**       | **202.65M**        | **274.5M**         |
+| **TOTAL**                   | **141M**         | **205.65M**        | **274.5M**         |
 
 
-<!-- bridge:chart type=bar unit="M" title="Mid-planning budget by bucket (IDR M)" data="Hotel + Travel:54, Production:36, Venue:30, Operational:30, Contingency:19, Catering:18, Paid ads:12, Branding:3.5" -->
+<!-- bridge:chart type=bar unit="M" title="Mid-planning budget by bucket (IDR M)" data="Hotel + Travel:54, Production:36, Venue:30, Operational:30, Catering:21, Contingency:19, Paid ads:12, Branding:3.5" -->
 
 **Recommended Pak Damon ask: IDR 160-210M** (revised v3.1 dari v3 150-200M karena 2-rooms default; still compressed dari v2 200-350M)
 
@@ -383,26 +383,26 @@ Setiap 10% cost compression naikkan execution risk ~15-20%:
 
 <!-- bridge:chart type=donut title="Base case revenue mix (IDR M)" unit="M" data="International:230, Local · Redcomm:150" -->
 
-### Net Economics (vs IDR 193M mid-cost)
+### Net Economics (vs IDR ~205M mid-cost)
 
-- Bear: −63M LOSS
-- Base: +186M (Community 20% = 37M, Bridge 80% = 149M)
-- Bull: +406M (Community 20% = 81M, Bridge 80% = 325M)
+- Bear: −75M LOSS
+- Base: +175M (Community 20% = 35M, Bridge 80% = 140M)
+- Bull: +395M (Community 20% = 79M, Bridge 80% = 316M)
 
-⚠️ **Bear case loss smaller now (-63M vs -225M v2)** — risk lebih manageable di scale 100 pax.
+⚠️ **Bear case loss smaller now (-75M vs -225M v2)** — risk lebih manageable di scale 100 pax.
 ⚠️ **Bull case upside still meaningful** — Bridge 80% net could fund Round 2 entity setup.
 
 ---
 
 ## 8. PAK DAMON ASK STRUCTURE (revised v3)
 
-**The Ask: IDR 150-200M** (compressed 30-50% dari v2)
+**The Ask: IDR 160-210M** (revised v3.1 — 2 separate rooms; compressed dari v2 200-350M)
 
 
 | Bucket                    | IDR    | Use                                    |
 | ------------------------- | ------ | -------------------------------------- |
 | Working capital float     | 60-90M | Sponsor pay post-event, opex pre-event |
-| Founder travel + per-diem | 45-55M | Twin sharing optimized                 |
+| Founder travel + per-diem | 45-55M | 2 separate rooms (mixed-gender team)    |
 | Pre-event marketing       | 10-20M | Ads + content                          |
 | Tech infra + branding     | 5-10M  | Logo, registration, tools              |
 | Operational mandatory     | 25-35M | Hidden costs                           |

@@ -6,14 +6,18 @@
 
 ## EXECUTIVE SUMMARY
 
-This analysis benchmarks free-entry tech event dynamics in Indonesia/SEA 2026 against Bridge's 500-700 attendee pilot target. Key findings:
+<p class="lead">This analysis benchmarks free-entry tech event dynamics in Indonesia &amp; SEA for 2026 against Bridge's <b>500–700 attendee pilot target</b>. The headline recommendation and its key findings follow.</p>
+<div class="qc-band"><div class="bcap">Verdict</div><div class="qstat hero"><div class="val">Scenario B</div><div class="lab">recommended</div><div class="desc">600 mixed attendance — best ROI vs complexity.</div></div><div class="qstat"><div class="val">600</div><div class="lab">target / event</div><div class="desc">Conservative mid-point of the range.</div></div><div class="qstat"><div class="val">950–1,000</div><div class="lab">registrations</div><div class="desc">Needed at 60% conversion.</div></div></div>
 
-- **No-show benchmark:** 35-40% for curated free tech events in Indonesia (60-65% conversion), vs 50% for completely open/unvetted (industry-wide baseline)
-- **Recommended attendance target:** 600 per event (conservative mid-point), requiring 950-1,000 registrations (assuming 60% conversion)
-- **Cost adjustment:** Catering +45-50% (IDR 90-135M vs 55-90M baseline), Production +20-25%, Registration platform upgrade required
-- **Demographic strategy:** 65% junior dev/students + 35% experienced (vs historical 80/20 skew in pure university events)
-- **Quality mechanism:** Two-tier RSVP (Open + Pro track invite-only with screening)
-- **Scenario recommendation:** Scenario B (600 mixed attendance) — optimal sponsor ROI vs operational complexity
+<div class="qc-sub"><span class="bar"></span><span class="h">Key Findings</span><span class="meta">Six points</span></div>
+<div class="findings">
+<div class="finding"><div class="idx">01</div><div class="ft">No-show benchmark</div><div class="fd"><span class="hl">35–40%</span> for curated free tech events in Indonesia (60–65% conversion), vs 50% for completely open / unvetted events — the industry-wide baseline.</div></div>
+<div class="finding"><div class="idx">02</div><div class="ft">Recommended attendance target</div><div class="fd"><span class="hl">600 per event</span> as a conservative mid-point, requiring 950–1,000 registrations at an assumed 60% conversion.</div></div>
+<div class="finding"><div class="idx">03</div><div class="ft">Cost adjustment</div><div class="fd">Catering <span class="hl">+45–50%</span> (IDR 90–135M vs 55–90M baseline), Production +20–25%, plus a registration platform upgrade.</div></div>
+<div class="finding"><div class="idx">04</div><div class="ft">Demographic strategy</div><div class="fd"><span class="hl">65% junior dev / students + 35% experienced</span>, versus the historical 80/20 skew of pure university events.</div></div>
+<div class="finding"><div class="idx">05</div><div class="ft">Quality mechanism</div><div class="fd"><span class="hl">Two-tier RSVP</span> — an open General track plus an invite-only Pro track with screening.</div></div>
+<div class="finding"><div class="idx">06</div><div class="ft">Scenario recommendation</div><div class="fd"><span class="hl">Scenario B (600 mixed attendance)</span> — the optimal balance of sponsor ROI against operational complexity.</div></div>
+</div>
 
 ---
 

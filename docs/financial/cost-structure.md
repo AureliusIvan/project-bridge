@@ -165,9 +165,9 @@
 **With all compression levers applied: IDR 30-35M (save 19-24M)**
 
 <!-- bridge:sources -->
-- Hotel rates (3-star, 2026): Traveloka, Tiket.com, Agoda, Trip.com, KAYAK.
-- Flights (advance-purchase CGK↔JOG / DPS): TransNusa, AirAsia, Citilink published fares, 2026.
-- Ground transport: Grab Indonesia published fares, 2026.
+- Hotel rates (3-star, 2026): traveloka.com, tiket.com, agoda.com, trip.com, kayak.com.
+- Flights (advance-purchase CGK↔JOG / DPS): TransNusa (transnusa.co.id), AirAsia (airasia.com), Citilink (citilink.co.id) published fares, 2026.
+- Ground transport: Grab Indonesia (grab.com) published fares, 2026.
 <!-- /bridge:sources -->
 
 ---
@@ -412,9 +412,9 @@ Setiap 10% cost compression naikkan execution risk ~15-20%:
 **No equity. No founder salary. Cost-recovery + Round 2 first refusal.**
 
 <!-- bridge:sources -->
-- **Catering:** D'Pawon Catering, Alarasa, Mustafa, Damar Bali (MUI cert), Kencana, Pawon Bodjo, Arrafi.
-- **Hotel / travel:** Traveloka, Tiket.com, Agoda, Trip.com, KAYAK; Grab Indonesia fares, 2026.
-- **Production:** Sound Jakarta, BAB Production, Over Organizer, SoundJogja, AGI Event, Bali Sound & Lighting, AGS Pro Bali.
-- **Student partners:** UMN, IKJ, BINUS DKV, AMIKOM (KOMA), ISI Yogyakarta, STIKOM Bali, Primakara.
-- **Operational tooling:** Luma, Brevo, WhatsApp Business API (Indonesia 2026 rates), kartuidcard.com, Primagraphia, Sribu, Fastwork.
+- **Catering:** D'Pawon (dpawoncatering.com), Alarasa, Mustafa, Damar Bali (damarbalicatering.com, MUI cert), Kencana, Pawon Bodjo, Arrafi.
+- **Hotel / travel:** traveloka.com, tiket.com, agoda.com, trip.com, kayak.com; Grab (grab.com) fares, 2026.
+- **Production:** Sound Jakarta (soundjakarta.com), BAB Production (bab.co.id), Over Organizer, SoundJogja, AGI Event, Bali Sound & Lighting, AGS Pro Bali.
+- **Student partners:** UMN (umn.ac.id), IKJ, BINUS DKV (binus.ac.id), AMIKOM (KOMA), ISI Yogyakarta, STIKOM Bali, Primakara.
+- **Operational tooling:** Luma (lu.ma), Brevo (brevo.com), WhatsApp Business API (Indonesia 2026 rates), kartuidcard.com, Primagraphia, Sribu (sribu.com), Fastwork (fastwork.id).
 <!-- /bridge:sources -->

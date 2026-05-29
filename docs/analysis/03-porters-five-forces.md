@@ -38,8 +38,8 @@ Barrier-to-entry sedang, tapi kompetitor potensial visible & well-resourced.
 *Solution:* Rapid hire Community Manager (per region) + BD by Q2 2026.
 
 <!-- bridge:sources -->
-- Cursor (Anysphere) ~$29B valuation and Anthropic international-team expansion: technology press reporting, 2025.
-- Alternative supplier channels (East Ventures, AC Ventures, Google for Startups Indonesia): public programme listings.
+- Cursor (Anysphere — cursor.com) ~$29B valuation and Anthropic (anthropic.com) international-team expansion: technology press reporting, 2025.
+- Alternative supplier channels: East Ventures (east.vc), AC Ventures (acv.vc), Google for Startups (startup.google.com) — public programme listings.
 <!-- /bridge:sources -->
 
 ---
@@ -103,7 +103,7 @@ No direct competitor doing exactly Bridge's model YET, tapi adjacency fierce + c
 
 <!-- bridge:sources -->
 - Force intensity ratings: Bridge competitive analysis (qualitative HIGH/MEDIUM ratings mapped to a 0–10 scale for illustration).
-- Developer-population estimate (~50K active AI/ML devs Indonesia vs ~500K US): Bridge estimate from GitHub Octoverse and developer-population data, 2024–2025.
+- Developer-population estimate (~50K active AI/ML devs Indonesia vs ~500K US): Bridge estimate from GitHub Octoverse (octoverse.github.com) and developer-population data, 2024–2025.
 <!-- /bridge:sources -->
 
 ---

@@ -103,10 +103,15 @@ bodyMd = bodyMd.replace(/<!--\s*bridge:chart\s+([^>]*?)-->/gi, (_, attrs) => {
 // Block:  <!-- bridge:sources --> \n - source one \n - source two \n <!-- /bridge:sources -->
 // Inline marker: [^1]  ->  superscript orange number (refers to the Nth source in the section block)
 marked.setOptions({ gfm: true, breaks: false });
+// turn bare domains / URLs into clickable markdown links (skip ones already in [..](..) or `code`)
+const linkify = (t) => t.replace(
+  /(^|[\s(·—–-])((?:[a-z0-9][a-z0-9-]*\.)+(?:go\.id|co\.id|ac\.id|or\.id|community\.dev|com|net|org|io|ai|dev|app|co|id|ma|me|vc))(\/[^\s),.]*)?/gi,
+  (m, pre, dom, path) => `${pre}[${dom}${path || ""}](https://${dom}${path || ""})`
+);
 bodyMd = bodyMd.replace(/<!--\s*bridge:sources\s*-->([\s\S]*?)<!--\s*\/bridge:sources\s*-->/gi, (_, inner) => {
   const items = inner.split(/\n/).map(l => l.replace(/^\s*[-*]\s+/, "").trim()).filter(Boolean);
   if (!items.length) return "";
-  const lis = items.map(t => `<li>${marked.parseInline(t)}</li>`).join("");
+  const lis = items.map(t => `<li>${marked.parseInline(linkify(t))}</li>`).join("");
   return `\n\n<div class="footnotes"><div class="fn-label">Sources</div><ol>${lis}</ol></div>\n\n`;
 });
 bodyMd = bodyMd.replace(/\[\^(\d+)\](?!:)/g, '<sup class="fn">$1</sup>');

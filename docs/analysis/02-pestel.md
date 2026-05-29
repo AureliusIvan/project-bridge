@@ -20,7 +20,7 @@ Government backing regional innovation hubs (Yogya, Bali funding pilots). 3-city
 *Action:* Secure letter of support dari local BKPM offices sebelum Q2 2026 untuk expedite venue/permit.
 
 <!-- bridge:sources -->
-- AI Ethics Presidential Regulation and BKPM FDI minimum-capital change (IDR 10B → 2.5B, 2025): Komdigi & BKPM regulations and Indonesian press reporting.
+- AI Ethics Presidential Regulation and BKPM FDI minimum-capital change (IDR 10B → 2.5B, 2025): Komdigi (komdigi.go.id) & BKPM (bkpm.go.id) regulations and Indonesian press reporting.
 <!-- /bridge:sources -->
 
 ---
@@ -40,8 +40,8 @@ Revenue in IDR, expenses partial USD. 5% swing = 2-3% gross margin impact.
 *Action:* FREE entry untuk semua kota — **tidak ada revenue dari participant**. Buying-power segmentation di-monetize via sponsor ROI (curated audience targeting, higher-value Jakarta cohort = premium sponsor metric), bukan via ticket price. Free entry = maximal access = stronger attendance proof untuk sponsor.
 
 <!-- bridge:sources -->
-- VC funding −43.5% YoY ($161.3M, H1 2026): regional venture-funding trackers (DealStreetAsia, Tracxn).
-- USD–IDR ~16,000: Bank Indonesia reference rate, 2026. Weekly AI usage (50% Indonesia vs 14% global): public workplace-AI adoption surveys, 2025.
+- VC funding −43.5% YoY ($161.3M, H1 2026): regional venture-funding trackers — dealstreetasia.com, tracxn.com.
+- USD–IDR ~16,000: Bank Indonesia reference rate (bi.go.id), 2026. Weekly AI usage (50% Indonesia vs 14% global): public workplace-AI adoption surveys, 2025.
 <!-- /bridge:sources -->
 
 ---
@@ -64,8 +64,8 @@ Jakarta hustle/VC-aligned. Yogya academic/skeptical commercialization. Bali life
 *Action:* 15% pilot budget untuk Indonesian materials. Partner Dicoding untuk localization.
 
 <!-- bridge:sources -->
-- AI-tool adoption (Cursor ~18%, specialized AI tools 74%): JetBrains Developer Ecosystem Survey and Stack Overflow Developer Survey, 2024–2025.
-- English-fluency estimates among Indonesian developers: EF EPI and Bridge community estimates.
+- AI-tool adoption (Cursor ~18%, specialized AI tools 74%): JetBrains Developer Ecosystem Survey (jetbrains.com) and Stack Overflow Developer Survey (survey.stackoverflow.co), 2024–2025.
+- English-fluency estimates among Indonesian developers: EF EPI (ef.com) and Bridge community estimates.
 <!-- /bridge:sources -->
 
 ---
@@ -85,8 +85,8 @@ Global: ChatGPT > Cursor > Claude. Indonesia: Cursor + ChatGPT ~40-50% dev minds
 *Action:* Position Bridge sebagai "tool-agnostic space" — Cursor prominent, tapi integrate Claude/ChatGPT discussions.
 
 <!-- bridge:sources -->
-- Cloud market ($2.81B, 2026) and data-center processor CAGR (28.9%): market-research estimates (Statista / Mordor Intelligence).
-- Infrastructure: GPU Merdeka (Lintasarta) and CGK4 (BDx) public launch announcements, 2025–2026.
+- Cloud market ($2.81B, 2026) and data-center processor CAGR (28.9%): market-research estimates — statista.com, mordorintelligence.com.
+- Infrastructure: GPU Merdeka (Lintasarta — lintasarta.net) and CGK4 (BDx) public launch announcements, 2025–2026.
 <!-- /bridge:sources -->
 
 ---
@@ -125,8 +125,8 @@ Permits: BKPM, city admin, venue clearance. Trademark Cursor/Claude/OpenAI harus
 *Action:* Budget 4-6 weeks permit approvals (start April 2026). Request trademark licensing dari Cursor/Anthropic legal.
 
 <!-- bridge:sources -->
-- Tax rates — CIT 22%, PPh 26 20%, global-minimum-tax 15% (from Jan 2026): Indonesian tax regulations (DJP) and OECD Pillar Two adoption.
-- Personal Data Protection Law (UU PDP, No. 27/2022, effective Nov 2023): official statute.
+- Tax rates — CIT 22%, PPh 26 20%, global-minimum-tax 15% (from Jan 2026): Indonesian tax regulations (DJP — pajak.go.id) and OECD Pillar Two adoption (oecd.org).
+- Personal Data Protection Law (UU PDP, No. 27/2022, effective Nov 2023): statute at peraturan.bpk.go.id.
 <!-- /bridge:sources -->
 
 ---

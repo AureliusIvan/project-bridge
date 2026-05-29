@@ -44,8 +44,8 @@ This analysis benchmarks free-entry tech event dynamics in Indonesia/SEA 2026 ag
 - Community pre-marketing (Build Club, GDG verified channels)
 
 <!-- bridge:sources -->
-- Conversion benchmarks: Bridge competitive analysis aggregating public event attendance reporting and community-organizer estimates — Google DevFest Indonesia, AWS Community Day SEA, FAIS / Indonesia AI Summit, GDG Indonesia chapters, Tech in Asia Jakarta, Indonesia Startup Summit (2024–2025).
-- No-show driver factors: Indonesian community-organizer interviews; BMKG monsoon-season (Jul–Sep) transport-disruption advisories, 2024–2025.
+- Conversion benchmarks: Bridge competitive analysis aggregating public event attendance reporting and community-organizer estimates — Google DevFest Indonesia, AWS Community Day SEA, FAIS / Indonesia AI Summit, GDG Indonesia chapters (gdg.community.dev), Tech in Asia Jakarta (techinasia.com), Indonesia Startup Summit (2024–2025).
+- No-show driver factors: Indonesian community-organizer interviews; BMKG (bmkg.go.id) monsoon-season (Jul–Sep) transport-disruption advisories, 2024–2025.
 <!-- /bridge:sources -->
 
 ---
@@ -118,7 +118,7 @@ This analysis benchmarks free-entry tech event dynamics in Indonesia/SEA 2026 ag
 **Registration platform adjustment:** +IDR 2.4M (negligible vs catering delta)
 
 <!-- bridge:sources -->
-- Registration platform pricing: Luma (lu.ma/pricing), Splash, and Eventbrite published tiers, 2026.
+- Registration platform pricing: Luma (lu.ma/pricing), Splash (splashthat.com), and Eventbrite (eventbrite.com) published tiers, 2026.
 - Per-category cost deltas (catering, AV, security): Bridge vendor RFQ estimates across Jakarta / Yogyakarta / Bali, May 2026.
 <!-- /bridge:sources -->
 
@@ -352,8 +352,8 @@ This **transparency** (post-event ROI measurement) = differentiator vs other eve
 - Post-event PQS dashboard (metrics transparency)
 
 <!-- bridge:sources -->
-- Event landscape & reach figures: Google DevFest Indonesia public reporting; FAIS / Indonesia AI Summit programmes (2024–2025).
-- Sponsor priorities & hiring-ROI benchmarks: Bridge synthesis of Indonesia tech-recruitment market reports (Glints, LinkedIn Talent Solutions, 2025) and sponsor interviews.
+- Event landscape & reach figures: Google DevFest Indonesia public reporting (gdg.community.dev); FAIS / Indonesia AI Summit programmes (2024–2025).
+- Sponsor priorities & hiring-ROI benchmarks: Bridge synthesis of Indonesia tech-recruitment market reports — Glints (glints.com), LinkedIn Talent Solutions (linkedin.com), 2025 — and sponsor interviews.
 <!-- /bridge:sources -->
 
 ---

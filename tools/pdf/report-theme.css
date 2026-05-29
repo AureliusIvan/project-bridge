@@ -204,7 +204,7 @@ body {
 .content .footnotes ol { margin: 0; padding-left: 15px; }
 .content .footnotes li { margin: 2px 0; }
 .content .footnotes li::marker { color: var(--accent); font-weight: 700; }
-.content .footnotes a { color: var(--ink-3); border: none; }
+.content .footnotes a { color: var(--accent-d); border: none; text-decoration: underline; text-underline-offset: 1.5px; }
 
 /* ---- Code / pre ---------------------------------------------------------- */
 .content pre {

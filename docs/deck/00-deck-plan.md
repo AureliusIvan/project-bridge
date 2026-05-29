@@ -176,7 +176,7 @@ Tone: Tajam, confident, transparan. Pak Damon adalah seasoned operator — tidak
 **Exclusivity strategy:** Segmented (Katadata = business/founder angle, DailySocial = startup ecosystem, Codepolitan = developer tools) — avoid single-partner monopoly that kills others.
 
 <!-- bridge:sources -->
-- Reach figures (GDG ~37K Discord, Katadata 22.26M monthly, DailySocial 2.8M, Codepolitan 219K, AICO 288K IG, Tekno Kompas 15.26M): partner-published audience metrics, 2025–2026.
+- Reach figures — GDG (gdg.community.dev) ~37K Discord, Katadata (katadata.co.id) 22.26M monthly, DailySocial (dailysocial.id) 2.8M, Codepolitan (codepolitan.com) 219K, AICO 288K IG, Tekno Kompas (tekno.kompas.com) 15.26M: partner-published audience metrics, 2025–2026.
 - Compiled via Bridge media-partner research, 2026-05-29 (detail: `docs/partnerships/media-partners.md`, TBC).
 <!-- /bridge:sources -->
 
